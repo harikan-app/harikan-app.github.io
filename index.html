@@ -2612,13 +2612,15 @@ const edDone=()=>{seatEdit=false;sel=null;selIds=[];multi=false;draft=null;tab='
 /* ---------- 使い方ヒント（その場所に、1つずつ吹き出しで出す） ---------- */
 const mOpen=()=>$('#modal').classList.contains('on'),mIs=q=>mOpen()&&!!$('#mbox '+q);
 const TIPS=[
- ['nfName',()=>mIs('#nf'),'#nf-title','はじめまして、案内役の\nはりますだよ！\nまずは会の名前と日時を入れよう',4],
- ['nfMem',()=>mIs('#nf')&&(S.opt.tips||{}).nfName,'#nf-mp .mp-n','参加する人をここで足そう。年次を入れると、割り勘の「傾斜」に使われるよ',3],
+ ['nfKind',()=>mIs('#nf')&&!!$('#nf-kindseg'),'#nf-kindseg','はじめまして、案内役のはりますだよ！\nまずは種類をえらぼう。\n🍻「ごはん会」…お店・名簿・席・割り勘まで全部\n💴「精算だけ」…旅行・タクシー・共同購入など、立て替えをみんなで割るだけ',5],
+ ['nfName',()=>mIs('#nf')&&TD().nfKind&&!($('#nf-title')||{}).value,'#nf-title','つぎは会の名前と日時を入れよう',4],
+ ['nfMem',()=>mIs('#nf')&&TD().nfKind&&(TD().nfName||!!($('#nf-title')||{}).value),'#nf-mp .mp-n','参加する人をここで足そう。年次を入れると、割り勘の「傾斜」に使われるよ',3],
  ['nfTpl',()=>mIs('#nf-tplpick')&&TD().nfMem,'#nf-tplpick','お店の席の形を選んでおくと、席決めがすぐできるよ。わからなければ「あとで決める」でOK',9],
- ['invite',()=>tab==='info'&&!mOpen(),'.sendbox .big','準備ができたら、ここで招待文を作ってLINEに貼るだけ！',7],
- ['party',()=>tab==='info'&&!mOpen()&&TD().invite,'#ptabs .addp','2次会・3次会はここから増やせるよ。メンバーはそのまま引きつぐから、行かない人を外すだけ',13],
+ ['party',()=>tab==='info'&&!mOpen(),'#ptabs .addp','2次会・3次会はここから増やせるよ。メンバーはそのまま引きつぐから、行かない人を外すだけ',13],
+ ['invite',()=>tab==='info'&&!mOpen()&&TD().party,'.sendbox .big','ここからはLINEに送る文のつくり方。\n準備ができたら、ここで招待文を作ってLINEに貼るだけ！',7],
  ['mem',()=>tab==='mem'&&!mOpen(),'[data-act=addM]','メンバーの追加はここ。名前をタップすると男女やメモも直せるよ',1],
- ['memSt',()=>tab==='mem'&&!mOpen()&&TD().mem,'#mlist .stb','このボタンをタップするだけで「参加→待ち→欠席」が切りかわるよ。待ち・欠席の人は下にまとまるよ',3],
+ ['memBook',()=>tab==='mem'&&!mOpen()&&TD().mem,'header [data-act=settings]','全部の会の仲間をまとめて管理したいときは、右上の⚙から「メンバー帳」へ。\n一度入れた人は、次の会でタップするだけで呼び出せるよ',1],
+ ['memSt',()=>tab==='mem'&&!mOpen()&&TD().memBook,'#mlist .stb','このボタンをタップするだけで「参加→待ち→欠席」が切りかわるよ。待ち・欠席の人は下にまとまるよ',3],
  ['memCp',()=>tab==='mem'&&!mOpen()&&TD().memSt,'#v-mem [data-act=export]','名簿はここでコピーして、LINEにそのまま貼れるよ',7],
  ['seat',()=>tab==='seats'&&!seatEdit&&!mOpen(),'[data-act=seatEdit]','席はここから決めよう。お店の形は下の「図面を編集」で作れるよ',10],
  ['seatEd',()=>tab==='seats'&&seatEdit&&!mOpen()&&!!$('#trayh button'),'#trayh button','「おまかせ」で一気に座らせて、あとは席をタップで入れ替え！',6],
