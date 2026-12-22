@@ -2645,13 +2645,24 @@ let tipTab=null,tipCur=null,tipT=0,tipEl=null,tipForce=null,tipForceAt=0;
 TIPS.forEach(t=>{const i=new Image();i.src='hr/'+(t[4]||4)+'.png'});
 function tipSoon(ms){clearTimeout(tipT);tipT=setTimeout(tipCheck,ms||300)}
 function tipHide(){$('#tip').classList.remove('on');if(tipEl)tipEl.classList.remove('tipglow');tipCur=null;tipEl=null}
-function tipDone(id,all){if(tipForce===id)tipForce=null;if(!S.opt.tips)S.opt.tips={};if(all)S.opt.tipsOff=1;else S.opt.tips[id]=1;tipHide();commit(false,false);tipSoon(1200)}
+function tipDone(id,all){if(tipForce===id)tipForce=null;tipWait=true;tipDoneAt=Date.now();tipScr=tipScrKey();if(!S.opt.tips)S.opt.tips={};if(all)S.opt.tipsOff=1;else S.opt.tips[id]=1;tipHide();commit(false,false);tipSoon(1200)}
+/* 次のヒントは、前のヒントの操作が終わってから出す */
+let tipAct=0,tipWait=false,tipDoneAt=0,tipScr='';
+const tipScrKey=()=>[tab,typeof payStep!=='undefined'?payStep:'',typeof seatEdit!=='undefined'?seatEdit:'',$('#modal').classList.contains('on')?(($('#mbox h2')||{}).textContent||'m'):''].join('|');
+['pointerdown','keydown','input'].forEach(ev=>addEventListener(ev,x=>{if(x.target&&x.target.closest&&x.target.closest('#tip'))return;tipAct=Date.now()},true));
+function tipBusy(sel){if(!tipWait)return false;
+  if(!(tipAct>tipDoneAt||tipScrKey()!==tipScr))return true;
+  const a=document.activeElement,typing=a&&(/^(TEXTAREA|SELECT)$/.test(a.tagName)||(a.tagName==='INPUT'&&!/^(button|checkbox|radio|submit)$/.test(a.type))||a.isContentEditable);
+  if(typing){const el=document.querySelector(sel);if(!(el&&el.contains(a)))return true}
+  return Date.now()-tipAct<1800}
 function tipCheck(){
   if(!S||!S.opt)return tipHide();const done=S.opt.tips||{};
   if(tipForce){const ft=TIPS.find(x=>x[0]===tipForce),fe=ft&&document.querySelector(ft[2]);if(!fe||!fe.getBoundingClientRect().width){if(Date.now()-tipForceAt>4000)tipForce=null;else{tipSoon(400);return}}}
   if(S.opt.tipsOff&&!tipForce)return tipHide();
   const t=TIPS.find(([id,ok,sel])=>{if(tipForce)return id===tipForce;if(done[id])return false;try{if(!ok())return false}catch(_){return false}const el=document.querySelector(sel);if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0});
-  if(!t){tipHide();return}
+  if(!t){tipHide();if(tipWait)tipSoon(900);return}
+  if(!tipForce&&tipCur!==t[0]&&tipBusy(t[2])){tipSoon(600);return}
+  tipWait=false;
   if(tipCur===t[0]&&$('#tip').classList.contains('on')){if(tipTab!==tab){tipTab=tab;const r=tipEl.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-130)tipEl.scrollIntoView({block:'center',behavior:'instant'})}tipPos();return}
   tipHide();tipCur=t[0];tipTab=tab;tipEl=document.querySelector(t[2]);
   const r=tipEl.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-130)tipEl.scrollIntoView({block:'center',behavior:'instant'});
