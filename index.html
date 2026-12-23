@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ハリカン｜はりきり幹事の、お助けアプリ</title>
-<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="description" content="ごはん会の名簿・席・割り勘を、これ1つで。登録なしで使えます">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ハリカン"><meta property="og:title" content="ハリカン｜はりきり幹事の、お助けアプリ"><meta property="og:description" content="ごはん会の名簿・席・割り勘を、これ1つで。登録なしで使えます"><meta property="og:url" content="https://harikan-app.github.io/"><meta property="og:image" content="https://harikan-app.github.io/ogp.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" id="favi" type="image/png" href="hr/fav.png"><link rel="apple-touch-icon" href="hr/touch.png"><meta name="theme-color" content="#2a1d16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -53,16 +55,7 @@ body.splitday .navtabs [data-tab=seats],body.splitday #ptabs,body.splitday [data
 .xopt{display:flex;align-items:center;gap:8px;margin-top:8px}.xopt>span{flex:none;width:48px;font-size:12px;color:var(--sub)}.xseg{display:flex;gap:6px;flex:1}.xseg button{flex:1;min-height:38px;font-size:13px;padding:0 6px}.xseg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .xwho{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0 56px}.xwho button{min-height:34px;padding:0 10px;font-size:13px;border-radius:999px}.xwho button.on{background:#23743f;border-color:#23743f;color:#fff;font-weight:700}
 .xsum{margin:8px 0 0;font-size:13px;color:var(--ink)}.xadd{width:100%;min-height:48px;border:2px dashed var(--line);background:none;color:var(--ink);font-weight:700;font-size:15px;border-radius:12px;margin-top:4px}
-.tl-n small{white-space:normal!important;overflow-wrap:anywhere}body.booktab>header,body.booktab header{display:none!important}.xblk{margin-bottom:14px}.xpre{flex:1;margin-top:0}@media (prefers-color-scheme:dark){.card,.pc,.box2,.daycard,.nfsec{border:1px solid var(--line)!important}#mlist li.m,#mlist2 li.m{border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}}header{transition:transform .22s ease}body.hidehd header{transform:translateY(-105%)}
-/* 上の部分を小さく（スクロールできる広さを増やす） */
-header{padding:8px max(3vw,10px) 8px!important}
-header .brand{gap:8px}header h1{font-size:17px!important}
-header .brand .dseg{flex:1;min-width:0;margin-top:0!important;padding:2px;border-radius:9px}
-header .dseg button{min-height:30px!important;font-size:12px!important;padding:0 4px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header #status{flex:none!important;cursor:pointer;font-size:13px;min-width:18px;text-align:center;color:#9fd8a8}header #status.ng{color:#ffb199}
-header .hbtn{width:34px!important;min-height:34px!important;font-size:17px!important;border-radius:9px}
-header .evsel{margin-top:6px!important;gap:6px}header .evsel select,header .evsel button{min-height:38px!important;font-size:14px}header .evsel button{padding:0 12px}
-header .ptabs{margin-top:6px!important}header .ptabs button{min-height:30px!important;font-size:13px!important;padding:0 12px!important}
+.tl-n small{white-space:normal!important;overflow-wrap:anywhere}.xblk{margin-bottom:14px}.xpre{flex:1;margin-top:0}@media (prefers-color-scheme:dark){.card,.pc,.box2,.daycard,.nfsec{border:1px solid var(--line)!important}#mlist li.m,#mlist2 li.m{border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}}header{transition:transform .22s ease}body.hidehd header{transform:translateY(-105%)}
 .sharebox{background:var(--icebg);border:1.5px solid var(--navy);border-radius:14px;padding:12px;margin-bottom:12px}.sharebox p{margin:0 0 8px;font-size:14px;line-height:1.5}.sharebox.guest{background:var(--okbg);border-color:var(--ok)}
 .sb2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.xsend{width:100%;min-height:48px;border-radius:12px;background:#0b8a3e;border-color:#0b8a3e;color:#fff;font-weight:700;font-size:14px;padding:0 6px;white-space:nowrap}.xsend.b2{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}.xsend:disabled{opacity:.45}
 .linkb{background:none;border:0;padding:0 2px;min-height:32px;color:var(--ink);text-decoration:underline;font-size:13px;font-weight:700;cursor:pointer}
@@ -504,42 +497,136 @@ body.ed-mode .donebar{display:none}.donetop{flex:none;min-height:46px;padding:0 
 
 /* はりますのヒント：クリーム＋オレンジ枠 */
 #tip{background:#fffaf0;color:#2a1d16;border:2.5px solid #e0552b;box-shadow:0 12px 32px rgba(0,0,0,.4)}#tip .hd{color:#d63a17}#tip .ar{background:#fffaf0;border:2.5px solid #e0552b}#tip.up .ar{border-top:0;border-left:0}#tip.dn .ar{border-bottom:0;border-right:0}#tip button{background:#d63a17;color:#fff}#tip button.sk{background:transparent;color:#9a6a50}
+
+/* ===== 12/24 会の一覧・1日の流れ・たたむ精算 ===== */
+body{padding-bottom:120px}
+header{padding:0!important;position:sticky;top:0;z-index:5}
+.hd1{max-width:720px;margin:0 auto;display:flex;align-items:center;min-height:56px;padding:0 6px}
+.hd1>button{flex:none;width:44px;min-height:44px;padding:0;border:0;background:none;color:#f8eee4;display:grid;place-items:center}
+.hd1>button svg{width:24px;height:24px}.hd1>button:disabled{opacity:.3}
+.hd1 #hdT{flex:1;width:auto;text-align:left;display:block;padding:4px 6px;min-width:0;line-height:1.25}
+#hdT b{display:block;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hdT small{display:block;font-size:13px;color:#dcc7b5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hdT.h b{font:400 20px/1.2 "Dela Gothic One",sans-serif}#hdT:disabled{opacity:1}
+.hd1 #hdH{width:48px}.hd1 #hdH img{width:40px;height:40px;display:block}
+.hd1 [hidden]{display:none!important}
+.hd1 #status{flex:none;font-size:14px;color:#ffb199;font-weight:700}.hd1 #status:not(.ng){display:none}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav.tabs{padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+nav.tabs .navtabs{max-width:720px;margin:0 auto;gap:4px;grid-template-columns:repeat(auto-fit,minmax(0,1fr));display:flex}
+nav.tabs .navtabs button{flex:1;font-size:13px;min-height:54px;padding:4px 0;line-height:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px}
+nav.tabs .navtabs svg{width:24px;height:24px}
+.navtop{display:none}body.ed-mode .navtop{display:flex}
+body.tab-home nav.tabs,body.tab-book nav.tabs{display:none}
+#snack{position:fixed;left:50%;bottom:calc(var(--navh,72px) + 12px);transform:translate(-50%,16px);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;z-index:30;background:#fffaf0;color:#2a1d16;border-radius:14px;box-shadow:0 6px 22px rgba(0,0,0,.4);display:flex;align-items:center;gap:6px;width:max-content;max-width:min(94vw,460px);padding:5px 6px 5px 16px;min-height:50px;font-size:15px;font-weight:700;line-height:1.4}
+#snack.on{opacity:1;visibility:visible;transform:translate(-50%,0)}#snack span{flex:1;padding:4px 10px 4px 0}
+#snack button{flex:none;min-height:44px;border:0;background:none;color:#c2341a;font-weight:700;white-space:nowrap;padding:0 12px}#snack button[hidden]{display:none}
+body.ed-mode #snack,body.tab-home .se-only{display:none}
+/* 次会の切りかえ（名簿・席の上） */
+#ptabs{margin:0 0 12px}#ptabs[hidden]{display:none}#ptabs button{min-height:44px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:15px;padding:0 16px}#ptabs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+body.ed-mode #ptabs{display:none}
+/* 一覧 */
+.sec{font:700 15px/1.4 "Zen Kaku Gothic New",sans-serif;margin:18px 2px 8px}.sec:first-child{margin-top:0}
+.day{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px 10px 4px;margin-bottom:8px;min-height:80px}
+.day .dt{flex:none;width:60px;text-align:center;border-right:2px dotted var(--line);line-height:1.25}.day .dt small{display:block;font-size:13px;color:var(--sub)}.day .dt b{display:block;font:400 23px/1.15 "Dela Gothic One",sans-serif}.day .dt.no{font-size:14px;color:var(--sub);padding:8px 0}
+.day .nm{flex:1;min-width:0}.day .nm b{display:block;font-size:17px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.day .nm small{display:block;font-size:14px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day .nm .td{color:var(--ink);font-weight:700;margin-top:2px}.day .nm .td.r{color:var(--warnt)}
+.day .st{flex:none;font-size:14px;font-weight:700;white-space:nowrap}.day .st.hot{background:var(--ember);color:#fff;border-radius:999px;padding:4px 10px}
+.stamp{flex:none;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--warnt);color:var(--warnt);display:grid;place-items:center;font:400 18px/1 "Dela Gothic One",sans-serif;transform:rotate(-12deg)}
+.fold>summary{min-height:48px;display:flex;align-items:center;gap:8px;list-style:none;font-size:15px;padding:0 2px}.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"";width:8px;height:8px;border:solid var(--sub);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}.fold[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.mkbig{width:100%;min-height:56px;font-size:17px;margin-top:14px;position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));box-shadow:0 4px 16px rgba(0,0,0,.28);z-index:3}
+.hello{text-align:center;padding:16px 0 4px}.hello h2{font-size:22px;line-height:1.5;margin:4px 0 10px}.hello p{margin:0 0 10px;font-weight:700}
+.pick2{display:grid;gap:10px}.pick2 button{min-height:76px;font-size:18px;font-weight:700;border-width:2px;border-radius:14px;line-height:1.35;padding:8px 6px}.pick2 small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+#nf-kindseg{grid-template-columns:1fr 1fr;margin-bottom:16px}#nf-kindseg button.on{border-color:var(--ember);box-shadow:0 0 0 1.5px var(--ember);background:var(--emberbg)}
+.hrt{border:0;background:none;padding:0;min-height:0;flex:none;display:block;line-height:0;-webkit-tap-highlight-color:transparent}.hrt img{display:block;margin:0 auto}
+.hrt.hop img{animation:hrhop .7s ease-out 1;transform-origin:50% 100%}.hrt.roll img{animation:hrroll 1.1s ease-in-out 1}@keyframes hrroll{0%{transform:none}50%{transform:translateX(10px) rotate(180deg)}100%{transform:rotate(360deg)}}
+/* 会のページ */
+.say{display:flex;gap:10px;align-items:center;margin:0 0 14px}
+.say .bb{flex:1;position:relative;background:#fff2cc;color:#2a1d16;border-radius:14px;padding:10px 14px;font-weight:700;line-height:1.5;font-size:15px}
+.say .bb::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:#fff2cc;border-right-width:10px}
+.say .bb p{margin:0}.say .bb .b{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.say .bb button{min-height:44px;font-weight:700;font-size:15px}.say .bb button.s{background:none;border-color:#b9a375;color:#2a1d16}
+.st1x-gap{height:4px}
+.stp1{position:relative;padding-left:76px;margin-bottom:12px}
+.stp1 .tm{position:absolute;left:-2px;top:12px;width:56px;text-align:center;font:400 14px/1.15 "Dela Gothic One",sans-serif}.stp1 .tm small{display:block;font:700 13px/1.3 "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-bottom:2px;overflow-wrap:anywhere}.stp1 .tm i{font:700 13px/1.3 "Zen Kaku Gothic New",sans-serif;color:var(--sub)}
+.stp1::before{content:"";position:absolute;left:62px;top:20px;height:calc(100% + 12px);border-left:3px solid var(--ember)}.stp1::after{content:"";position:absolute;left:56px;top:16px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:4px solid var(--ember)}
+.stp1.l::before{border-left-style:dotted;opacity:.6}.stp1.e::before{display:none}.stp1.e::after{border-color:var(--line)}
+.pcard2{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pcard2 .pm{display:block;width:100%;border:0;border-radius:0;background:none;text-align:left;padding:12px 14px 10px;min-height:64px;position:relative}
+.pcard2 .pm b{display:block;font:400 18px/1.4 "Dela Gothic One",sans-serif;padding-right:46px;overflow-wrap:anywhere}.pcard2 .pm small{display:block;font-size:14px;color:var(--sub);line-height:1.45;overflow-wrap:anywhere}.pcard2 .pm em{position:absolute;right:12px;top:13px;font-style:normal;font-size:14px;font-weight:700;color:var(--warnt)}
+.pcard2 .pm.no b{color:var(--warnt)}
+.pcard2 .rw{display:flex;border-top:1px solid var(--line)}.pcard2 .rw>*{flex:1;min-height:46px;border:0;border-left:1px solid var(--line);border-radius:0;background:none;padding:0 2px;font-size:14px;font-weight:700;display:flex;gap:5px;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;white-space:nowrap}.pcard2 .rw>*:first-child{border-left:0}.pcard2 .rw svg{width:18px;height:18px;color:var(--warnt)}
+.dash{width:100%;border:2px dashed var(--line);border-radius:14px;min-height:50px;text-align:left;font-weight:700;color:var(--sub);background:none}
+.h2r{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 4px}.h2r b{font-size:15px}.h2r button{border:0;background:none;color:var(--warnt);font-weight:700;font-size:15px;padding:0 4px}
+.tks{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tk{display:flex;align-items:center;border-top:1px solid var(--line);min-height:50px}.tk:first-child{border-top:0}
+.tk>button{border:0;background:none;border-radius:0;min-height:48px}.tk .c{flex:none;width:48px;padding:0;display:grid;place-items:center}.tk .c i{width:24px;height:24px;border:2px solid var(--sub);border-radius:7px;display:grid;place-items:center;font:700 15px/1 sans-serif;color:#fff}.tk.ok .c i{background:var(--okfill);border-color:var(--okfill)}
+.tk .n{flex:1;min-width:0;text-align:left;padding:8px 6px 8px 0;line-height:1.4;overflow-wrap:anywhere;font-size:15px}.tk.ok .n{color:var(--sub);text-decoration:line-through}
+.tk .d{flex:none;font-size:13px;font-weight:700;border-radius:8px;padding:3px 8px;background:var(--emberbg);white-space:nowrap}.tk .d.r{background:var(--ember);color:#fff}
+.tk .ca{flex:none;width:46px;padding:0;display:grid;place-items:center;color:var(--sub)}.tk .ca svg{width:21px;height:21px}
+.tkno{padding:12px 14px;margin:0;font-size:14px;color:var(--sub)}
+.sendrow{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}.sendrow button{min-height:52px;font-weight:700;padding:0 4px;font-size:15px;white-space:nowrap}
+.rowsb{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.rowsb button{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;padding:8px 14px}.rowsb button:first-child{border-top:0}.rowsb svg{width:22px;height:22px;color:var(--warnt)}.rowsb span{flex:1;font-weight:700}.rowsb b{font:400 16px/1.3 "Dela Gothic One",sans-serif}
+.foot{flex-wrap:wrap;gap:4px 18px;margin-top:22px}.foot button{min-height:44px;font-size:14px}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.chs button{min-height:44px;border-radius:999px;font-size:14px;padding:0 14px}.chs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.big1{width:100%;min-height:52px;font-size:16px;font-weight:700;margin-top:8px}
+/* 途中参加：金額で選ぶ */
+.ptl{display:grid;gap:8px;margin:6px 0 14px}.ptl button{display:flex;align-items:center;gap:8px;width:100%;min-height:54px;text-align:left;border-width:1.5px;border-radius:12px;padding:6px 14px;color:var(--ink)}.ptl span{flex:1;font-weight:700;line-height:1.35;font-size:15px}.ptl small{display:block;font-weight:400;font-size:13px;color:var(--sub)}.ptl b{font:400 16px/1 "Dela Gothic One",sans-serif;white-space:nowrap}.ptl button.on{border-color:var(--ember);box-shadow:0 0 0 1.5px var(--ember);background:var(--emberbg)}
+.lpanel .ptl{flex:1 1 100%;margin:8px 0 0;padding-top:10px;border-top:1px dashed var(--line)}.lpanel .ptl p{margin:0;font-size:14px;font-weight:700}.lpanel .ptl button{flex:none;min-height:48px;background:var(--card)}
+.ptag{white-space:nowrap}
+/* 精算：1件1行にたたむ */
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden}.it.op{border-color:var(--sub)}
+.ih{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:0;background:none;text-align:left;padding:8px 14px}.ih .in{flex:1;min-width:0}.ih .in b{display:block;font-size:16px;line-height:1.35;overflow-wrap:anywhere}.ih .in small{display:block;font-size:13px;color:var(--sub);line-height:1.4}.ih .in small.no{color:var(--warnt);font-weight:700}.ih .ia{flex:none;font:400 18px/1 "Dela Gothic One",sans-serif;white-space:nowrap}
+.ih i{flex:none;width:10px;height:10px;border:solid var(--sub);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 2px 0 4px}.it.op .ih i{transform:rotate(-135deg);margin-top:6px}
+.ib{padding:2px 14px 14px}.ib .pc{border:0!important;background:none;padding:0;margin:0}.ib .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ib .g label{font-size:13px!important}.ib .preset button,.ib .xpre button{min-height:46px}
+.ib .box2{margin:10px -14px 0;border-width:1px 0!important;border-radius:0}.ib .xopt>span{font-size:13px}.ib .xseg button,.ib .xwho button{min-height:44px}
+.ib details>summary{font-size:13px;color:var(--sub);min-height:40px;display:flex;align-items:center}
+#ps2 .lr{min-height:50px}#ps2 .lr .lr-n small{font-size:13px}
+.lpanel button{min-height:44px!important}
+.ckl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:15px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:0 0 10px}.ckl input{flex:none;width:24px;height:24px;min-height:0;margin:0;accent-color:var(--ember)}.ckl span{flex:1}.ckl small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:10px}.two button{min-height:54px;font-size:16px;font-weight:700;white-space:nowrap;padding:0 6px}.lnb{background:#0b8a3e!important;border-color:#0b8a3e!important;color:#fff}
+#st-prev{width:100%;min-height:300px;font-size:14px;line-height:1.6;background:var(--floor)}
+.payinfo button{min-height:44px!important;font-size:14px!important;padding:0 14px!important}.tl button{min-height:44px!important}
+.pnav{position:static}
+#party .cbox em{font:400 26px/1.2 "Dela Gothic One",sans-serif;color:var(--warnt)}
+@media(max-width:350px){.pcard2 .rw>*{font-size:13px;gap:3px}.stp1{padding-left:70px}.day{gap:8px;padding-right:10px}.day .dt{width:52px}.sendrow{grid-template-columns:1.7fr 1fr 1fr;gap:6px}}
+@media (prefers-reduced-motion:reduce){.hrt img{animation:none!important}#snack{transition:none}}
+
+.hd1 #hdT{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;place-items:normal}.hd1 #hdT{align-items:stretch}
+.m,.m.st-go,.m.st-wait,.m.st-no{color:var(--ink)}
+.ib>.box2:last-child{border-bottom:0!important;margin-bottom:-14px}
+.ib details>summary{display:list-item;padding:10px 0;min-height:0}
+#v-seats.nol #pats,#v-seats.nol .seatfoot,#v-seats.nol #sv-count{display:none!important}
+.pats button{height:auto}
+.bkban button,.mname,.stb,.xdel,.stp button,.bk button,#st4 .sline button{min-height:44px!important}
+.sb2{grid-template-columns:1fr}
+.pcard2 .rw>*{flex:1 1 auto}.pcard2 .rw:has(>:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}.pcard2 .rw:has(>:nth-child(4))>*:nth-child(3){border-left:0}.pcard2 .rw:has(>:nth-child(4))>*:nth-child(n+3){border-top:1px solid var(--line)}
+.bkban{margin:0 0 14px!important;padding:12px!important;font-size:14px!important}.bkban .nx{width:44px!important;font-size:18px!important}
+#ps2 .lr{padding-top:6px;padding-bottom:6px}#ps2 .lr .lr-n small{display:block;margin-left:0;line-height:1.35}#ps2 .lr .ptag{margin-left:0}
+.pats button.add{display:flex;font-size:13px;white-space:nowrap;padding:0 8px}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand"><h1>ハリカン</h1><div class="dseg" id="dseg"></div><span id="status">…</span><button class="hbtn" data-act="settings" aria-label="設定" title="設定">⚙</button></div>
-  <div class="evsel"><select id="evsel" aria-label="日を選ぶ"></select><button data-act="newEvent" aria-label="日を追加">＋ 日</button></div>
-  <div class="ptabs" id="ptabs" aria-label="次会を選ぶ"></div>
-</header>
+<header><div class="hd1">
+  <button type="button" id="upB" data-nact="up" aria-label="会の一覧へもどる"><svg class="i" viewBox="0 0 24 24"><path d="M15 4.500 7.500 12l7.500 7.500"/></svg></button>
+  <button type="button" id="hdH" class="hrt" data-hr aria-label="はります"><img src="hr/3.png" alt=""></button>
+  <button type="button" id="hdT" data-nact="dayedit"><b>ハリカン</b><small></small></button>
+  <span id="status"></span>
+  <button type="button" id="undo2" data-nact="undo" aria-label="1つ戻す"><svg class="i" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9"/></svg></button>
+  <button type="button" data-act="settings" aria-label="設定"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+</div></header>
 <main>
   <div id="banner"></div>
   <div id="tip" role="dialog" aria-live="polite"></div>
-  <div id="nextcard"></div>
+  <div class="ptabs" id="ptabs" role="group" aria-label="次会を選ぶ" hidden></div>
+
+  <section class="view" id="v-home"><div id="homelist"></div></section>
 
   <section class="view" id="v-info">
-    <div class="card daycard"><span id="dayh" class="sub">この日</span><input data-d="title" placeholder="日の名前（例：同期会）" aria-label="日の名前"><input type="date" data-d="date" aria-label="日付"></div>
-    <div id="logintip" class="logintip" hidden><img src="hr/3.png" width="44" height="44" alt=""><div><b>Claudeにログインすると、データが消えなくなるよ</b><span>ログインしてからこのリンクを開くと、アカウントに自動で保存されます</span></div><button type="button" data-act="loginTipOff" aria-label="閉じる">×</button></div>
-    <div id="hrsay" class="hrsay" hidden></div>
-    <div class="card todo" id="todo" style="padding:10px 12px"><button type="button" id="todo-s" class="todo-h" data-act="todoTog" aria-expanded="false"></button><div id="todo-body"><div id="todo-l"></div><form id="todo-f" class="inline" style="margin-top:8px"><input id="todo-n" placeholder="自分のやることを足す（例：お店に人数を連絡）" autocomplete="off"><button class="primary" style="flex:none">追加</button></form></div></div>
-    <h2 id="infoh" style="font-size:17px;margin:8px 0 6px">次会の情報</h2>
-    <div class="card pinfo">
-      <div class="r2"><input data-f="title" placeholder="1次会" aria-label="次会の名前"><button type="button" class="dtbtn" id="evDate" data-act="pickDate" aria-label="日時"></button></div>
-      <div hidden><div id="capseg"></div><div id="capnum"><input data-f="cap"></div></div>
-      <label>店名<input data-s="name" placeholder="例：焼肉 炭火亭"></label>
-      <label>住所<div class="addrrow"><input data-s="address" placeholder="例：東京都渋谷区〇〇1-2-3"><a id="maplk" target="_blank" rel="noopener" class="off">🗺 地図</a></div></label>
-      <label>食べログURL（任意）<div class="linkrow"><input data-s="tabelog" type="url" inputmode="url" placeholder="https://tabelog.com/..."><span id="tblink"></span></div></label>
-      <label>メモ（集合場所・予約名など）<textarea data-s="memo" placeholder="例：〇〇駅A3出口すぐ／予約名：たなか"></textarea></label>
-    </div>
-    <div class="chips" id="stats"></div>
-    <div class="sendbox">
-      <div class="sbh">みんなに送る</div>
-      <button class="primary big" data-act="dm">✉ 招待文を作成</button>
-      <div class="cprow"><span>LINEに貼る：</span><button class="share line" data-act="export">📋 名簿</button><button class="share line" data-act="img">📤 席表</button></div>
-    </div>
+    <div class="say" id="hrsay"></div>
+    <div id="tl"></div>
+    <div id="todo"><div class="h2r"><b>やること</b><button type="button" data-nact="tdadd">＋ 足す</button></div><div class="tks" id="todo-l"></div></div>
+    <div id="sendsec"><div class="h2r"><b>みんなに送る</b></div><div class="sendrow"><button type="button" class="primary" data-act="dm">招待文を送る</button><button type="button" data-nact="send" data-k="export">名簿</button><button type="button" data-nact="send" data-k="img">席表</button></div></div>
     <div hidden><div id="invbox"></div><textarea id="inv-msg"></textarea><textarea id="inv-prev"></textarea><button id="inv-copy"></button><p id="inv-cmsg"></p></div>
-    <button class="nextb" data-tab="mem">次へ：名簿を見る →</button>
-    <div class="foot"><button data-act="delEvent">この次会を削除</button><button data-act="delDay">この日を削除</button></div>
+    <div class="foot"><button type="button" id="closeB" data-nact="close" hidden></button><button type="button" data-act="delDay">この会を消す</button></div>
   </section>
 
   <section class="view" id="v-mem">
@@ -554,7 +641,7 @@ body.ed-mode .donebar{display:none}.donetop{flex:none;min-height:46px;padding:0 
   </section>
 
   <section class="view" id="v-pay">
-    <h2 id="pp-h" style="margin-bottom:0">精算</h2>
+    <h2 id="pp-h" hidden>精算</h2>
     <div class="psteps" id="psteps"></div>
     <div class="pstep" id="ps1">
       <p class="sub pslead">お店に払った人と、払った額を入れてください</p>
@@ -562,15 +649,15 @@ body.ed-mode .donebar{display:none}.donetop{flex:none;min-height:46px;padding:0 
       <div id="st1x"></div>
     </div>
     <div class="pstep" id="ps2">
-      <div class="ptabs2" id="pt2"></div>
-      <div id="st2"></div>
-      <div id="st2x"></div>
+      <p class="sub pslead">傾斜（上の人が多めに払う）と、1人ずつの金額。名前を押すと、その人だけ変えられます</p>
+      <div id="p2l"></div>
     </div>
     <div class="pstep" id="ps3">
       <div id="st3"></div>
       <label style="margin:10px 0 6px">請求文（明細の上に入ります・次の会にも引きつぎます）<textarea id="st-msg" placeholder="例：昨日はおつかれさま！今週中に下の人へPayPayか現金でお願いします🙏"></textarea></label>
-      <details class="prevbox"><summary>送る文を見る</summary><textarea id="st-prev" readonly></textarea></details>
-      <button class="share recbtn" id="st-copy" style="margin-top:8px">📋 請求文をコピー</button><p class="sub" id="st-cmsg" style="margin:-4px 0 0"></p>
+      <label class="ckl"><input type="checkbox" id="st-full"><span>1人ずつの明細をつける<small>だれが、なにに、いくらか</small></span></label>
+      <details class="prevbox" open><summary>送る文</summary><textarea id="st-prev" readonly></textarea></details>
+      <div class="two"><button type="button" class="lnb" id="st-line">LINEで送る</button><button type="button" id="st-copy">コピー</button></div><p class="sub" id="st-cmsg" style="margin:6px 0 0"></p>
     </div>
     <div class="pstep" id="ps4">
       <p class="sub pslead">LINEで送ったあと、受け取ったらチェック</p>
@@ -580,7 +667,7 @@ body.ed-mode .donebar{display:none}.donetop{flex:none;min-height:46px;padding:0 
   </section>
 
   <section class="view" id="v-book">
-    <div class="bkbar"><button data-act="bookBack">← もどる</button><h2>メンバー帳</h2></div>
+    
     <p class="sub" style="margin-top:0">会をまたいで使う名簿です。上にいる人ほど多めに払う「傾斜リスト」です。<span id="bk-yl">年次</span>を入れると自動でその位置に入ります。↑↓で入れ替えもできます</p>
     <form id="bkf" class="card add" style="grid-template-columns:minmax(0,1fr) 6.5em auto auto"><input id="bk-n" placeholder="名前" required autocomplete="off"><input id="bk-y" type="number" inputmode="numeric" placeholder="年次（例：2015）"><span class="sx3" id="bk-sx"><button type="button" data-v="m">男</button><button type="button" data-v="f">女</button></span><button class="primary">登録</button></form>
     <div class="row"><button data-act="bkSort" id="bk-sortb">年次の順に並べ直す</button></div>
@@ -616,9 +703,10 @@ body.ed-mode .donebar{display:none}.donetop{flex:none;min-height:46px;padding:0 
 
 <nav class="tabs" id="tabs">
   <div class="navtop"><span id="flash" role="status" aria-live="polite"></span><div class="hist" aria-label="戻す・やり直し"><button id="undoB" aria-label="戻す" title="戻す（Ctrl+Z）" disabled>↶ 戻す</button><button id="redoB" aria-label="やり直し" title="やり直し（Ctrl+Shift+Z）" disabled>↷ やり直し</button></div></div>
-  <div class="navtabs"><button data-tab="info">会管理</button><button data-tab="mem">名簿</button><button data-tab="seats">席</button><button data-tab="pay">精算</button></div>
+  <div class="navtabs"><button data-tab="info"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2.5v5M16 2.5v5"/></svg>会</button><button data-tab="mem"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg>名簿</button><button data-tab="seats"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="8" width="10" height="8" rx="1.5"/><path d="M9 4.500h1M14 4.500h1M9 19.500h1M14 19.500h1M3.500 12h.01M20.500 12h.01" stroke-width="3.400"/></svg>席</button><button data-tab="pay"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m8.500 7 3.500 5 3.500-5M12 12v5.500M9 13h6M9 15.700h6"/></svg>精算</button></div>
 </nav>
 
+<div id="snack" role="status"><span id="snT"></span><button type="button" id="snU" data-nact="undo" hidden>戻す</button><button type="button" id="snR" data-nact="redo" hidden>やり直す</button></div>
 <div id="ghost"></div>
 <div class="recep" id="recep" role="dialog" aria-label="当日の受付"></div>
 <div class="dtp" id="dtp" role="dialog" aria-label="日時を選ぶ"></div>
@@ -633,7 +721,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const r1=n=>Math.round(n*10)/10;
 const LS='rakuraku-kanji-v1',LSG='rakuraku-kanji-guide';
 const ST={go:'参加',wait:'待ち',no:'欠席'};
-let S=null,tab='info',sel=null,filter='all',docRef=null,saving=false,dirty=false,timer=null,imgBlob=null;
+let S=null,tab='home',sel=null,filter='all',docRef=null,saving=false,dirty=false,timer=null,imgBlob=null;
 let selIds=[],multi=false,draft=null,guides=[],band=null,suppressClick=0;
 
 /* ---------- 部品 ---------- */
@@ -812,11 +900,11 @@ let hist=[],fut=[],last=null;
 const histJSON=()=>JSON.stringify({events:S.events,days:S.days,book:S.book,dmB:S.dmB||null,sample:!!S.sample});
 function snap(){const j=histJSON();if(last===null){last=j;return}if(j!==last){hist.push(last);if(hist.length>200)hist.shift();fut=[];last=j;updHist()}}
 const LSH='rakuraku-kanji-hist';
-function resetHist(){hist=[];fut=[];last=histJSON();try{const h=JSON.parse(localStorage.getItem(LSH)||'null');if(h&&h.last===last){hist=h.hist||[];fut=h.fut||[]}}catch(_){}updHist()}
+function resetHist(){hist=[];fut=[];last=histJSON();try{const h=JSON.parse(localStorage.getItem(LSH)||'null');if(h&&h.last===last){hist=h.hist||[];fut=h.fut||[]}}catch(_){}updHist();snapN=hist.length}
 function saveHist(){try{localStorage.setItem(LSH,JSON.stringify({last,hist:hist.slice(-40),fut:fut.slice(-40)}))}catch(_){try{localStorage.removeItem(LSH)}catch(__){}}}
-function updHist(){$('#undoB').disabled=!hist.length;$('#redoB').disabled=!fut.length}
+function updHist(){const u2=$('#undo2');if(u2){u2.disabled=!hist.length;u2.hidden=tab==='home'&&!hist.length}$('#undoB').disabled=!hist.length;$('#redoB').disabled=!fut.length}
 function restore(j){const o=JSON.parse(j),cur=S.cur;S={events:o.events,days:o.days||[],book:o.book||[],dmB:o.dmB||null,opt:S.opt,at:S.at,sample:o.sample,v:4,cur,dmTpl:S.dmTpl};last=j;sel=null;selIds=selIds.filter(id=>ev().items.some(i=>i.id===id));draft=null;render();dirty=true;clearTimeout(timer);timer=setTimeout(save,600);updHist()}
-function undo(){snap();if(!hist.length)return;fut.push(last);restore(hist.pop());toast(`1つ戻しました（あと${hist.length}回戻せます）`,0)}
+function undo(){snap();if(!hist.length)return;fut.push(last);restore(hist.pop());toast('1つ戻しました','redo')}
 function redo(){if(!fut.length)return;hist.push(last);restore(fut.pop());toast('やり直しました',0)}
 $('#undoB').addEventListener('click',undo);$('#redoB').addEventListener('click',redo);
 function commit(full=true,record=true){if(full)render();else{renderTop();renderStats();renderCap();renderPay();renderInv();renderNext();renderTodo()}if(record)snap();dirty=true;clearTimeout(timer);timer=setTimeout(save,600)}
@@ -837,52 +925,30 @@ const closeModal=()=>{$('#modal').classList.remove('on','sheet');tipHide();tipSo
 function ask(msg,ok='OK'){return new Promise(res=>{modal(`<p style="margin-top:0">${esc(msg)}</p><div class="btns"><button id="mno">やめる</button><button class="primary" id="mok">${esc(ok)}</button></div>`);const done=v=>{closeModal();res(v)};$('#mno').onclick=()=>done(false);$('#mok').onclick=()=>done(true)})}
 function setVal(el,v){if(document.activeElement!==el)el.value=v??''}
 let toastT=null;
-function toast(msg){const f=$('#flash');f.textContent=msg;f.classList.add('new');clearTimeout(toastT);toastT=setTimeout(()=>f.classList.remove('new'),3200)}
+
 const setHH=()=>{document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');document.documentElement.style.setProperty('--navh',document.querySelector('nav.tabs').offsetHeight+'px')};
 $('#modal').addEventListener('click',x=>{if(x.target.id==='modal'&&$('#modal').classList.contains('sheet'))closeModal()});setHH();addEventListener('resize',setHH);
 const ghost=(t,c)=>{const g=$('#ghost');if(!t){g.style.display='none';return}g.textContent=t;g.style.display='block';g.style.left=c.x+'px';g.style.top=c.y+'px'};
 
 /* ---------- 表示 ---------- */
-function render(){setTimeout(hrSay,0);
-  ensureDays();tipSoon(400);{const dd=day();document.body.classList.toggle('booktab',tab==='book');document.body.classList.toggle('splitday',!!(dd&&dd.kind==='split'));if(dd&&dd.kind==='split'&&(tab==='seats'||tab==='layout'))tab='pay'}
+function render(){
+  ensureDays();if(tab!=='home'&&tab!=='book'&&isGhost(day()))tab='home';tipSoon(400);{const dd=day();document.body.classList.toggle('booktab',tab==='book');document.body.classList.toggle('splitday',!!(dd&&dd.kind==='split'));if(dd&&dd.kind==='split'&&(tab==='seats'||tab==='layout'))tab='info'}
   if(!S.events.some(e=>e.id===S.cur))S.cur=S.events[0].id;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+tab));
   document.querySelectorAll('#tabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab||(b.dataset.tab==='seats'&&tab==='layout')));document.querySelectorAll('.mode [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
-  const BK=7*864e5,o=S.opt||{},base=Math.max(+o.bkAt||0,+o.firstAt||0,+o.bkSnz||0),hasData=S.days.length&&!S.events.every(isBlank),needBk=!docRef&&hasData&&base&&Date.now()-base>BK;
-  $('#banner').innerHTML=needBk?`<div class="bkban"><span>💾 前のバックアップから1週間たちました。スマホのデータを消すと消えてしまうので、保存しておきませんか？</span><button class="primary" data-act="bkNow">保存する</button><button class="nx" data-act="bkSnooze" aria-label="あとで">×</button></div>`:S.sample?`<div class="banner"><span>いまはサンプルの会です。触って試せます。</span><button data-act="clearSample">消して始める</button></div>`:'';
+  const BK=7*864e5,o=S.opt||{},base=Math.max(+o.bkAt||0,+o.firstAt||0,+o.bkSnz||0),hasData=S.days.length&&!S.events.every(isBlank),needBk=tab==='home'&&!docRef&&hasData&&base&&Date.now()-base>BK;
+  $('#banner').innerHTML=needBk?`<div class="bkban"><span>前のバックアップから1週間たちました。念のため、保存しておこう</span><button class="primary" data-act="bkNow">保存する</button><button class="nx" data-act="bkSnooze" aria-label="あとで">×</button></div>`:S.sample?`<div class="banner"><span>いまはサンプルの会です。触って試せます。</span><button data-act="clearSample">消して始める</button></div>`:'';
   if(tab!=='seats')seatEdit=false;
   document.body.classList.toggle('ed-mode',tab==='layout'||(tab==='seats'&&seatEdit));
   document.body.className=document.body.className.replace(/\btab-\S+/g,'').trim()+' tab-'+tab;document.body.classList.toggle('ed-mode',tab==='layout'||(tab==='seats'&&seatEdit));requestAnimationFrame(()=>{if(!document.body.classList.contains('ed-mode')){fitCv();return}const st=$('#st'),ed=$('#ed'),h0=[st.style.height,ed.style.height];fitCv();if(tab==='seats'&&seatEdit&&st.style.height!==h0[0])drawCanvas('st');if(tab==='layout'&&ed.style.height!==h0[1])drawCanvas('ed')});applyOpt&&applyOpt();
-  renderTop();renderInfo();renderStats();renderCap();renderMembers();renderPay();renderBook();renderInv();renderNext();renderTodo();renderSeats();renderLayout();updHist();
+  renderTop();renderInfo();renderStats();renderCap();renderMembers();renderPay();renderBook();renderInv();renderNext();renderTodo();renderSeats();renderLayout();updHist();setTimeout(navSync,0);
 }
-function renderTop(){
-  const cd=day(),opt=d=>{const ps=partiesOf(d);return`<option value="${esc(d.id)}"${d===cd?' selected':''}>${esc(fmtDay(d.date))}　${esc(d.title||'無題の日')}${ps.length>1?`（${ps.length}次会まで）`:''}</option>`};
-  const up=S.days.filter(d=>!dayPast(d)).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')),wait=S.days.filter(d=>dayPast(d)&&!dayDone(d)).sort((a,b)=>b.date.localeCompare(a.date)),past=S.days.filter(d=>dayPast(d)&&dayDone(d)).sort((a,b)=>b.date.localeCompare(a.date));
-  const isDone=d=>dayPast(d)&&dayDone(d),openN=up.length+wait.length,doneN=past.length;
-  let dv=(S.opt&&S.opt.dview)||'open';if(isDone(cd))dv='done';else dv='open';S.opt.dview=dv;
-  $('#dseg').innerHTML=`<button type="button" data-act="dview" data-v="open" class="${dv==='open'?'on':''}">これから<b>${openN}</b></button><button type="button" data-act="dview" data-v="done" class="${dv==='done'?'on':''}">終わった<b>${doneN}</b></button>`;
-  const eh=dv==='done'?past.map(opt).join(''):(wait.length?`<optgroup label="精算まち（${wait.length}）">${wait.map(opt).join('')}</optgroup>`:'')+(up.length?`<optgroup label="これから（${up.length}）">${up.map(opt).join('')}</optgroup>`:'');if($('#evsel').innerHTML!==eh)$('#evsel').innerHTML=eh;
-  const ph=partiesOf(cd).map(e=>`<button data-act="selParty" data-id="${esc(e.id)}" class="${e.id===S.cur?'on':''}">${esc(e.title||'次会')}${e.shop&&e.shop.name?'・'+esc(e.shop.name):''}</button>`).join('')+`<button class="addp" data-act="newParty">＋ 次会</button>`;if($('#ptabs').innerHTML!==ph)$('#ptabs').innerHTML=ph;
-  setHH&&setHH();
-}
-function renderInfo(){
-  const e=ev();
-  {const ml=mapLink(e.shop),a=$('#maplk');a.href=ml||'#';a.classList.toggle('off',!ml)}
-  const d=day();$('#dayh').innerHTML=(()=>{if(!d.date)return'この日';const t=new Date();t.setHours(0,0,0,0);const n=Math.round((new Date(d.date+'T00:00')-t)/864e5);return n>0?`あと<b style="color:var(--ember);font-size:15px">${n}</b>日`:n===0?'<b style="color:var(--ember)">今日！</b>':`${-n}日前`})()+(dayPast(d)?'<span class="done">済</span>':'');$('#infoh').textContent=`次会の情報（${e.title||'次会'}）`;
-  document.querySelectorAll('[data-d]').forEach(el=>setVal(el,d[el.dataset.d]));
-  document.querySelectorAll('[data-f]').forEach(el=>setVal(el,e[el.dataset.f]));$('#evDate').textContent=e.date?fmtDate(e.date):'日時を選ぶ（未定）';$('#evDate').classList.toggle('empty',!e.date);
-  document.querySelectorAll('[data-s]').forEach(el=>setVal(el,e.shop[el.dataset.s]));
-  $('#capseg').innerHTML=`<button data-act="cap" data-v="1" class="${e.capOn?'on':''}">あり</button><button data-act="cap" data-v="0" class="${e.capOn?'':'on'}">なし</button>`;
-  $('#capnum').style.display=e.capOn?'flex':'none';
-  renderLinks();
-}
-function renderLinks(){const u=safeUrl(ev().shop.tabelog);$('#tblink').innerHTML=u?`<a class="iglink" href="${esc(u)}" target="_blank" rel="noopener">開く</a>`:''}
+
+
+
 function capText(e){const g=goCount(e);if(!e.capOn)return{t:`参加 ${g}人`,over:false};const c=+e.cap||0;return{t:`参加 ${g}人 / 上限 ${c}人`+(g>c?`　${g-c}人オーバーしています`:`　あと${c-g}人`),over:g>c}}
-function renderCap(){const e=ev(),c0=capText(e),sk=seatKeys(e).length,nos=go0=>sk?go0.length-Object.keys(liveSeats(e)).length:0,c={...c0,t:c0.t+(nos(e.members.filter(m=>m.status==='go'))>0?`・席がまだ ${nos(e.members.filter(m=>m.status==='go'))}人`:(sk&&e.members.some(m=>m.status==='go')?'・全員の席OK':''))},go=e.members.filter(m=>m.status==='go'),mm=go.filter(m=>m.sex==='m').length,ff=go.filter(m=>m.sex==='f').length,un=go.length-mm-ff;$('#capline').innerHTML=(c.over?`<span class="warnline">${esc(c.t)}</span>`:esc(c.t))+`<br><span class="sub">参加のうち　男性 ${mm}・女性 ${ff}${un?`・未設定 ${un}`:''}</span>`}
-function renderStats(){
-  const e=ev(),g=goCount(e),seats=seatKeys(e).length,wait=e.members.filter(m=>m.status==='wait').length,ls=Object.keys(liveSeats(e)).length,st=settle(day()),need=st.tr.length,ok=st.tr.filter(t=>isDoneK(t.from.k+">"+t.to.k)).length;
-  $('#stats').innerHTML=`<span>参加 <b>${g}</b>人${wait?`・待ち ${wait}`:''}</span>${seats?`<span class="${ls<g?'w':''}">席 ${ls}/${g}${seats<g?`・${g-seats}席たりない`:''}</span>`:'<span>席表なし</span>'}${need?`<span>精算 ${ok}/${need}</span>`:''}`;
-}
+function renderCap(){setTimeout(()=>{const c=$('#capline');c.hidden=/^参加 \d+人$/.test(c.textContent)},0);const e=ev(),c0=capText(e),sk=seatKeys(e).length,nos=go0=>sk?go0.length-Object.keys(liveSeats(e)).length:0,c={...c0,t:c0.t+(nos(e.members.filter(m=>m.status==='go'))>0?`・席がまだ ${nos(e.members.filter(m=>m.status==='go'))}人`:(sk&&e.members.some(m=>m.status==='go')?'・全員の席OK':''))},go=e.members.filter(m=>m.status==='go'),mm=go.filter(m=>m.sex==='m').length,ff=go.filter(m=>m.sex==='f').length,un=go.length-mm-ff;$('#capline').innerHTML=(c.over?`<span class="warnline">${esc(c.t)}</span>`:esc(c.t))+(mm+ff?`<br><span class="sub">参加のうち　男性 ${mm}・女性 ${ff}${un?`・未設定 ${un}`:''}</span>`:'')}
+
 function renderMembers(){
   const e=ev(),c={all:e.members.length,go:0,wait:0,no:0,unpaid:0};
   e.members.forEach(m=>{c[m.status]++;if(m.status==='go'&&!m.paid)c.unpaid++});
@@ -890,7 +956,7 @@ function renderMembers(){
   $('#filt').innerHTML=F.map(([k,l])=>`<button data-act="filt" data-v="${k}" class="${filter===k?'on':''}">${l} ${c[k]}</button>`).join('');
   const item=m=>{const ig=normIg(m.ig),v=visits(e,m);return`
   <li class="m st-${m.status}">
-    <div class="mtop"><button class="mname" data-act="editM" data-id="${esc(m.id)}" aria-label="${esc(m.name)}を編集"><span class="nmt">${esc(m.name)}</span>${(()=>{const b=bookOf(m);return b&&b.year?`<span class="yr">${ys(b.year)}</span>`:''})()}<span class="tagf${v?' n':''}">${v?`${v+1}回目`:'初参加'}</span>${partOf(m)<1?`<span class="ptag">途中 ${partTxt(partOf(m))}</span>`:''}</button>${m.sex==='m'||m.sex==='f'?`<span class="sexb s-${m.sex}" aria-label="${m.sex==='m'?'男性':'女性'}（名前をタップで変更）">${m.sex==='m'?'男':'女'}</span>`:''}<button class="stb s-${m.status}" data-act="stc" data-id="${esc(m.id)}" aria-label="出欠：${ST[m.status]}（タップで切り替え）">${ST[m.status]}</button></div>
+    <div class="mtop"><button class="mname" data-act="editM" data-id="${esc(m.id)}" aria-label="${esc(m.name)}を編集"><span class="nmt">${esc(m.name)}</span>${(()=>{const b=bookOf(m);return b&&b.year?`<span class="yr">${ys(b.year)}</span>`:''})()}<span class="tagf${v?' n':''}">${v?`${v+1}回目`:'初参加'}</span>${partOf(m)<1?`<span class="ptag">途中参加</span>`:''}</button>${m.sex==='m'||m.sex==='f'?`<span class="sexb s-${m.sex}" aria-label="${m.sex==='m'?'男性':'女性'}（名前をタップで変更）">${m.sex==='m'?'男':'女'}</span>`:''}<button class="stb s-${m.status}" data-act="stc" data-id="${esc(m.id)}" aria-label="出欠：${ST[m.status]}（タップで切り替え）">${ST[m.status]}</button></div>
     ${(ig&&S.opt.ig)||m.memo?`<div class="msub">${ig&&S.opt.ig?`<span>@${esc(ig)}${/^[a-z0-9._]{1,30}$/.test(ig)?` <a class="iglink" href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener">インスタ</a>`:''}</span>`:''}${m.memo?`<span class="memo2">メモ：${esc(m.memo)}</span>`:''}</div>`:''}${(()=>{const bb=bookOf(m);return bb&&bb.note?`<div class="msub"><span class="note2">⚠ ${esc(bb.note)}</span></div>`:''})()}
   </li>`};
   const so=(S.opt&&S.opt.msort)||'year',srt=a=>{const r=[...a];const ky=m=>{const b=bookOf(m);return b&&+b.year?yv(b.year):1e9},bi=m=>{const b=bookOf(m);return b?S.book.indexOf(b):1e6};
@@ -1075,7 +1141,7 @@ let ovImg={key:'',url:'',busy:null};
 const ovImgHTML=()=>`<button class="primary" data-act="ovSave" style="width:100%;min-height:52px;font-size:17px;margin-bottom:6px">📥 この席表を画像で保存</button><p class="sub" id="ovmsg" style="margin:0 2px 8px;font-size:13px">ボタンで保存できないときは、下の画像を長押し →「画像をダウンロード」</p><img src="${ovImg.url}" alt="席表の画像（長押しで保存）" class="ovimg">`;
 function makeOvImg(key){clearTimeout(ovImg.t);ovImg.t=setTimeout(async()=>{if(ovImg.key===key&&ovImg.url)return;try{const blob=await makeImage();const url=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob)});ovImg={key,url,blob};if(tab==='seats'&&!seatEdit&&$('#stview')&&!$('#stview .nolay'))$('#stview').innerHTML=ovImgHTML()}catch(_){}} ,250)}
 function renderOv(){const e=ev(),box=$('#stview');if(!box)return;
-  $('#v-seats .ovbtns').style.display=e.items.length?'':'none';
+  $('#v-seats .ovbtns').style.display=e.items.length?'':'none';$('#v-seats').classList.toggle('nol',!e.items.length);
   /* claude.ai の中のAndroidは「共有」を開いても保存しかできないので、席タブの保存ボタン1つにまとめる（GitHub Pages では共有が使えるので残す） */
   const shb=$('#v-seats .ovbtns [data-act=img]');if(shb)shb.style.display=IS_ANDROID&&IN_CLAUDE?'none':'';
   if(!e.items.length){box.innerHTML=`<div class="nolay"><img src="hr/3.png" width="84" height="84" alt=""><b>まずは、お店の席の形を作ろう！</b><p>近い形をタップするだけで置けるよ。あとで自由に直せます</p>
@@ -1393,7 +1459,7 @@ function showDM(){
    <label>出欠の締切（任意）<div class="inline"><input type="date" id="iv-by" value="${esc(d.rsvpBy||'')}"><button type="button" id="iv-byc" style="flex:none">なし</button></div></label>
    <label>送る文（ここで直接なおしてもOK）<textarea id="dmt" style="min-height:240px;font-size:15px"></textarea></label><p class="sub" id="dmmsg" style="margin:0"></p>
    <button type="button" id="dmlearn" class="learn" hidden>✍ なおした書き方を、次からも使う</button>
-   <button class="share" id="dmcopy" style="width:100%;min-height:50px;font-size:17px;margin-top:4px">📋 コピーしてLINEに貼る</button>
+   <div class="two"><button type="button" class="lnb" id="dmline">LINEで送る</button><button type="button" id="dmcopy">コピー</button></div>
    <div class="btns" style="justify-content:space-between;margin-top:8px"><button id="dmtpl">✎ かたちを変える</button><button id="mclose">閉じる</button></div>`);
   const upd=()=>{$('#dmt').value=invText2(d);$('#dmlearn').hidden=true};upd();
   $('#dmt').oninput=()=>{$('#dmlearn').hidden=$('#dmt').value.trim()===invText2(d).trim()};
@@ -1406,7 +1472,7 @@ function showDM(){
   $('#iv-past').onclick=x=>{const b=x.target.closest('[data-pi]');if(!b)return;d.inv=past[+b.dataset.pi];d.invAt=Date.now();$('#iv-m').value=d.inv;upd();soft()};
   $('#iv-m').oninput=x=>{d.inv=x.target.value;d.invAt=Date.now();upd();soft()};
   $('#iv-by').onchange=x=>{d.rsvpBy=x.target.value;upd();soft()};$('#iv-byc').onclick=()=>{d.rsvpBy='';$('#iv-by').value='';upd();soft()};
-  $('#mclose').onclick=closeModal;$('#dmtpl').onclick=()=>showDmTpl(showDM);
+  $('#mclose').onclick=closeModal;$('#dmtpl').onclick=()=>showDmTpl(showDM);$('#dmline').onclick=()=>{const v=$('#dmt').value;d.invSent=1;closeModal();commit();sendLine(v,'LINEを開きました。グループを選んで送ってね')};
   $('#dmcopy').onclick=async()=>{const t=$('#dmt');try{await navigator.clipboard.writeText(t.value);$('#dmmsg').textContent='コピーしました。LINEやインスタのDMに貼ってください';hrPop();if(!d.invSent){d.invSent=1;commit(false)}}catch(err){t.focus();t.select();$('#dmmsg').textContent='自動でコピーできませんでした。選択されている文字を長押しして「コピー」を押してください'}};
 }
 function showSettings(){
@@ -1417,32 +1483,32 @@ function showSettings(){
    <button type="button" id="st-gas" style="width:100%;min-height:50px;margin-top:10px;text-align:left">🔗 Googleの入力ページ（自分で設置した人向け）${S.opt.gasUrl?'：つながっています':''}</button>
    <button type="button" id="st-join" style="width:100%;min-height:50px;margin-top:10px;text-align:left">📋 コピーした精算の招待で参加</button>
    <button type="button" id="st-bk" style="width:100%;min-height:50px;margin-top:10px;text-align:left">💾 バックアップ（保存・戻す）</button>
-   <button type="button" id="st-tip" style="width:100%;min-height:50px;margin-top:8px;text-align:left">💡 チュートリアルをもう一度見る</button>
+   <button type="button" id="st-tip" style="width:100%;min-height:50px;margin-top:8px;text-align:left">💡 ヒントをもう一度見る</button>
    <div class="st2col"><button type="button" id="st-home">📱 ホーム画面に置く</button><button type="button" id="st-fb">✉ 感想・バグを送る</button></div>
    <div class="st-reset">${(()=>{try{return localStorage.getItem(LS+'-prev')}catch(_){return null}})()?'<button type="button" id="st-undoreset">↺ リセット前のデータに戻す</button>':''}<button type="button" id="st-reset">🗑 全部リセットして、はじめから</button></div>
    <div class="btns"><button type="button" id="st-dmtpl">招待文のかたち</button><button id="mclose">閉じる</button></div>`);
-  $('#st-reset').onclick=async()=>{if(!await ask('会・メンバー帳・設定を全部消して、はじめて開いたときの状態に戻します。チュートリアルも最初から出ます。消す前のデータはとっておくので、設定からいつでも戻せます。','リセットする'))return;
+  $('#st-reset').onclick=async()=>{if(!await ask('会・メンバー帳・設定を全部消して、はじめて開いたときの状態に戻します。ヒントも最初から出ます。消す前のデータはとっておくので、設定からいつでも戻せます。','リセットする'))return;
     try{localStorage.setItem(LS+'-prev',JSON.stringify(S))}catch(_){}
     try{localStorage.removeItem(LSG);localStorage.removeItem(LSH)}catch(_){}
-    S={events:[],days:[],book:[],cur:null,sample:false,v:4,opt:{}};sel=null;selIds=[];tab='info';closeModal();views.ed.for=null;views.st.for=null;
-    applyOpt();render();resetHist();dirty=true;save();window.scrollTo(0,0);toast('リセットしました');setTimeout(showSetup,300)};
+    S={events:[],days:[],book:[],cur:null,sample:false,v:4,opt:{}};sel=null;selIds=[];tab='home';closeModal();views.ed.for=null;views.st.for=null;
+    applyOpt();render();resetHist();dirty=true;save();window.scrollTo(0,0);toast('リセットしました')};
   if($('#st-undoreset'))$('#st-undoreset').onclick=async()=>{let D=null;try{D=migrate(JSON.parse(localStorage.getItem(LS+'-prev')))}catch(_){}
     if(!D){toast('戻せるデータがありませんでした');return}
-    if(!await ask(`リセット前のデータ（日 ${D.days.length}件・メンバー ${D.book.length}人）に戻します。いまのデータは消えます。いいですか？`,'戻す'))return;
-    S=D;ensureDays();try{localStorage.removeItem(LS+'-prev')}catch(_){}closeModal();views.ed.for=null;views.st.for=null;render();resetHist();dirty=true;save();toast('リセット前のデータに戻しました')};
-  $('#st-url').onclick=()=>{closeModal();setTimeout(showUrlSetup,200)};$('#st-gas').onclick=()=>{closeModal();setTimeout(showGasSetup,200)};$('#st-join').onclick=()=>{closeModal();quickJoin()};$('#st-bk').onclick=showBackup;$('#st-home').onclick=showHome;$('#st-fb').onclick=showFeedback;$('#st-tip').onclick=()=>{S.opt.tips={};S.opt.tipsOff=0;S.opt.nudgeOff=0;closeModal();tab='info';commit();toast('チュートリアルをはじめから出します')};
+    if(!await ask(`リセット前のデータ（会 ${D.days.length}件・メンバー ${D.book.length}人）に戻します。いまのデータは消えます。いいですか？`,'戻す'))return;
+    S=D;ensureDays();try{localStorage.removeItem(LS+'-prev')}catch(_){}closeModal();tab='home';views.ed.for=null;views.st.for=null;render();resetHist();dirty=true;save();toast('リセット前のデータに戻しました')};
+  $('#st-url').onclick=()=>{closeModal();setTimeout(showUrlSetup,200)};$('#st-gas').onclick=()=>{closeModal();setTimeout(showGasSetup,200)};$('#st-join').onclick=()=>{closeModal();quickJoin()};$('#st-bk').onclick=showBackup;$('#st-home').onclick=showHome;$('#st-fb').onclick=showFeedback;$('#st-tip').onclick=()=>{S.opt.tips={};S.opt.tipsOff=0;S.opt.nudgeOff=0;closeModal();tab='home';commit();toast('ヒントをはじめから出します。会をひらいてみてね')};
   $('#st-book').onclick=()=>{closeModal();prevTab=tab==='book'?prevTab:tab;tab='book';render();window.scrollTo(0,0)};
   $('#yk-seg').onclick=x=>{const b=x.target.closest('[data-yk]');if(!b)return;const was=S.opt.yk||'join';S.opt.yk=b.dataset.yk;$('#yk-seg').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b));$('#yk-note').textContent=yk()[3]+'になります';applyOpt();commit();
     if(was!==S.opt.yk&&S.book.some(z=>+z.year)&&((was==='age')!==(S.opt.yk==='age')))toast('年齢⇔年の切り替えです。メンバー帳で「並べ直す」を押すと、新しい向きで並びます')};
   $('#mclose').onclick=closeModal;$('#st-dmtpl').onclick=showDmTpl;
 }
 let prevTab='info';
-function showSetup(){
-  modal(`<div class="setup"><p class="sub" style="margin:0">はじめに（最初だけ）</p><h2 style="font-size:20px;margin:4px 0 6px">メンバーの「年次」は何で決めますか？</h2>
+function showSetup(next){
+  modal(`<div class="setup"><p class="sub" style="margin:0">最初だけ聞くね</p><h2 style="font-size:20px;margin:4px 0 6px">メンバーの「年次」は何で決めますか？</h2>
    <p class="sub" style="margin:0">割り勘の傾斜（上の人ほど多め）の順番に使います。あとから設定（⚙）で変えられます</p>
    <div class="yk">${Object.entries(YK).map(([k,v])=>`<button type="button" data-yk="${k}"><b>${v[0]}</b><small>${{join:'会社の仲間なら。例：2015',grad:'学校の仲間なら。例：2014',birth:'友達どうしなら。例：1992',age:'その場の年齢で。例：34（毎年変わります）'}[k]}</small></button>`).join('')}</div>
    </div>`);
-  $('#mbox').querySelectorAll('[data-yk]').forEach(b=>b.onclick=()=>{S.opt.yk=b.dataset.yk;S.opt.ykSet=1;closeModal();applyOpt();commit();toast(`「${YL()}」で並べます`);setTimeout(showNewEvent,250)});
+  $('#mbox').querySelectorAll('[data-yk]').forEach(b=>b.onclick=()=>{S.opt.yk=b.dataset.yk;S.opt.ykSet=1;closeModal();applyOpt();commit();toast(`「${YL()}」で並べます`);setTimeout(()=>(typeof next==='function'?next:showNewEvent)(),250)});
 }
 const DMB_DEFAULT={head:'詳細だよ〜！',foot:'遅れそうなときはこのDMに連絡してね！',items:[['締切','【出欠】',1],['日時','【日時】',1],['店名','【お店】',1],['住所','【住所】',1],['地図','【地図】',1],['食べログ','【食べログ】',0],['メモ','【メモ】',1],['席','【席】',1]]};
 const DMB_OLD={'日時':'📅 ','店名':'📍 ','住所':'🏠 ','地図':'🗺 ','食べログ':'🔗 ','メモ':'📝 ','席':''};
@@ -1464,7 +1530,7 @@ function showDmTpl(back){
   $('#db-l').oninput=x=>{const t=x.target;if(t.dataset.i!=null){B.items[+t.dataset.i][1]=t.value;pv()}};
   $('#db-h').oninput=x=>{B.head=x.target.value;pv()};$('#db-f').oninput=x=>{B.foot=x.target.value;pv()};
   $('#mclose').onclick=()=>{closeModal();if(back)back()};$('#mclose').textContent=back?'← もどる':'やめる';
-  $('#tplsave').onclick=()=>{S.dmB=B;closeModal();commit();toast('招待文のかたちを保存しました（↶で戻せます）');if(back)back()};
+  $('#tplsave').onclick=()=>{S.dmB=B;closeModal();commit();toast('招待文のかたちを保存しました');if(back)back()};
   draw();
 }
 /* 旧版（使っていません） */
@@ -1547,15 +1613,10 @@ function renderPay(){
   $('#pn-prev').style.visibility=payStep>1?'visible':'hidden';$('#pn-next').style.display=payStep<4?'':'none';
   $('#pn-next').textContent=payStep===3?'受け取りへ →':'次へ →';
   /* ① 立替 */
-  if(!($('#st1').contains(ae)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))$('#st1').innerHTML=ps.map(e=>{const go=e.members.filter(m=>m.status==='go'),k=e.payer&&+e.total>0;
-    return`<div class="pc"><div class="h"><b>${esc(e.title||'次会')}${e.shop&&e.shop.name?' <span style="font-weight:400">'+esc(e.shop.name)+'</span>':''}</b><small>${go.length}人${k?'・<span class="ok2">OK</span>':''}</small></div>
-    <div class="g"><label style="margin:0;font-size:12px">立て替えた人<select data-pp="${esc(e.id)}"><option value="">未定</option>${go.map(m=>`<option value="${esc(m.id)}"${m.id===e.payer?' selected':''}>${esc(m.name)}</option>`).join('')}</select></label>
-    <label style="margin:0;font-size:12px">払った額<div class="inline"><input type="number" inputmode="numeric" min="0" data-pt="${esc(e.id)}" data-k="total" value="${esc(e.total||'')}" placeholder="0"><span>円</span></div></label></div>
-    <div class="sub" style="font-size:12px;margin-top:8px">傾斜（上の人 ×${num(e.hi,1.3).toFixed(2)} 〜 下の人 ×${num(e.lo,0.8).toFixed(2)}）</div>
-    <div class="preset">${PRESETS.map(([l,h,lo])=>`<button type="button" data-act="preset" data-pid="${esc(e.id)}" data-h="${h}" data-l="${lo}" class="${Math.abs(num(e.hi,1.3)-h)<1e-6&&Math.abs(num(e.lo,0.8)-lo)<1e-6?'on':''}">${l}</button>`).join('')}</div>
-    <details data-od="${esc(e.id)}"${openD.has(e.id)?' open':''}><summary>細かく変える</summary><div class="stp"><div>上<button type="button" data-act="hl" data-pid="${esc(e.id)}" data-k="hi" data-v="-0.05">−</button><b>×${num(e.hi,1.3).toFixed(2)}</b><button type="button" data-act="hl" data-pid="${esc(e.id)}" data-k="hi" data-v="0.05">＋</button></div><div>下<button type="button" data-act="hl" data-pid="${esc(e.id)}" data-k="lo" data-v="-0.05">−</button><b>×${num(e.lo,0.8).toFixed(2)}</b><button type="button" data-act="hl" data-pid="${esc(e.id)}" data-k="lo" data-v="0.05">＋</button></div></div></details></div>`}).join('')||'<p class="sub">次会がありません</p>';
+  accInit(d,isSplit?[]:ps,xs);
+  if(!($('#st1').contains(ae)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))$('#st1').innerHTML=isSplit?'':ps.map(p1Party).join('');
   /* ほかの立て替え（①入力・②内訳） */
-  let x2html=()=>'';{const people=dayPeople(d),xs2=d.extras||[];
+  {const people=dayPeople(d),xs2=d.extras||[];
    const xcard=x=>{const amt=+x.amt||0,rs=extraShares(d,x),mn=rs.length?Math.min(...rs.map(r=>r.amt)):0,mx=rs.length?Math.max(...rs.map(r=>r.amt)):0,pickN=(x.who||[]).filter(k=>people.some(p=>p.k===k)).length;
      const G=d.guest,me=G&&G.me;
      if(G&&x.host){const pr=people.find(p=>p.k===x.pay),out=(x.outs||[]).includes(me);return`<div class="pc xc xro${out?' xout':''}"><div class="xrow"><b class="xt">${esc(x.t||'立て替え')}</b><span class="xamt">${yen(amt)}</span></div><p class="sub" style="margin:0;font-size:12px">立替：${pr?esc(pr.name):'未定'}・${x.mode==='pick'?`${pickN}人で`:'全員で'}割る${rs.length&&!out?`・あなたは ${yen((rs.find(r=>r.k===me)||{}).amt||0)}`:''}</p>${me&&(x.mode!=='pick'||(x.who||[]).includes(me))?`<button type="button" class="xoutb${out?' on':''}" data-act="xOut" data-xid="${esc(x.id)}">${out?'✓ 自分は入っていない（外しています）':'自分はこれに入っていない'}</button>`:''}</div>`}
@@ -1563,13 +1624,12 @@ function renderPay(){
      if(G&&x.mine&&!x.more)return`<div class="pc xc xq"><div class="qchips">${['タクシー','ガソリン','駐車場','高速','宿','食べ物','飲み物','お土産'].map(w=>`<button type="button" data-act="xQuick" data-xid="${esc(x.id)}" data-w="${w}" class="${x.t===w?'on':''}">${w}</button>`).join('')}</div>
       <div class="xrow"><input data-xid="${esc(x.id)}" data-xk="t" value="${esc(x.t||'')}" placeholder="なにに？" aria-label="なにに立て替えたか"><input type="number" inputmode="numeric" min="0" data-xid="${esc(x.id)}" data-xk="amt" value="${esc(x.amt||'')}" placeholder="金額" aria-label="金額" style="flex:0 0 96px"><span style="flex:none">円</span><button type="button" class="xdel" data-act="xDel" data-xid="${esc(x.id)}" aria-label="消す">×</button></div>
       <p class="sub" style="margin:6px 0 0;font-size:12px">${x.mode==='pick'?`${pickN}人で割る`:'全員で割る'}${xHL(x)[0]>1?'・傾斜あり':''} <button type="button" class="linkb" data-act="xMore" data-xid="${esc(x.id)}">割る人・傾斜を変える</button></p></div>`;
-     return`<div class="pc xc">${G&&x.mine?`<p style="margin:0 0 6px;text-align:right"><button type="button" class="linkb" data-act="xMore" data-xid="${esc(x.id)}">かんたん表示にもどす</button></p>`:''}${x.src==='guest'?`<p class="xby">📨 ${esc((people.find(p=>p.k===x.by)||{}).name||'')}さんが入力</p>`:''}<div class="xrow"><input data-xid="${esc(x.id)}" data-xk="t" value="${esc(x.t||'')}" placeholder="なにに？（例：タクシー代・プレゼント）" aria-label="なにに立て替えたか"><button type="button" class="xdel" data-act="xDel" data-xid="${esc(x.id)}" aria-label="この立て替えを消す">×</button></div>
-      <div class="g"><label style="margin:0;font-size:12px">立て替えた人<select data-xid="${esc(x.id)}" data-xk="pay"${lockPay?' disabled':''}><option value="">未定</option>${people.map(p=>`<option value="${esc(p.k)}"${p.k===x.pay?' selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
-      <label style="margin:0;font-size:12px">払った額<div class="inline"><input type="number" inputmode="numeric" min="0" data-xid="${esc(x.id)}" data-xk="amt" value="${esc(x.amt||'')}" placeholder="0"><span>円</span></div></label></div>
+     const bd=`<div class="pc xc">${G&&x.mine?`<p style="margin:0 0 6px;text-align:right"><button type="button" class="linkb" data-act="xMore" data-xid="${esc(x.id)}">かんたん表示にもどす</button></p>`:''}<div class="xrow"><input data-xid="${esc(x.id)}" data-xk="t" value="${esc(x.t||'')}" placeholder="なにに？（例：タクシー代・プレゼント）" aria-label="なにに立て替えたか"><button type="button" class="xdel" data-act="xDel" data-xid="${esc(x.id)}" aria-label="この立て替えを消す">×</button></div>
+      <div class="g"><label style="margin:0;font-size:12px">払った額<div class="inline"><input type="number" inputmode="numeric" min="0" data-xid="${esc(x.id)}" data-xk="amt" value="${esc(x.amt||'')}" placeholder="0"><span>円</span></div></label><label style="margin:0;font-size:12px">払った人<select data-xid="${esc(x.id)}" data-xk="pay"${lockPay?' disabled':''}><option value="">選ぶ</option>${people.map(p=>`<option value="${esc(p.k)}"${p.k===x.pay?' selected':''}>${esc(p.name)}</option>`).join('')}</select></label></div>
       <div class="xopt"><span>割る人</span><div class="xseg"><button type="button" data-act="xMode" data-xid="${esc(x.id)}" data-v="all" class="${x.mode!=='pick'?'on':''}">全員（${people.length}人）</button><button type="button" data-act="xMode" data-xid="${esc(x.id)}" data-v="pick" class="${x.mode==='pick'?'on':''}">選ぶ${x.mode==='pick'?`（${pickN}人）`:''}</button></div></div>
       ${x.mode==='pick'?`<div class="xwho">${people.map(p=>`<button type="button" data-act="xWho" data-xid="${esc(x.id)}" data-k="${esc(p.k)}" class="${(x.who||[]).includes(p.k)?'on':''}" aria-pressed="${(x.who||[]).includes(p.k)}">${esc(p.name)}</button>`).join('')}</div>${pickN?'':'<p class="sub" style="font-size:12px;margin:2px 0 0">割る人をタップして選んでね（タクシーに乗った人など）</p>'}`:''}
-      <div class="xopt"><span>傾斜</span><div class="preset xpre">${(()=>{const[h0,l0]=xHL(x);return PRESETS.map(([l,h,lo])=>`<button type="button" data-act="xPre" data-xid="${esc(x.id)}" data-h="${h}" data-l="${lo}" class="${Math.abs(h0-h)<1e-6&&Math.abs(l0-lo)<1e-6?'on':''}">${l}</button>`).join('')})()}</div></div>
-      <p class="xsum">${amt>0&&rs.length?(mn===mx?`1人 <b>${yen(mn)}</b>（${rs.length}人）`:`1人 <b>${yen(mn)}〜${yen(mx)}</b>（${rs.length}人）`)+((()=>{const ov=rs.reduce((q,r)=>q+r.amt,0)-amt;return ov>0?`<small class="sub" style="display:block;font-size:11px">100円単位にしたので ${yen(ov)} 多め（立て替えた人へ）</small>`:''})())+(x.pay?'':'・<span class="warn2">立て替えた人が未定</span>'):'<span class="sub">金額と割る人を入れると、1人いくらか出ます</span>'}</p></div>`};
+      ${G?`<div class="xopt"><span>傾斜</span><div class="preset xpre">${(()=>{const[h0,l0]=xHL(x);return PRESETS.map(([l,h,lo])=>`<button type="button" data-act="xPre" data-xid="${esc(x.id)}" data-h="${h}" data-l="${lo}" class="${Math.abs(h0-h)<1e-6&&Math.abs(l0-lo)<1e-6?'on':''}">${l}</button>`).join('')})()}</div></div>`:''}
+      <p class="xsum">${amt>0&&rs.length?(mn===mx?`1人 <b>${yen(mn)}</b>（${rs.length}人）`:`1人 <b>${yen(mn)}〜${yen(mx)}</b>（${rs.length}人）`)+((()=>{const ov=rs.reduce((q,r)=>q+r.amt,0)-amt;return ov>0?`<small class="sub" style="display:block;font-size:11px">100円単位にしたので ${yen(ov)} 多め（立て替えた人へ）</small>`:''})())+(x.pay?'':'・<span class="warn2">立て替えた人が未定</span>'):'<span class="sub">金額と割る人を入れると、1人いくらか出ます</span>'}</p></div>`;return G?bd:p1Extra(d,x,people,rs,bd)};
    const G=d.guest,meP=G&&people.find(p=>p.k===G.me),gotN=d.share&&d.share.got?Object.keys(d.share.got).length:0;
    const shareBox=isSplit?(G?`<div class="sharebox guest"><p><b>📨 ${esc(G.host?G.host+'さん':'幹事さん')}の精算に参加中</b><br>${meP?`<b>${esc(meP.name)}</b>さんとして書いています <button type="button" class="linkb" data-act="xWho2">名前を変える</button>`:'<button type="button" class="linkb" data-act="xWho2">あなたの名前を選ぶ</button>'}</p>
        <button type="button" class="xsend" data-act="xReply"${meP?'':' disabled'}>📤 幹事にLINEで送る</button><button type="button" class="linkb" data-act="xJoin" style="margin-top:6px">📋 幹事の最新の招待をコピーして読みこむ</button></div>`
@@ -1577,70 +1637,37 @@ function renderPay(){
        <div class="sb2"><button type="button" class="xsend" data-act="gInvite">📤 入力ページを送る</button><button type="button" class="xsend b2" data-act="gPull">🔄 最新を取りこむ</button></div>
        <p class="sub" style="font-size:12px;margin:6px 0 0">${d.share&&d.share.pulled?`最後に取りこんだ時刻 ${new Date(d.share.pulled).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})}${gasWorks?'・30秒ごとに自動更新中':''}`:'まだ取りこんでいません'}</p>
        <details class="lineway"><summary>LINEでやりとりする方法（入力ページが使えないとき）</summary><div class="sb2" style="margin-top:8px"><button type="button" class="xsend b2" data-act="xInvite">📤 LINEで招待</button><button type="button" class="xsend b2" data-act="xReplies">📥 返信を貼る</button></div></details></div>`
-     :`<div class="sharebox"><p><b>👥 みんなに書いてもらう</b><br><span class="sub">① 招待をLINEで送る → ② みんながリンクを開いて自分の分を書いて返信 → ③ 届いた返信の<b>リンクをタップ</b>するだけで取りこみ（直して送り直されたら、またタップ）</span></p>
-       <div class="sb2"><button type="button" class="xsend b2" data-act="xInvite">📤 招待を送る</button><button type="button" class="xsend" data-act="xQuickRep">📋 コピーした返信を取りこむ</button></div><button type="button" class="linkb" data-act="xReplies" style="margin-top:4px">貼りつけ欄を開く</button>${gotN?`<p class="sub" style="font-size:12px;margin:6px 0 0">返信ずみ：${Object.keys(d.share.got).map(k=>esc((people.find(p=>p.k===k)||{}).name||'?')).join('・')}（${gotN}人）</p>`:''}</div>`):'';
+     :`<div class="sharebox"><p><b>👥 みんなに書いてもらう</b><br><span class="sub">リンクを送ると、それぞれが自分の立て替えを入れて返してくれます。<b>返ってきたリンクを押すと、ここに入ります</b></span></p>
+       <div class="sb2"><button type="button" class="xsend" data-act="xInvite">LINEで入力をお願いする</button><button type="button" class="xsend b2" data-act="xQuickRep">コピーした返信を取りこむ</button></div><button type="button" class="linkb" data-act="xReplies" style="margin-top:4px">貼りつけ欄を開く</button>${gotN?`<p class="sub" style="font-size:12px;margin:6px 0 0">返信ずみ：${Object.keys(d.share.got).map(k=>esc((people.find(p=>p.k===k)||{}).name||'?')).join('・')}（${gotN}人）</p>`:''}</div>`):'';
    const hostX=G?xs2.filter(x=>x.host):[],ownX=G?xs2.filter(x=>!x.host):xs2;
-   if(!($('#st1x').contains(ae)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))$('#st1x').innerHTML=shareBox+(isSplit?'':'<div class="subh">ほかの立て替え（タクシー・プレゼントなど）</div>')
-     +(people.length?(G?'<div class="subh">あなたの立て替え（なければ、そのまま送ってOK）</div>':'')+ownX.map(xcard).join('')+`<button type="button" class="xadd" data-act="xAdd"${G&&!meP?' disabled':''}>＋ ${G?'自分の立て替えを足す':isSplit?(xs2.length?'立て替えをもう1つ足す':'立て替えたものを入れる'):'ほかの立て替えを足す'}</button>`+(G&&hostX.length?'<div class="subh">みんなの立て替え（入っていないものは外せます）</div>'+hostX.map(xcard).join(''):''):`<p class="sub" style="font-size:13px">${isSplit?'まず「名簿」で、いっしょに精算する人を入れてください':'名簿に参加の人を入れると、ここで足せます'}</p>`);
-   x2html=()=>xs2.filter(x=>+x.amt>0).map(x=>{const rs=extraShares(d,x),pr=people.find(p=>p.k===x.pay),sm=rs.reduce((a,r)=>a+r.amt,0),[h0,l0]=xHL(x),na=Object.values(x.adj||{}).filter(v=>+v).length;
-     return`<div class="xblk"><div class="sline"><span><b>${esc(x.t||'立て替え')}</b>${pr?`・立替 <b>${esc(pr.name)}</b>`:'・<span class="warn2">立て替えた人が未定</span>'}</span><span><b>${yen(+x.amt)}</b> → 合計 ${yen(sm)}</span></div>
-      <div class="preset xpre" style="margin:0 0 6px">${PRESETS.map(([l,h,lo])=>`<button type="button" data-act="xPre" data-xid="${esc(x.id)}" data-h="${h}" data-l="${lo}" class="${Math.abs(h0-h)<1e-6&&Math.abs(l0-lo)<1e-6?'on':''}">${l}</button>`).join('')}</div>
-      <div class="box2">${rs.length?rs.map(r=>{const op=openRow==='x:'+x.id+':'+r.k;return`<div class="lr${op?' open':''}" data-act="xRowT" data-xid="${esc(x.id)}" data-k="${esc(r.k)}"><span class="lr-n">${esc(r.name)}<small>${r.b&&r.b.year?ys(r.b.year):''}${r.k===x.pay?'・立替':''}</small></span><span class="lr-x">×${r.rate.toFixed(2)}</span><span class="lr-a">${yen(r.amt)}${r.adj?`<i>${r.adj>0?'＋':'−'}${yen(Math.abs(r.adj))}</i>`:r.shift?`<i class="auto">自動${r.shift>0?'＋':'−'}${yen(Math.abs(r.shift))}</i>`:''}</span><span class="lr-cv">${op?'▲':'▼'}</span></div>${op?`<div class="lpanel">${[-1000,-100,100,1000].map(v=>`<button type="button" data-act="xAdj" data-xid="${esc(x.id)}" data-k="${esc(r.k)}" data-v="${v}">${v>0?'＋':'−'}${Math.abs(v)}</button>`).join('')}<button type="button" class="rs" data-act="xAdjReset" data-xid="${esc(x.id)}" data-k="${esc(r.k)}"${r.adj?'':' disabled'}>傾斜に戻す</button></div>`:''}`}).join(''):'<div class="lr"><span class="lr-n sub">割る人がいません</span></div>'}</div>
-      ${sm>+x.amt?`<p class="sub" style="font-size:12px;margin:0 2px 6px">100円単位にしたので ${yen(sm-x.amt)} 多め（立て替えた人へ）</p>`:sm<+x.amt?`<div class="warnbox">⚠ ${yen(+x.amt-sm)} 足りません（−した分は立て替えた人の負担になります）</div>`:''}
-      ${na?`<button type="button" data-act="xAdjAll" data-xid="${esc(x.id)}" style="width:100%;min-height:42px;margin:2px 0 6px">↺ ${esc(x.t||'立て替え')}を全部、傾斜どおりに戻す（${na}人分）</button>`:''}</div>`}).join('')+(xs2.some(x=>+x.amt>0)?'<p class="sub" style="font-size:12px;margin:2px">名前をタップすると金額を＋−できます。ほかの人の額は、傾斜どおりに自動で合わせます</p>':'<p class="sub">①で「ほかの立て替え」の金額を入れると出ます</p>');
-   $('#ps1 .pslead').textContent=isSplit?'立て替えたものと、払った人・金額を入れてください':'お店に払った人と、払った額を入れてください'}
-  /* ② 傾斜（次会ごと） */
-  const hasX=(d.extras||[]).length>0;if(isSplit)payParty='__x';else if(!(ps.some(e=>e.id===payParty)||(payParty==='__x'&&hasX)))payParty=ps[0]?ps[0].id:'';
-  {const tb=ps.map(e=>`<button type="button" data-p2="${esc(e.id)}" class="${e.id===payParty?'on':''}">${esc(e.title||'次会')}</button>`);if(hasX)tb.push(`<button type="button" data-p2="__x" class="${payParty==='__x'?'on':''}">ほかの立て替え</button>`);$('#pt2').innerHTML=tb.length>1?tb.join(''):''}
-  $('#st2x').innerHTML=payParty==='__x'?x2html():'';$('#st2').style.display=payParty==='__x'?'none':'';
-  const e2=ps.find(e=>e.id===payParty);
-  if(e2){const sh=shares(e2).sort((a,b)=>b.rate-a.rate||a.m.name.localeCompare(b.m.name,'ja')),sum=sh.reduce((a,x)=>a+x.amt,0),tot=+e2.total||0,pm=e2.members.find(m=>m.id===e2.payer);
-    $('#st2').innerHTML=`<div class="sline"><span>${esc(e2.title||'次会')}${e2.shop&&e2.shop.name?' '+esc(e2.shop.name):''}・立替 <b>${pm?esc(pm.name):'未定'}</b></span><span>${tot?`<b>${yen(tot)}</b> → 合計 ${yen(sum)}${sum>tot?`<small class="sub" style="display:block;font-size:11px">100円単位にしたので ${yen(sum-tot)} 多め（立て替えた人へ）</small>`:sum<tot?`<small class="warn2" style="display:block;font-size:12px">${yen(tot-sum)} 足りません（払う人がいないか、倍率0・値引きの人だけです）</small>`:''}`:'<span class="warn2">①で額を入れてください</span>'}</span></div>
-     <div class="box2">${sh.length?sh.map(x=>{const op=openRow===e2.id+':'+x.m.id;return`<div class="lr${op?' open':''}" data-act="rowT" data-id="${esc(x.m.id)}" data-pid="${esc(e2.id)}"><span class="lr-n">${esc(x.m.name)}<small>${x.b?(x.b.year?ys(x.b.year):YL()+'なし'):'帳に未登録'}${x.m.id===e2.payer?'・立替':''}${x.part<1?`・<b class="ptag">途中 ${partTxt(x.part)}</b>`:''}</small></span><span class="lr-x">×${x.rate.toFixed(2)}</span><span class="lr-a">${tot?yen(x.amt):'—'}${x.adj?`<i>${x.adj>0?'＋':'−'}${yen(Math.abs(x.adj))}</i>`:x.shift?`<i class="auto">自動${x.shift>0?'＋':'−'}${yen(Math.abs(x.shift))}</i>`:''}</span><span class="lr-cv">${op?'▲':'▼'}</span></div>${op?`<div class="lpanel">${[-1000,-100,100,1000].map(v=>`<button type="button" data-act="adjA" data-id="${esc(x.m.id)}" data-pid="${esc(e2.id)}" data-v="${v}">${v>0?'＋':'−'}${Math.abs(v)}</button>`).join('')}<button type="button" class="rs" data-act="adjReset" data-id="${esc(x.m.id)}" data-pid="${esc(e2.id)}"${x.ov||x.adj?'':' disabled'}>傾斜に戻す</button><div class="partseg"><span>途中参加・途中退出</span>${[[1,'フル'],[.7,'7割'],[.5,'半分'],[.3,'3割']].map(([v,l])=>`<button type="button" data-act="partSet" data-id="${esc(x.m.id)}" data-pid="${esc(e2.id)}" data-v="${v}" class="${x.part===v?'on':''}">${l}</button>`).join('')}</div></div>`:''}`}).join(''):'<div class="lr"><span class="lr-n sub">参加者がいません</span></div>'}</div>
-     ${tot&&sum>tot&&sum-tot<100?`<p class="sub" style="font-size:12px;margin:0 2px 6px">100円単位にそろえたので、立て替えた人が${yen(sum-tot)}多く受け取ります</p>`:''}
-     ${tot&&sum!==tot&&!(sum>tot&&sum-tot<100)?(()=>{const A=sh.reduce((a,x)=>a+x.adj,0),r=sum-tot-A;return`<div class="warnbox">⚠ 合計が立て替え額より ${yen(Math.abs(sum-tot))} ${sum<tot?'足りません':'多いです'}${A?`（手で${A>0?'足した':'引いた'}分 ${yen(Math.abs(A))}${r?`・端数 ${yen(r)}`:''}）`:'（端数）'}。${sum<tot?'足りない分は立て替えた人の負担になります':'多い分は立て替えた人が受け取ります'}</div>`})():''}
-     ${(()=>{const n=sh.filter(x=>x.ov||x.adj).length;return n?`<button type="button" data-act="resetParty" data-pid="${esc(e2.id)}" style="width:100%;min-height:44px;margin:2px 0 6px">↺ ${esc(e2.title||'次会')}を全部、傾斜どおりに戻す（${n}人分）</button>`:''})()}
-     <p class="sub" style="font-size:12px;margin:2px">名前をタップすると金額を＋−できます。ほかの人の額は、傾斜どおりに自動で合わせます。傾斜の幅は①で変えられます</p>`}else $('#st2').innerHTML='<p class="sub">次会がありません</p>';
+   if(!($('#st1x').contains(ae)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))$('#st1x').innerHTML=shareBox+''
+     +(people.length?(G?'<div class="subh">あなたの立て替え（なければ、そのまま送ってOK）</div>':'')+ownX.map(xcard).join('')+`<button type="button" class="xadd" data-act="xAdd"${G&&!meP?' disabled':''}>＋ ${G?'自分の立て替えを足す':isSplit?(xs2.length?'立て替えをもう1つ足す':'立て替えたものを入れる'):'ほかの立て替えを足す（タクシー代など）'}</button>`+(G&&hostX.length?'<div class="subh">みんなの立て替え（入っていないものは外せます）</div>'+hostX.map(xcard).join(''):''):`<p class="sub" style="font-size:13px">${isSplit?'先に「名簿」で、いっしょに割る人を入れてね':'名簿に参加の人を入れると、ここで足せます'}</p>`);
+   $('#ps1 .pslead').textContent=isSplit?'立て替えたものと、払った人・金額を入れてください':'お店に払った額と人を入れてね。タクシー代やプレゼントも、下から足せます'}
+  /* ② 傾斜：①と同じ並び */
+  $('#p2l').innerHTML=(isSplit?'':ps.map(p2Party).join(''))+xs.map(x=>p2Extra(d,x)).join('')||'<p class="sub">①で払ったお金を入れると出ます</p>';
   /* ③ 請求 */
   const ppl=st.ppl.filter(p=>p.owe).sort((a,b)=>b.owe-a.owe),fr=st.ppl.filter(p=>p.paid&&p.r!==p.net);
   const mis=ps.map(e=>{const sh=shares(e),sm=sh.reduce((a,x)=>a+x.amt,0),t=+e.total||0;return t&&Math.abs(sm-t)>=100?`${e.title}：${sm<t?yen(t-sm)+'足りません':yen(sm-t)+'多いです'}`:''}).filter(Boolean);
   $('#st3').innerHTML=(d.guest?'<div class="sharebox guest" style="font-size:13px">これは<b>今の時点のめやす</b>です。みんなの分がそろったら、幹事さんが最終の結果を送ってくれます</div>':'')+(mis.length?`<div class="warnbox">⚠ 合計が合っていない次会があります（${mis.map(esc).join('／')}）。②で確認できます</div>`:'')+(st.warn.length?`<p class="warn2" style="font-size:13px;margin:0 0 6px">「${st.warn.map(esc).join('」「')}」の立て替えた人が未定です</p>`:'')
    +`<div class="subh" style="margin-top:0">だれが・だれに・いくら</div><div class="box2">${st.tr.length?st.tr.map(t=>`<div class="tl"><span class="tl-n"><b>${esc(t.from.name)}</b> → <b>${esc(t.to.name)}</b></span><span class="tl-v">${yen(t.v)}</span></div>`).join(''):'<div class="tl"><span class="tl-n sub">①を入れると出ます</span></div>'}</div>
-   ${(()=>{const rc=[...new Set(st.tr.map(t=>t.to))];return rc.length?`<div class="subh">受け取り方法（請求文に入ります）</div><div class="box2">${rc.map(p=>`<div class="payinfo"><span class="w"><b>${esc(p.name)}</b>：${payOf(p.k)?esc(payOf(p.k)):'<span class="sub">未設定</span>'}</span>${p.k.startsWith('b:')?`<button data-act="payEdit" data-k="${esc(p.k)}">${payOf(p.k)?'変える':'入れる'}</button>`:''}</div>`).join('')}</div>`:''})()}
+   ${(()=>{const rc=[...new Set(st.tr.map(t=>t.to))];return rc.length?`<div class="subh">受け取り方法（請求文に入ります）</div><div class="box2">${rc.map(p=>`<div class="payinfo"><span class="w"><b>${esc(p.name)}</b>：${payOf(p.k)?esc(payOf(p.k)):(d.pplink||{})[p.k]?'':'<span class="sub">未設定</span>'}${(d.pplink||{})[p.k]?' PayPayのリンクあり':''}</span>${p.k.startsWith('b:')?`<button data-act="payEdit" data-k="${esc(p.k)}">${payOf(p.k)||(d.pplink||{})[p.k]?'変える':'入れる'}</button>`:''}</div>`).join('')}</div>`:''})()}
    ${fr.length?`<p class="sub" style="font-size:12px;margin:0 2px">100円単位にそろえたため、${fr.map(p=>`${esc(p.name)}さんは${yen(p.r-p.net)}多く`).join('、')}受け取ります</p>`:''}
-   <details class="prevbox"><summary>1人ずつの合計を見る（${ppl.length}人）</summary><div class="box2" style="margin-top:6px">${ppl.map(p=>`<div class="tl"><span class="tl-n"><b>${esc(p.name)}</b><small>${p.lines.map(l=>`${esc(l.t)} ${yen(l.a)}`).join('＋')}</small></span><span class="tl-v">${yen(p.owe)}</span></div>`).join('')}</div></details>`;
+   <details class="prevbox"><summary>1人ずつの合計を見る（${ppl.length}人）</summary><div class="box2" style="margin-top:6px">${ppl.map(p=>`<div class="tl"><span class="tl-n"><b>${esc(p.name)}</b> <small>${p.lines.map(l=>`${esc(l.t)} ${yen(l.a)}`).join('＋')}</small></span><span class="tl-v">${yen(p.owe)}</span></div>`).join('')}</div></details>`;
   /* 請求文は前に使った文を入れっぱなしにする */
   if(d.msg==null||d.msg===''&&!d.msgAt){const last=(S.opt&&S.opt.billMsg)||([...S.days].filter(x=>x!==d&&(x.msg||'').trim()).sort((a,b)=>(+b.msgAt||0)-(+a.msgAt||0))[0]||{}).msg||'';if(last)d.msg=last}
-  const msg=$('#st-msg');if(ae!==msg)msg.value=d.msg||'';$('#st-prev').value=billText(d,st);
+  const msg=$('#st-msg');if(ae!==msg)msg.value=d.msg||'';$('#st-prev').value=billText(d,st);$('#st-full').checked=S.opt.billFull!==0;
   /* ④ 受取 */
   if(d.guest){$('#st4').innerHTML='<p class="sub">受け取りのチェックは、幹事さんがします</p>'}else $('#st4').innerHTML=`<div class="sline" style="align-items:center"><span>受け取り <b>${ok}</b> / ${st.tr.length}件${done4?' <span class="ok2">ぜんぶ受け取りました</span>':''}</span>${st.tr.length?`<button type="button" data-act="doneAll" class="${done4?'':'primary'}" style="min-height:38px;font-size:13px">${done4?'チェックを全部外す':'✓ まとめて受け取り'}</button>`:''}</div><div class="box2">${st.tr.length?st.tr.map(t=>{const k=t.from.k+">"+t.to.k,dn=isDoneK(k);return`<div class="tl${dn?' ok':''}"><span class="tl-n"><b>${esc(t.from.name)}</b> → ${esc(t.to.name)}</span><span class="tl-v">${yen(t.v)}</span><button data-act="done" data-k="${esc(k)}" class="${dn?'on':''}" aria-pressed="${dn}">${dn?'受取 ✓':'受け取った'}</button></div>`}).join(''):'<div class="tl"><span class="tl-n sub">まだ払い合う人がいません</span></div>'}</div>`;
 }
 /* ほかの立て替え：入力中は描きなおさず、欄から出たときにまとめて更新（入力欄が消えないように） */
-$('#st1x').addEventListener('focusout',x=>{if(!$('#st1x').contains(x.relatedTarget))setTimeout(()=>{if(!$('#st1x').contains(document.activeElement))renderPay()},0)});
-/* 下にスクロールしたら上の部分を隠す・上に戻したら出す */
-{let lastY=scrollY,tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const y=scrollY,h=document.querySelector('header'),dy=y-lastY;
-  if(!h)return;if(y<h.offsetHeight+10||dy<-6)document.body.classList.remove('hidehd');else if(dy>6&&!document.querySelector('#modal.on'))document.body.classList.add('hidehd');
-  if(Math.abs(dy)>6)lastY=y})},{passive:true})}
+
 $('#status').addEventListener('click',()=>toast($('#status').title||''));
 $('#psteps').addEventListener('click',x=>{const b=x.target.closest('[data-ps]');if(!b)return;payStep=+b.dataset.ps;openRow='';tipHide();renderPay();window.scrollTo(0,0);tipSoon(500)});
-$('#pt2').addEventListener('click',x=>{const b=x.target.closest('[data-p2]');if(!b)return;payParty=b.dataset.p2;openRow='';renderPay()});
+
 $('#pn-prev').onclick=()=>{payStep=Math.max(1,payStep-1);tipHide();renderPay();window.scrollTo(0,0);tipSoon(500)};
 $('#pn-next').onclick=()=>{payStep=Math.min(4,payStep+1);tipHide();renderPay();window.scrollTo(0,0);tipSoon(500)};
 const payOf=k=>{if(!k.startsWith('b:'))return'';const b=S.book.find(x=>'b:'+x.id===k);return b&&b.pay?b.pay:''};
-function billText(d,st){
-  const L=[],y=n=>'¥'+Number(n||0).toLocaleString('ja-JP');
-  if((d.msg||'').trim())L.push(d.msg.trim(),'');
-  L.push(`【${d.title||'ごはん会'}　精算】${d.date?fmtDay(d.date):''}`);
-  if(st.tr.length){L.push('','■ お支払い（だれ → だれに）');for(const t of st.tr)L.push(`　${t.from.name} → ${t.to.name}　${y(t.v)}${isDoneK(t.from.k+">"+t.to.k)?'（受け取り済み）':''}`);
-    const rc=[...new Set(st.tr.map(t=>t.to))].map(p=>[p,payOf(p.k)]).filter(x=>x[1]);if(rc.length){L.push('','■ 受け取り方法');for(const [p,v] of rc)L.push(`　${p.name}：${v}`)}}
-  L.push('','ーーーーーーーーーー','（ここから下は明細です）');
-  for(const e of st.ps){const sh=shares(e).filter(x=>x.amt).sort((a,b)=>b.amt-a.amt),pm=e.members.find(m=>m.id===e.payer);
-    L.push('',`■ ${e.title||'次会'}${e.shop&&e.shop.name?'（'+e.shop.name+'）':''}`,`　お会計 ${+e.total?y(e.total):'未入力'}／立て替え：${pm?pm.name:'未定'}`);
-    if(sh.length)L.push('　'+sh.map(x=>`${x.m.name} ${y(x.amt)}`).join('／'))}
-  const ppl=st.ppl.filter(p=>p.owe).sort((a,b)=>b.owe-a.owe);
-  if(ppl.length){L.push('','■ 1人ずつの合計');for(const p of ppl)L.push(`　${p.name}　${y(p.owe)}${p.lines.length>1?'（'+p.lines.map(l=>`${l.t} ${y(l.a)}`).join('＋')+'）':''}`)}
-  return L.join('\n');
-}
+
 function showPayMemo(id){const e=ev(),m=e.members.find(x=>x.id===id);if(!m)return;
   modal(`<h2 style="font-size:18px">${esc(m.name)} の集金メモ</h2><input id="pmv" value="${esc(m.payMemo||'')}" placeholder="例：PayPay、あと1,000円、当日払い">
     <div class="row">${['現金','PayPay','振込','当日払い','あと1,000円'].map(t=>`<button type="button" class="chip" data-q="${esc(t)}">${esc(t)}</button>`).join('')}</div>
@@ -1715,14 +1742,14 @@ function showEditMember(id){
     <label>${YL()}（例：${yk()[2]}。メンバー帳にも入ります）<input id="mf-y" type="number" inputmode="numeric" value="${esc((bookOf(m)||{}).year||'')}"></label>
     <label class="ig-only">インスタID<input id="mf-ig" value="${esc(m.ig)}" placeholder="@ID でもリンクでもOK" autocapitalize="off" autocomplete="off"></label>
     <div class="sub">出欠</div><div class="mseg" id="mf-st">${Object.entries(ST).map(([k,l])=>`<button type="button" data-v="${k}" class="${status===k?'on':''}">${l}</button>`).join('')}</div>
-    <div class="sub">途中参加・途中退出（割り勘の割合）</div><div class="mseg" id="mf-pt">${[[1,'フル'],[.7,'7割'],[.5,'半分'],[.3,'3割']].map(([k,l])=>`<button type="button" data-v="${k}" class="${partOf(m)===k?'on':''}">${l}</button>`).join('')}</div>
+    <div class="sub">割り勘の金額（途中から来た・先に帰った人は減らせます）${+e.total>0?'':'<br>まだお会計がないので、1人5,000円くらいの会の例です'}</div><div class="ptl" id="mf-pt">${partList(e,m,partOf(m),'')}</div>
     <div class="sub">男女</div><div class="mseg" id="mf-sx">${[['m','男性'],['f','女性'],['','未設定']].map(([k,l])=>`<button type="button" data-v="${k}" class="${(m.sex||'')===k?'on':''}">${l}</button>`).join('')}</div>
     
     <label>メモ（苦手な食べ物、遅れて来る、など）<textarea id="mf-memo" style="min-height:80px">${esc(m.memo)}</textarea></label>
     <div class="seatline">${st?`いまの席：<b>${esc(t?t.name||'卓':'その他')}</b>（${seatNo(e)[st.id]}番）<button type="button" id="mf-unseat" style="min-height:36px;margin-left:8px;font-size:13px">席から外す</button>`:'まだ席はありません'}</div>
     <div id="mf-past"></div>
     <button class="primary" style="width:100%;min-height:50px;font-size:17px">保存</button>
-    <div class="btns" style="justify-content:space-between"><button type="button" class="danger" id="mf-del">このメンバーを削除</button><button type="button" id="mclose">やめる</button></div></form>`);
+    <div class="btns" style="justify-content:space-between"><button type="button" class="danger" id="mf-del">名簿から外す</button><button type="button" id="mclose">やめる</button></div></form>`);
   const seg=(box,fn)=>$(box).onclick=x=>{const b=x.target.closest('button');if(!b)return;$(box).querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b));fn(b.dataset.v)};
   let part=partOf(m);seg('#mf-st',v=>status=v);seg('#mf-sx',v=>sex=v);seg('#mf-pt',v=>part=+v);
   const pastHits=S.events.filter(o=>o!==e).map(o=>o.members.filter(x=>same(x,m))).flat();
@@ -1731,7 +1758,7 @@ function showEditMember(id){
   $('#mf-name').oninput=showPast;$('#mf-ig').oninput=showPast;
   $('#mclose').onclick=closeModal;
   if($('#mf-unseat'))$('#mf-unseat').onclick=()=>{delete e.seats[k];closeModal();commit();toast(`「${m.name}」を席から外しました`)};
-  $('#mf-del').onclick=()=>{e.members=e.members.filter(y=>y!==m);closeModal();commit();toast(`「${m.name}」を削除しました`)};
+  $('#mf-del').onclick=()=>{e.members=e.members.filter(y=>y!==m);closeModal();commit();toast(`「${m.name}」を名簿から外しました`)};
   $('#mf').onsubmit=x=>{x.preventDefault();const name=$('#mf-name').value.trim();if(!name){$('#mf-name').focus();return}
     {const yv=$('#mf-y').value.trim(),b0=bookOf(m);if(b0){if(String(b0.year||'')!==yv){b0.year=yv;S.book=S.book.filter(z=>z!==b0);bookInsert(b0)}if(b0.name.trim()!==name)b0.name=name;m.bid=b0.id}else{const nb=toBook(name,yv);m.bid=nb.id}}
     const nw={name,ig:normIg($('#mf-ig').value),status,paid,memo:$('#mf-memo').value.trim(),sex,part:part>=1?'':part};
@@ -1740,46 +1767,7 @@ function showEditMember(id){
 }
 
 /* ---------- 会を追加 ---------- */
-function showNewEvent(){
-  const others=S.events.filter(x=>x.items.length);
-  const tplBtns=Object.entries(TPLNAME).map(([k,l])=>`<button type="button" data-tpl="${k}"${k===''?' class="on"':''}>${k===''?'あとで決める':esc(l)}</button>`).join('')
-    +others.slice(-3).reverse().map(x=>`<button type="button" data-tpl="copy:${esc(x.id)}">前回と同じ<small>${esc(x.title)}${x.shop.name?'・'+esc(x.shop.name):''}</small></button>`).join('');
-  modal(`<h2>日を追加</h2><div class="nfkind" id="nf-kindseg"><button type="button" data-v="" class="on">🍻 ごはん会</button><button type="button" data-v="split">💴 精算だけ<small>旅行・共同購入など</small></button></div><input type="hidden" id="nf-kind" value=""><p class="sub nf-lead">①〜③を入れて「追加する」を押すだけ。<br>あとから全部変えられます</p><form id="nf">
-    <section class="nfsec"><h3><i>1</i>いつ・どこで？</h3>
-    <label>日の名前 <em>必須</em><input id="nf-title" placeholder="例：同期会" required></label>
-    <label>1次会の日時<input type="hidden" id="nf-date"><button type="button" class="dtbtn empty" id="nf-dbtn">日時を選ぶ（未定でもOK）</button></label>
-    <label>お店の名前<input id="nf-shop" placeholder="例：焼肉 炭火亭"></label>
-    <button type="button" class="nfmorebtn" id="nf-morebtn" aria-expanded="false"><span>＋</span>住所・食べログ・メモも入れる</button>
-    <div id="nf-more" hidden>
-    <label>住所<input id="nf-addr" placeholder="例：東京都渋谷区〇〇1-2-3"></label>
-    <label>食べログURL<input id="nf-tb" type="url" inputmode="url" placeholder="https://tabelog.com/..."></label>
-    <label>メモ（集合場所・予約名など）<textarea id="nf-memo" style="min-height:56px"></textarea></label>
-    </div></section>
-    <div hidden><div id="nf-capseg"></div><div id="nf-capbox"></div><input id="nf-cap" value="20"></div>
-    <section class="nfsec"><h3><i>2</i>だれが来る？<small>あとでもOK</small></h3><div id="nf-mp"></div></section>
-    <section class="nfsec"><h3><i>3</i>お店の席の形は？<small>あとで変えられる</small></h3><div class="tplpick" id="nf-tplpick">${tplBtns}</div><input type="hidden" id="nf-tpl" value=""></section>
-    <p class="sub" style="font-size:12px;margin:2px 0 0">2次会は、追加したあとに上の「＋ 次会」で足せます</p>
-    <div class="btns"><button type="button" id="mclose">やめる</button><button class="primary" id="nf-ok">追加する</button></div></form>`);
-  $('#nf-kindseg').onclick=x=>{const b=x.target.closest('button');if(!b)return;const sp=b.dataset.v==='split';$('#nf-kind').value=b.dataset.v;$('#nf-kindseg').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b));$('#nf').classList.toggle('nfsplit',sp);
-    $('#nf-title').placeholder=sp?'例：沖縄旅行・プレゼント代':'例：同期会';{const lb=$('#nf-dbtn').closest('label');if(lb&&lb.firstChild&&lb.firstChild.nodeType===3)lb.firstChild.textContent=sp?'日付':'1次会の日時'}$('.nf-lead').innerHTML=sp?'名前と、いっしょに精算する人を入れるだけ。<br>立て替えたものは、あとで「精算」で入れます':'①〜③を入れて「追加する」を押すだけ。<br>あとから全部変えられます'};
-  $('#nf-tplpick').onclick=x=>{const b=x.target.closest('[data-tpl]');if(!b)return;$('#nf-tpl').value=b.dataset.tpl;$('#nf-tplpick').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b))};
-  $('#nf-morebtn').onclick=()=>{const m=$('#nf-more'),open=m.hidden;m.hidden=!open;$('#nf-morebtn').setAttribute('aria-expanded',String(open));$('#nf-morebtn').innerHTML=open?'<span>−</span>住所・食べログ・メモを閉じる':'<span>＋</span>住所・食べログ・メモも入れる';if(open)$('#nf-addr').focus()};
-  let capOn=false;const mp=memberPicker($('#nf-mp'),[],n=>{$('#nf-ok').textContent=n?`${n}人で追加する`:'追加する'});
-  $('#nf-dbtn').onclick=()=>pickDate($('#nf-date').value,v=>{$('#nf-date').value=v;$('#nf-dbtn').textContent=v?fmtDate(v):'日時を選ぶ（未定でもOK）';$('#nf-dbtn').classList.toggle('empty',!v)});
-  $('#nf-capseg').onclick=x=>{const b=x.target.closest('button');if(!b)return;capOn=b.dataset.v==='1';$('#nf-capseg').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b));$('#nf-capbox').style.display=capOn?'flex':'none'};
-  $('#mclose').onclick=closeModal;$('#nf-title').focus();
-  $('#nf').onsubmit=x=>{x.preventDefault();const e=newEvent(),tpl=$('#nf-tpl').value;
-    const isSp=$('#nf-kind').value==='split';
-    const nd={id:uid(),title:$('#nf-title').value.trim()||(isSp?'精算':'ごはん会'),date:($('#nf-date').value||'').slice(0,10),done:{}};if(isSp){nd.kind='split';nd.extras=[]}
-    Object.assign(e,{title:'1次会',dayId:nd.id,date:$('#nf-date').value||'',fee:0,capOn:false,cap:20});
-    e.shop={name:$('#nf-shop').value.trim(),tabelog:$('#nf-tb').value.trim(),address:$('#nf-addr').value.trim(),mapUrl:'',memo:$('#nf-memo').value.trim()};
-    e.members=mp.members();
-    if(isSp){e.title='精算';e.shop={name:'',tabelog:'',address:'',mapUrl:'',memo:''}}else if(tpl.startsWith('copy:')){const src=S.events.find(y=>y.id===tpl.slice(5));if(src)e.items=clone(src.items)}else if(TPL[tpl])e.items=TPL[tpl]();
-    if(S.sample)S={events:[],days:[],book:S.book||[],cur:null,sample:false,v:4,dmTpl:S.dmTpl};
-    dropBlank();S.days.push(nd);
-    S.events.push(e);S.cur=e.id;sel=null;selIds=[];multi=false;draft=null;filter='all';tab=isSp?'pay':'info';closeModal();commit();window.scrollTo(0,0);
-    payStep=isSp?1:0;payParty='';renderPay();toast(`日を追加しました（${e.members.length}人）`)};
-}
+
 
 /* ---------- 操作 ---------- */
 const LBL={sex:'男女を変更',st:'出欠を変更',unseat:'席から外しました',clearSeats:'席を外しました',delEvent:'会を削除しました',bulk:'まとめて追加しました',dupEvent:'次の会を作りました',rot:'回しました',zashiki:'変更しました',dupItem:'複製しました',clearLayout:'図面を消しました',align:'そろえました',seatN:'席を並べ直しました',cap:'変更しました'};
@@ -1795,17 +1783,17 @@ async function act(t){
   switch(a){
     case'newEvent':showNewEvent();break;
     case'newParty':showNewParty();break;
-    case'selParty':if(S.cur===id){showQuickParty(id);break}payParty=id;S.cur=id;sel=null;selIds=[];multi=false;draft=null;filter='all';render();break;
+    case'selParty':if(S.cur===id)break;payParty=id;S.cur=id;sel=null;selIds=[];multi=false;draft=null;filter='all';render();break;
     case'bookPick':showBookPick();break;
     case'rate':showRate(id,t.dataset.pid);break;
     case'preset':{const pe=S.events.find(y=>y.id===t.dataset.pid);if(!pe)break;pe.hi=+t.dataset.h;pe.lo=+t.dataset.l;commit();toast(pe.hi===1&&pe.lo===1?`${pe.title}は傾斜なし（全員同じ額）にしました`:`${pe.title}の傾斜を ×${pe.hi}〜×${pe.lo} にしました`);break}
     case'hl':{const pe=S.events.find(y=>y.id===t.dataset.pid);if(!pe)break;const k=t.dataset.k;pe[k]=Math.max(0,Math.round((num(pe[k],k==='hi'?1.3:0.8)+(+t.dataset.v))*100)/100);commit();break}
     case'resetParty':{const pe=S.events.find(y=>y.id===t.dataset.pid);if(!pe)break;let n=0;for(const mm of pe.members){if((mm.rate!=null&&mm.rate!=='')||+mm.adj){mm.rate='';mm.adj=0;n++}}openRow='';commit();toast(`${pe.title||'次会'}の${n}人分を傾斜どおりに戻しました（↶で取り消せます）`);break}
     case'gSetup':showGasSetup();break;
-    case'gInvite':{const d=day();if(!dayPeople(d).length){toast('先に名簿にメンバーを入れてね');break}if(!d.share)d.share={sid:uid(),got:{}};d.share.gas=1;if(!S.opt.myName){const n=await askText('入力ページに出す、幹事（あなた）の名前は？','例：たっくー');if(n===null)break;S.opt.myName=n.trim()}commit(false);
+    case'gInvite':{const d=day();if(!dayPeople(d).length){toast('先に「名簿」で人を入れてね');break}if(!d.share)d.share={sid:uid(),got:{}};d.share.gas=1;if(!S.opt.myName){const n=await askText('入力ページに出す、幹事（あなた）の名前は？','例：たっくー');if(n===null)break;S.opt.myName=n.trim()}commit(false);
       sendLine(`【ハリカン】${d.title||'精算'}の立て替え、書いてね🙏\nリンクを開いて「自分の名前 → 立て替え → 保存」するだけ（ログイン不要）\n入っていないもの（乗ってないタクシーなど）も、そこで外せるよ\n${gasLink(d)}`,'LINEを開きました。グループを選んで送ってね（文はコピー済み）');setTimeout(()=>gasPull(d,true),4000);break}
     case'gPull':{const d=day();if(!d.share){toast('先に入力ページを送ってね');break}await gasPull(d,false);break}
-    case'xInvite':{const d=day();if(!dayPeople(d).length){toast('先に名簿にメンバーを入れてね');break}if(!d.share)d.share={sid:uid(),got:{}};if(!S.opt.myName){const n=await askText('LINEに出す、幹事（あなた）の名前は？','例：たっくー');if(n===null)break;S.opt.myName=n.trim()}commit(false);sendLine(inviteText(d),'LINEを開きました。グループを選んで送ってね（文はコピー済み）');break}
+    case'xInvite':{const d=day();if(!dayPeople(d).length){toast('先に「名簿」で人を入れてね');break}if(!d.share)d.share={sid:uid(),got:{}};if(!S.opt.myName){const n=await askText('LINEに出す、幹事（あなた）の名前は？','例：たっくー');if(n===null)break;S.opt.myName=n.trim()}commit(false);sendLine(inviteText(d),'LINEを開きました。グループを選んで送ってね（文はコピー済み）');break}
     case'xReplies':{const d=day();if(!d.share){toast('先に招待を送ってね');break}showPasteReplies(d);break}
     case'xReply':{const d=day();if(!d.guest||!d.guest.me)break;sendLine(replyText(d),'LINEを開きました。幹事さんか、グループに送ってね');break}
     case'xJoin':quickJoin();break;
@@ -1814,8 +1802,8 @@ async function act(t){
     case'xMore':{const xx=(day().extras||[]).find(y=>y.id===t.dataset.xid);if(!xx)break;xx.more=!xx.more;renderPay();break}
     case'xWho2':showWhoAmI(day());break;
     case'xOut':{const d=day(),xx=(d.extras||[]).find(y=>y.id===t.dataset.xid),me=d.guest&&d.guest.me;if(!xx||!me)break;xx.outs=(xx.outs||[]).includes(me)?xx.outs.filter(q=>q!==me):[...(xx.outs||[]),me];commit(false);break}
-    case'xAdd':{const d=day();if(!d.extras)d.extras=[];const nx={id:d.guest?uid().slice(0,4):uid(),t:'',amt:'',pay:d.guest?d.guest.me:'',mode:'all',who:[],slope:false};if(d.guest)nx.mine=true;d.extras.push(nx);commit();setTimeout(()=>{const i=document.querySelector(`#st1x [data-xid="${nx.id}"][data-xk="t"]`);if(i){i.focus();i.scrollIntoView({block:'center'})}},60);break}
-    case'xDel':{const d=day(),xx=(d.extras||[]).find(y=>y.id===t.dataset.xid);if(!xx)break;if((+xx.amt>0||xx.t)&&!await ask(`「${xx.t||'立て替え'}」を消しますか？（↶で戻せます）`,'消す'))break;d.extras=d.extras.filter(y=>y!==xx);commit();toast('消しました');break}
+    case'xAdd':{const d=day();if(!d.extras)d.extras=[];const nx={id:d.guest?uid().slice(0,4):uid(),t:'',amt:'',pay:d.guest?d.guest.me:'',mode:'all',who:[],slope:false};if(d.guest)nx.mine=true;pay1={d:d.id,id:nx.id};d.extras.push(nx);commit();setTimeout(()=>{const i=document.querySelector(`#st1x [data-xid="${nx.id}"][data-xk="t"]`);if(i){i.focus();i.scrollIntoView({block:'center'})}},60);break}
+    case'xDel':{const d=day(),xx=(d.extras||[]).find(y=>y.id===t.dataset.xid);if(!xx)break;if((+xx.amt>0||xx.t)&&!await ask(`「${xx.t||'立て替え'}」を消しますか？（「戻す」で元に戻せます）`,'消す'))break;d.extras=d.extras.filter(y=>y!==xx);commit();toast('消しました');break}
     case'xMode':{const xx=(day().extras||[]).find(y=>y.id===t.dataset.xid);if(!xx)break;xx.mode=t.dataset.v;if(!xx.who)xx.who=[];commit(false);break}
     case'xWho':{const xx=(day().extras||[]).find(y=>y.id===t.dataset.xid);if(!xx)break;const k=t.dataset.k;xx.who=(xx.who||[]).includes(k)?xx.who.filter(y=>y!==k):[...(xx.who||[]),k];commit(false);break}
     case'xSlope':{const xx=(day().extras||[]).find(y=>y.id===t.dataset.xid);if(!xx)break;xx.slope=t.dataset.v==='1';commit(false);break}
@@ -1824,7 +1812,7 @@ async function act(t){
     case'xAdj':{const xx=(day().extras||[]).find(y=>y.id===t.dataset.xid);if(!xx)break;if(!xx.adj)xx.adj={};xx.adj[t.dataset.k]=(+xx.adj[t.dataset.k]||0)+(+t.dataset.v);if(!xx.adj[t.dataset.k])delete xx.adj[t.dataset.k];openRow='x:'+xx.id+':'+t.dataset.k;commit(false);break}
     case'xAdjReset':{const xx=(day().extras||[]).find(y=>y.id===t.dataset.xid);if(!xx||!xx.adj)break;delete xx.adj[t.dataset.k];commit(false);break}
     case'xAdjAll':{const xx=(day().extras||[]).find(y=>y.id===t.dataset.xid);if(!xx)break;xx.adj={};openRow='';commit(false);toast('傾斜どおりに戻しました');break}
-    case'partSet':{const pe=S.events.find(y=>y.id===t.dataset.pid),mm=pe&&pe.members.find(y=>y.id===id);if(!mm)break;const v=+t.dataset.v;mm.part=v>=1?'':v;openRow=pe.id+':'+id;commit();toast(v>=1?`${mm.name}：フル参加にしました`:`${mm.name}：途中参加（${partTxt(v)}）にしました`);break}
+    case'partSet':{const pe=S.events.find(y=>y.id===t.dataset.pid),mm=pe&&pe.members.find(y=>y.id===id);if(!mm)break;const v=+t.dataset.v;mm.part=v>=1?'':v;openRow=pe.id+':'+id;commit();toast(v>=1?`${mm.name}さんは、みんなと同じにしました`:`${mm.name}さんは、途中参加（${partTxt(v)}）にしました`);break}
     case'rowT':{const k=t.dataset.pid+':'+id;openRow=openRow===k?'':k;renderPay();break}
     case'adjR':case'adjA':case'adjReset':{const pe=S.events.find(y=>y.id===t.dataset.pid),mm=pe&&pe.members.find(y=>y.id===id);if(!mm)break;
       if(a==='adjReset'){mm.rate='';mm.adj=0;toast(`「${mm.name}」を傾斜どおりに戻しました`)}else if(a==='adjA'){mm.adj=(+mm.adj||0)+(+t.dataset.v)}else{const x=shares(pe).find(y=>y.m.id===id),r=Math.max(0,Math.round(((x?x.rate:1)+(+t.dataset.v))*100)/100);mm.rate=String(r)}
@@ -1835,39 +1823,26 @@ async function act(t){
     case'baseFromTotal':{const sh=shares(e),R=sh.reduce((a,x)=>a+x.rate,0);if(!(+e.total)){toast('先にお会計の総額を入れてください');break}if(!R){toast('参加の人がいません');break}e.fee=Math.floor(+e.total/R);commit();toast(`基準会費を ${yen(e.fee)} にしました`);break}
     case'bkUp':case'bkDn':{const i=S.book.findIndex(b=>b.id===t.dataset.b),j=i+(a==='bkUp'?-1:1);if(i<0||j<0||j>=S.book.length)break;[S.book[i],S.book[j]]=[S.book[j],S.book[i]];commit();break}
     case'bkEdit':showBookEdit(t.dataset.b);break;
-    case'payEdit':{const b=S.book.find(x=>'b:'+x.id===t.dataset.k);if(!b)break;modal(`<h2 style="font-size:18px">${esc(b.name)}さんの受け取り方法</h2><p class="sub" style="margin-top:-6px">一度入れると、次からも自動で請求文に入ります（メンバー帳に保存）</p><input id="pi-v" value="${esc(b.pay||'')}" placeholder="例：PayPay ID: suzuki123／現金OK"><div class="row" style="margin:8px 0">${['PayPay','現金','銀行振込','LINE Pay'].map(v=>`<button type="button" class="chip" data-q="${v}">${v}</button>`).join('')}</div><div class="btns"><button id="mclose">やめる</button><button class="primary" id="pi-ok">保存</button></div>`);
-      $('#mbox').querySelectorAll('[data-q]').forEach(q=>q.onclick=()=>{const i=$('#pi-v');i.value=(i.value?i.value+'／':'')+q.dataset.q+(q.dataset.q==='PayPay'?' ID: ':'');i.focus()});$('#mclose').onclick=closeModal;$('#pi-ok').onclick=()=>{b.pay=$('#pi-v').value.trim();closeModal();commit();toast('受け取り方法を保存しました')};break}
-    case'dview':{const v=t.dataset.v,ds=S.days.filter(d=>(dayPast(d)&&dayDone(d))===(v==='done'));if(!ds.length){toast(v==='done'?'終わった会（精算まで済んだ日）はまだありません':'これからの会はありません。「＋ 日を追加」から作れます');break}
-      ds.sort((a,b)=>v==='done'?(b.date||'').localeCompare(a.date||''):(a.date||'9').localeCompare(b.date||'9'));const p0=S.events.find(y=>y.dayId===ds[0].id);if(p0){S.cur=p0.id;payStep=0;payParty='';tab=v==='done'?'pay':'info';render()}break}
-    case'useMsg':{const v=(window._pastMsg||[])[+t.dataset.i];if(!v)break;const d=day();if((d.msg||'').trim()&&d.msg.trim()!==v&&!await ask('いま書いてある請求文を、前の文に入れ替えますか？','入れ替える'))break;d.msg=v;d.msgAt=Date.now();$('#st-msg').value=v;commit();toast('前の請求文を入れました。必要なら直してください');break}
-    case'doneAll':{const d=day(),st=settle(d),all=st.tr.every(x=>isDoneK(x.from.k+">"+x.to.k));if(!all)setTimeout(celebrate,250);for(const x of st.tr)d.done[x.from.k+">"+x.to.k]=!all;commit();toast(all?'受け取りのチェックを全部外しました':'全部「受け取った」にしました（↶で戻せます）');break}
+    case'payEdit':showPayHow(t.dataset.k);break;    case'useMsg':{const v=(window._pastMsg||[])[+t.dataset.i];if(!v)break;const d=day();if((d.msg||'').trim()&&d.msg.trim()!==v&&!await ask('いま書いてある請求文を、前の文に入れ替えますか？','入れ替える'))break;d.msg=v;d.msgAt=Date.now();$('#st-msg').value=v;commit();toast('前の請求文を入れました。必要なら直してください');break}
+    case'doneAll':{const d=day(),st=settle(d),all=st.tr.every(x=>isDoneK(x.from.k+">"+x.to.k));if(!all)setTimeout(celebrate,250);for(const x of st.tr)d.done[x.from.k+">"+x.to.k]=!all;commit();toast(all?'受け取りのチェックを全部外しました':'全部「受け取った」にしました');break}
     case'seatEdit':seatEdit=true;views.st.for=null;render();window.scrollTo(0,0);setTimeout(()=>{fitCv();cvIntoView('st');fitView('st',true);drawCanvas('st')},60);break;
     case'seatDone':seatEdit=false;sel=null;render();window.scrollTo(0,0);break;
     case'edDone':edDone();break;
-    case'loginTipOff':S.opt.loginTipOff=1;commit(false,false);$('#logintip').hidden=true;break;
-    case'tdGo':{const k=t.dataset.k;if(k==='inv'){showDM();break}
-      if(k==='mem')tab='mem';else if(k==='seat'){tab='seats';seatEdit=false}else if(k==='pay'){tab='pay';payStep=1}else if(k==='done'){tab='pay';payStep=4}else tab='info';
-      render();if(k==='shop'){setTimeout(()=>{const i=$('#v-info [data-s=name]');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>i.focus(),350)}},60)}else window.scrollTo(0,0);break}
     case'tplApply':{const k=t.dataset.k;if(TPL[k]){e.items=TPL[k]();commit();toast('図面を置きました。次は「🪑 席を決める」！')}break}
     case'tdTog':{const d=day(),t2=d.todos[+t.dataset.i];if(t2){t2.ok=!t2.ok;commit()}break}
     case'tdDel':{const d=day();d.todos.splice(+t.dataset.i,1);commit();break}
-    case'tdSkip':{const d=day();d.tskip[t.dataset.k]=1;commit();break}
-    case'tdRestore':{day().tskip={};commit();break}
     case'bkNow':showBackup();break;
     case'bkSnooze':S.opt.bkSnz=Date.now();commit(false);render();toast('1週間後にまたお知らせします');break;
-    case'nxClose':{day().nxHide=t.dataset.k;commit(false);renderNext();break}
-    case'nextGo':{const v=t.dataset.v;if(v==='inv'){showDM()}else if(v==='name'){$('[data-d=title]').focus()}else{tab=v;render();window.scrollTo(0,0)}break}
     case'addM':showAddM();break;
     case'bkHist':showPersonHist(t.dataset.b);break;
-    case'bookBack':tab=prevTab||'info';render();break;
     case'bkSort':S.book.sort((x,y)=>(+x.year?yv(x.year):1e9)-(+y.year?yv(y.year):1e9));commit();toast(`${YL()}の順に並べ直しました`);break;
-    case'delDay':{const d=day(),ps=partiesOf(d);if(await ask(`「${d.title||'無題の日'}」を${ps.length>1?`${ps.length}つの次会ごと`:''}削除しますか？（↶で戻せます）`,'削除する')){S.events=S.events.filter(y=>y.dayId!==d.id);S.days=S.days.filter(y=>y!==d);S.cur=S.events[0]?.id;commit()}break}
+    case'delDay':{const d=day(),ps=partiesOf(d);if(await ask(`「${d.title||'無題の会'}」を${ps.length>1?`${ps.length}次会まで全部`:''}消しますか？（すぐなら「戻す」で戻せます）`,'消す')){S.events=S.events.filter(y=>y.dayId!==d.id);S.days=S.days.filter(y=>y!==d);S.cur=S.events[0]?.id;tab='home';commit();toast('消しました')}break}
     case'stc':{const o=['go','wait','no'];m.status=o[(o.indexOf(m.status)+1)%3];commit();toast(`「${m.name}」を${ST[m.status]}にしました`);break}
     case'recep':showRecep();break;
     case'settings':showSettings();break;
     case'fs':{const v=t.closest('.view'),on=!v.classList.contains('fs');document.querySelectorAll('.view.fs').forEach(y=>y.classList.remove('fs'));if(on)v.classList.add('fs');document.querySelectorAll('[data-act=fs]').forEach(b=>b.textContent=on&&v.contains(b)?'戻る':'全画面');requestAnimationFrame(()=>{fitView(t.dataset.cv,true);drawCanvas(t.dataset.cv)});break}
     case'dupEvent':{const n=newEvent();Object.assign(n,{title:e.title,fee:e.fee,capOn:e.capOn,cap:e.cap,shop:clone(e.shop),items:clone(e.items)});n.members=e.members.filter(y=>y.status!=='no').map(y=>({...y,id:uid(),status:'go',paid:false,here:false}));S.events.push(n);S.cur=n.id;tab='info';commit();break}
-    case'delEvent':{const d=day(),ps=partiesOf(d);if(await ask(ps.length>1?`「${e.title||'次会'}」を削除しますか？（↶で戻せます）`:`「${d.title||'無題の日'}」の次会はこれだけなので、日ごと削除します。いいですか？（↶で戻せます）`,'削除する')){S.events=S.events.filter(y=>y!==e);if(ps.length<=1)S.days=S.days.filter(y=>y!==d);const rest=partiesOf(d);S.cur=(rest[0]||S.events[0]||{}).id;commit()}break}
+    case'delEvent':{const d=day(),ps=partiesOf(d);if(await ask(ps.length>1?`「${e.title||'次会'}」を削除しますか？（「戻す」で元に戻せます）`:`「${d.title||'無題の日'}」の次会はこれだけなので、日ごと削除します。いいですか？（「戻す」で元に戻せます）`,'削除する')){S.events=S.events.filter(y=>y!==e);if(ps.length<=1)S.days=S.days.filter(y=>y!==d);const rest=partiesOf(d);S.cur=(rest[0]||S.events[0]||{}).id;if(!rest.length)tab='home';commit()}break}
     case'guide':showGuide();break;
     case'clearSample':if(await ask('サンプルを消して、まっさらから始めますか？','消して始める')){S={events:[],days:[],book:S.book||[],cur:null,sample:false,v:4,dmTpl:S.dmTpl};sel=null;selIds=[];commit();showNewEvent()}break;
     case'cap':e.capOn=t.dataset.v==='1';if(!(+e.cap>0))e.cap=20;commit();break;
@@ -1877,10 +1852,9 @@ async function act(t){
     case'sex':{m.sex=m.sex==='m'?'f':m.sex==='f'?'':'m';const bb=bookOf(m);if(bb)bb.sex=m.sex;commit();break}
     case'regulars':showRegulars();break;
     case'payMemo':showPayMemo(id);break;
-    case'pickDate':pickDate(e.date,v=>{if(v===e.date)return;e.date=v;commit();toast(v?`日時を ${fmtDate(v)} にしました`:'日時を未定にしました')});break;
+    case'pickDate':pickDate(e.date,v=>{if(v===e.date)return;setPartyDate(e,v);commit();toast(v?`日時を ${fmtDate(v)} にしました`:'日時を未定にしました')});break;
     case'ovSave':{const m=t=>{const el=$('#ovmsg');if(el)el.textContent=t};if(ovImg.blob)saveBlob(ovImg.blob,m);else{m('画像を作っています…');makeImage().then(b=>saveBlob(b,m))}break}
     case'export':showExport();break;
-    case'todoTog':{S.opt.todoOpen=!S.opt.todoOpen;commit(false,false);break}
     case'editM':showEditMember(id);break;
     case'delM':e.members=e.members.filter(y=>y!==m);commit();toast(`${m.name}さんを削除しました`);break;
     case'bulk':{const add=parseBulk($('#bulk').value);$('#bulk').value='';if(add.length){add.forEach(a=>a.bid=toBook(a.name,'').id);e.members.push(...add);filter='all';commit()}break}
@@ -1894,7 +1868,7 @@ async function act(t){
       if(!Object.keys(liveSeats(e)).length&&Object.keys(curS).length){if(await ask(`案${'ABCDEFGH'[i]}はまだ誰も座っていません。案${'ABCDEFGH'[from]}の席をコピーして、そこから直しますか？`,'コピーして始める')){e.seats=clone(curS)}}
       commit();toast(`案${'ABCDEFGH'[i]}に切り替えました（さっきの案もそのまま残っています）`);break}
     case'altAdd':{const al=e.alts;al.s[al.cur]=clone(e.seats||{});al.s.push(clone(e.seats||{}));al.cur=al.s.length-1;commit();toast(`いまの席をコピーして案${'ABCDEFGH'[al.cur]}を作りました。ここで動かしても前の案は変わりません`);break}
-    case'altDel':{const al=e.alts,i=+t.dataset.v;if(al.s.length<2)break;if(!await ask(`案${'ABCDEFGH'[i]}を消しますか？（↶で戻せます）`,'消す'))break;al.s.splice(i,1);al.cur=Math.max(0,i-1);e.seats=clone(al.s[al.cur]||{});commit();toast('案を消しました');break}
+    case'altDel':{const al=e.alts,i=+t.dataset.v;if(al.s.length<2)break;if(!await ask(`案${'ABCDEFGH'[i]}を消しますか？（「戻す」で元に戻せます）`,'消す'))break;al.s.splice(i,1);al.cur=Math.max(0,i-1);e.seats=clone(al.s[al.cur]||{});commit();toast('案を消しました');break}
     case'img':showImage();break;
     case'dm':showDM();break;
     case'zin':zoom(t.dataset.cv,1.25);break;
@@ -1936,10 +1910,10 @@ document.addEventListener('input',x=>{const t=x.target,e=ev();if(!t.dataset)retu
   else if(t.dataset.s){e.shop[t.dataset.s]=t.value;if(t.dataset.s==='tabelog')renderLinks();if(t.dataset.s==='address'||t.dataset.s==='mapUrl'||t.dataset.s==='name'){const ml=mapLink(e.shop),a=$('#maplk');a.href=ml||'#';a.classList.toggle('off',!ml)}renderInv();soft()}
 });
 document.addEventListener('change',async x=>{const t=x.target,e=ev();
-  if(t.dataset&&t.dataset.xid&&t.dataset.xk==='pay'){const xx=(day().extras||[]).find(y=>y.id===t.dataset.xid);if(xx){xx.pay=t.value;commit(false)}return}
+  if(t.dataset&&t.dataset.xid&&t.dataset.xk==='pay'){const xx=(day().extras||[]).find(y=>y.id===t.dataset.xid);if(xx){xx.pay=t.value;t.blur();commit(false)}return}
   if(t.dataset&&t.dataset.xid){snap();return}
-  if(t.dataset.pp){const p=S.events.find(y=>y.id===t.dataset.pp);if(!p||(p.payer||'')===t.value)return;p.payer=t.value;commit(false);toast(t.value?`${p.title}の立て替え：${p.members.find(m=>m.id===t.value)?.name||''}`:'立て替えた人を「未定」にしました');return}
-  if(t.id==='evsel'){payStep=0;payParty='';{const dd=S.days.find(y=>y.id===t.value);if(dd&&dayPast(dd)&&!dayDone(dd))tab='pay'}const ps=S.events.filter(y=>y.dayId===t.value);S.cur=ps[0]?ps[0].id:S.cur;sel=null;selIds=[];multi=false;draft=null;filter='all';render();return}
+  if(t.dataset.pp){const p=S.events.find(y=>y.id===t.dataset.pp);if(!p||(p.payer||'')===t.value)return;p.payer=t.value;t.blur();commit(false);return}
+
   if(t.id==='copyFrom'){const src=S.events.find(y=>y.id===t.value);t.value='';if(!src)return;e.items=clone(src.items);e.seats={};selIds=[];views.ed.for=null;views.st.for=null;commit();toast('図面をコピーしました');return}
   if(t.id==='msort'){S.opt.msort=t.value;renderMembers();soft();return}
   if(t.dataset.pt||t.id==='st-msg'||t.id==='inv-msg'){snap();return}
@@ -1991,7 +1965,7 @@ function ensureDays(){
   if(!S.events.length){const d={id:uid(),title:'ごはん会',date:'',done:{}},e=newEvent();e.dayId=d.id;S.days.push(d);S.events.push(e);S.cur=e.id}
   if(!S.events.some(e=>e.id===S.cur))S.cur=S.events[0].id;
 }
-function dropBlank(){const ids=new Set(S.days.filter(d=>d.title==='ごはん会'&&!d.date&&partiesOf(d).every(isBlank)).map(d=>d.id));S.events=S.events.filter(e=>!ids.has(e.dayId));S.days=S.days.filter(d=>!ids.has(d.id))}
+
 function bookOf(m){if(m.bid){const b=S.book.find(x=>x.id===m.bid);if(b)return b}const ig=normIg(m.ig);return S.book.find(b=>ig&&normIg(b.ig)?normIg(b.ig)===ig:b.name.trim()===m.name.trim())||null}
 const pkey=m=>{if(m.k)return m.k;const b=bookOf(m);return b?'b:'+b.id:(normIg(m.ig)?'@'+normIg(m.ig):'n:'+m.name.trim())};
 const isDoneK=(k,d)=>{d=d||day();return!!(d&&d.done&&d.done[k])};
@@ -2027,7 +2001,7 @@ function distRows(rows,T){const R=rows.reduce((a,x)=>a+(x.rate>0?x.rate:0),0);
   for(let gi=0;gi<gr.length&&over>=100;gi++){const gs=rows.filter(x=>x.rate===gr[gi]),below=gi?rows.find(x=>x.rate===gr[gi-1]).amt:0;
     while(over>=100*gs.length&&gs[0].amt-100>=Math.max(100,below)){gs.forEach(x=>x.amt-=100);over-=100*gs.length}}
   return T/R}
-const partOf=m=>{const v=+m.part;return v>0&&v<1?v:1},partTxt=v=>v>=1?'':v===.5?'半分':Math.round(v*10)+'割';
+
 function shares(e){const ar=autoRates(e),go=e.members.filter(m=>m.status==='go');
   const rows=go.map(m=>{const auto=Math.round(ar.get(m.id)*100)/100,ov=m.rate!=null&&m.rate!==''&&!isNaN(+m.rate),part=partOf(m),rate=Math.round((ov?+m.rate:auto)*part*1000)/1000;return{m,auto,rate,ov,part,b:bookOf(m)}});
   rows.forEach(x=>x.adj=+x.m.adj||0);const tot=+e.total||0;let base;
@@ -2238,7 +2212,7 @@ function showNewParty(){
     Object.assign(e,{dayId:d.id,title:`${n}次会`,hi:prev?prev.hi:1.3,lo:prev?prev.lo:0.8,fee:0,date:d.date?d.date+'T'+t:''});
     e.shop={name:$('#np-shop').value.trim(),tabelog:'',address:'',mapUrl:'',memo:''};
     e.members=mp.members();
-    const idx=S.events.lastIndexOf(prev);S.events.splice(idx<0?S.events.length:idx+1,0,e);S.cur=e.id;sel=null;selIds=[];tab='mem';closeModal();commit();toast(`${n}次会を追加しました（${e.members.length}人）`)};
+    const idx=S.events.lastIndexOf(prev);S.events.splice(idx<0?S.events.length:idx+1,0,e);S.cur=e.id;sel=null;selIds=[];tab='info';closeModal();commit();toast(`${n}次会を足しました（${e.members.length}人）`)};
 }
 function showBookPick(){
   const e=ev();if(!S.book.length){ask('メンバー帳がまだ空です。下の「メンバー帳」タブで、仲のいいメンバーを年次つきで登録しておくと、ここで選べるようになります','わかった').then(()=>{tab='book';render()});return}
@@ -2292,18 +2266,8 @@ $('#inv-copy').onclick=async()=>{const t=$('#inv-prev'),m=$('#inv-cmsg');try{awa
 
 
 /* ---------- 次にやること ---------- */
-function dayDone(d){const st=settle(d);return st.tr.length>0&&st.tr.every(t=>isDoneK(t.from.k+">"+t.to.k,d))&&partiesOf(d).every(e=>e.payer&&+e.total>0)}
-function renderNext(){
-  const d=day(),e=ev(),ps=partiesOf(d),go=e.members.filter(m=>m.status==='go'),seats=seatKeys(e).length,ls=liveSeats(e),past=dayPast(d);let c=null;
-  if(past){if(!dayDone(d)){const need1=ps.some(x=>!(x.payer&&+x.total>0));c=['会のあと',need1?'精算：だれがいくら立て替えたか入れる':'精算：LINEで請求して受け取りチェック','精算へ',"pay"]}else c=['この日はおわり','精算までぜんぶ済みました 🎉','',''];}
-  else if(!d.title||d.title==='ごはん会')c=['まずは','日の名前を入れる（例：同期会）','','name'];
-  else if(!go.length)c=['次にやること',`${e.title}の参加メンバーを入れる`,'名簿へ','mem'];
-  else if(!d.invSent)c=['次にやること','招待文をコピーして送る','招待文','inv'];
-  else if(seats&&Object.keys(ls).length<go.length)c=['次にやること',`席を決める（まだ ${go.length-Object.keys(ls).length}人）`,'席へ','seats'];
-  else c=['準備OK','当日はたのしんで！ 会のあとに「精算」で割り勘します','',''];
-  const key=(dayPast(d)?'p':'')+c[3]+c[1];if((d.nxHide||'')===key){$('#nextcard').innerHTML='';return}
-  const nh=`<div class="nextcard"><button class="nx" data-act="nxClose" data-k="${esc(key)}" aria-label="閉じる">×</button><div class="t"><small>${esc(c[0])}</small><b>${esc(c[1])}</b></div>${c[2]?`<button data-act="nextGo" data-v="${c[3]}">${esc(c[2])} →</button>`:''}</div>`;if($('#nextcard').innerHTML!==nh)$('#nextcard').innerHTML=nh;
-}
+
+
 /* ---------- LINEの返事から出欠 ---------- */
 function showRsvp(){
   const e=ev();
@@ -2528,7 +2492,7 @@ function showBackup(){
    <button class="danger" id="bk-load" hidden>この内容に戻す</button>
    <p class="bk-msg" id="bk-msg"></p>
    <div class="bk-sm"><span>パソコンの人は</span><button id="bk-save">ファイルに保存</button><label>ファイルから戻す<input type="file" id="bk-file"></label></div>
-   ${docRef?'':'<div class="bk-login"><b>☁ もっとラクにするなら</b><span>Claudeにログインしてからこのリンクを開くと、データが自動でアカウントに保存されて、バックアップがいらなくなります</span></div>'}
+   
    <div class="btns"><button id="mclose">閉じる</button></div></div>`);
   const msg=t=>$('#bk-msg').textContent=t,dname=`ハリカン_バックアップ_${new Date().toISOString().slice(0,10)}.json`;
   const done=how=>{S.opt.bkAt=Date.now();S.opt.bkHow=how;commit(false)};
@@ -2541,7 +2505,7 @@ function showBackup(){
     else{const t=$('#bk-text');t.hidden=false;t.value=txt;t.focus();t.select();msg('自動で開けませんでした。表示された文字を長押しでコピーして、LINEのKeepメモに送ってください')}};
   const preview=async()=>{const t=$('#bk-text').value;if(!t.trim()){$('#bk-pre').hidden=true;$('#bk-load').hidden=true;return null}
     try{const r=await unpackBk(t),D0=r.data;$('#bk-pre').hidden=false;$('#bk-load').hidden=false;
-      $('#bk-pre').innerHTML=`<b>✓ 読み込みました</b><span>${r.at?`${r.at.getMonth()+1}/${r.at.getDate()} のバックアップ・`:''}日 ${((D0&&D0.days)||[]).length}件・メンバー ${((D0&&D0.book)||[]).length}人</span>`;msg('');return r}
+      $('#bk-pre').innerHTML=`<b>✓ 読み込みました</b><span>${r.at?`${r.at.getMonth()+1}/${r.at.getDate()} のバックアップ・`:''}会 ${((D0&&D0.days)||[]).length}件・メンバー ${((D0&&D0.book)||[]).length}人</span>`;msg('');return r}
     catch(_){$('#bk-pre').hidden=true;$('#bk-load').hidden=true;msg('読み込めませんでした。バックアップの文字を全部コピーして貼ってください');return null}};
   $('#bk-paste').onclick=async()=>{const t=$('#bk-text');t.hidden=false;try{const c=await navigator.clipboard.readText();if(c&&(/HK3:|HK2:|HARIKAN1:|"app"\s*:\s*"rakuraku-kanji"/.test(c)||/[\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7A3]{20,}/.test(c))){t.value=c;await preview();return}}catch(_){}t.focus();msg('Keepメモの文字を長押しでコピーして、上の欄に貼りつけてください')};
   $('#bk-text').oninput=()=>preview();
@@ -2550,8 +2514,8 @@ function showBackup(){
     const j=JSON.stringify({app:'rakuraku-kanji',at:new Date().toISOString(),data:bkData()});let pr;try{pr=DL.save({filename:dname,data:new Blob([j],{type:'application/json'})})}catch(err){msg('保存できませんでした。「LINEのKeepメモに保存」を使ってください');return}
     msg('保存の確認が出たら「保存」を押してください…');pr.then(()=>{msg(`保存しました（${dname}）`);done('ファイル')},()=>msg('保存できませんでした。「LINEのKeepメモに保存」を使ってください'))};
   $('#bk-load').onclick=async()=>{const r=await preview();if(!r)return;const D=migrate(r.data);if(!D){msg('ハリカンのバックアップではないようです');return}
-    if(!await ask(`いまのデータを、このバックアップ（日 ${(D.days||[]).length}件・メンバー ${(D.book||[]).length}人）に入れ替えます。いいですか？（↶で戻せます）`,'入れ替える'))return;
-    snap();const keepOpt=S.opt;S=D;if(!r.data.opt&&keepOpt)S.opt=keepOpt;ensureDays();closeModal();commit();toast('バックアップから戻しました')};
+    if(!await ask(`いまのデータを、このバックアップ（会 ${(D.days||[]).length}件・メンバー ${(D.book||[]).length}人）に入れ替えます。いいですか？（「戻す」で元に戻せます）`,'入れ替える'))return;
+    snap();const keepOpt=S.opt;S=D;if(!r.data.opt&&keepOpt)S.opt=keepOpt;ensureDays();closeModal();tab='home';commit();toast('バックアップから戻しました')};
 }
 /* ---------- メンバー帳：その人の履歴 ---------- */
 function showPersonHist(bid){const b=S.book.find(x=>x.id===bid);if(!b)return;const k='b:'+b.id,rows=[];let unpaid=0;
@@ -2564,13 +2528,7 @@ function showPersonHist(bid){const b=S.book.find(x=>x.id===bid);if(!b)return;con
   $('#mclose').onclick=closeModal;$('#ph-edit').onclick=()=>{closeModal();showBookEdit(b.id)};
 }
 /* ---------- 次会タブでその場編集 ---------- */
-function showQuickParty(id){const e=S.events.find(x=>x.id===id);if(!e)return;const tm=e.date&&e.date.includes('T')?e.date.split('T')[1].slice(0,5):'';
-  modal(`<h2 style="font-size:18px">${esc(e.title||'次会')}をなおす</h2><form id="qp"><div class="inl2"><label>名前<input id="qp-t" value="${esc(e.title||'')}"></label><label>時間<input id="qp-tm" type="time" value="${tm}"></label></div>
-   <label>店名<input id="qp-s" value="${esc(e.shop.name||'')}"></label><label>メモ<textarea id="qp-m" style="min-height:60px">${esc(e.shop.memo||'')}</textarea></label>
-   <div class="btns"><button type="button" id="qp-more">ほかの項目（会管理）</button><button type="button" id="mclose">やめる</button><button class="primary">保存</button></div></form>`);
-  $('#mclose').onclick=closeModal;$('#qp-more').onclick=()=>{closeModal();tab='info';render()};
-  $('#qp').onsubmit=x=>{x.preventDefault();const d=S.days.find(y=>y.id===e.dayId);e.title=$('#qp-t').value.trim()||e.title;e.shop.name=$('#qp-s').value.trim();e.shop.memo=$('#qp-m').value;const t=$('#qp-tm').value;if(t){const ds=(e.date&&e.date.split('T')[0])||(d&&d.date)||'';if(ds)e.date=ds+'T'+t}closeModal();commit();toast('保存しました')};
-}
+
 
 $('#bk-sx').onclick=x=>{const t=x.target.closest('[data-v]');if(!t)return;const was=t.classList.contains('on');$('#bk-sx').querySelectorAll('button').forEach(y=>y.classList.remove('on'));if(!was)t.classList.add('on')};
 
@@ -2590,20 +2548,12 @@ function showAlignPv(ids){
    <div class="alpv"><button type="button" disabled style="opacity:1">${mini('')}<span><b>いまの形</b><small>くらべる用</small></span></button>${O.map(([v,l,d])=>`<button type="button" data-al="${v}">${mini(v)}<span><b>${l}</b><small>${d}</small></span></button>`).join('')}</div>
    <div class="btns"><button id="mclose">やめる</button></div>`);
   $('#mclose').onclick=closeModal;
-  $('#mbox').querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{const its=e.items.filter(i=>ids.includes(i.id));alignOn(e,its,b.dataset.al);closeModal();commit();toast('そろえました（↶で戻せます）')});
+  $('#mbox').querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{const its=e.items.filter(i=>ids.includes(i.id));alignOn(e,its,b.dataset.al);closeModal();commit();toast('そろえました')});
 }
 /* ---------- やることリスト（自動でチェックが付くもの＋自分で足すもの） ---------- */
-function autoTodos(d){const ps=partiesOf(d),go=ps.some(e=>e.members.some(m=>m.status==='go')),seatsAll=ps.every(e=>!seatKeys(e).length||Object.keys(liveSeats(e)).length>=e.members.filter(m=>m.status==='go').length),paid=ps.length&&ps.every(e=>e.payer&&+e.total>0);
-  return[['shop','お店を決める',ps.every(e=>e.shop&&e.shop.name),'会管理で店名を入れるとチェック'],['mem','メンバーを入れる',go,'名簿に参加の人がいるとチェック'],['inv','招待文を送る',!!d.invSent,'招待文をコピーするとチェック'],['seat','席を決める',seatsAll&&ps.some(e=>seatKeys(e).length),'全員が座るとチェック（席表なしならスキップ）'],['pay','立て替えを入れる',paid,'精算①が全部入るとチェック'],['done','お金を受け取る',dayDone(d),'精算④が全部済むとチェック']]}
-function renderTodo(){const d=day();if(!d||!$('#todo'))return;if(!d.todos)d.todos=[];if(!d.tskip)d.tskip={};
-  const au=autoTodos(d).filter(t=>!d.tskip[t[0]]&&(d.kind!=='split'||['mem','pay','done'].includes(t[0]))),my=d.todos,ok=au.filter(t=>t[2]).length+my.filter(t=>t.ok).length,all=au.length+my.length;
-  const nx=au.find(t=>!t[2])||my.find(t=>!t.ok);const op=!!(S.opt&&S.opt.todoOpen);$('#todo').classList.toggle('open',op);$('#todo-s').setAttribute('aria-expanded',op);
-  $('#todo-s').innerHTML=`<div class="todo-t"><b>やること</b><span class="todo-n">${ok}/${all}</span><span class="todo-tg">${op?'とじる':'ひらく'}<i>${op?'▲':'▼'}</i></span></div><div class="todo-bar"><i style="width:${all?Math.round(ok/all*100):0}%"></i></div><div class="todo-next">${nx?'次：'+esc(nx[1]||nx.t):'ぜんぶ完了 🎉'}</div>`;
-  $('#todo-l').innerHTML=au.map(t=>`<div class="tdr${t[2]?' ok':''}${t===nx?' nx':''}"><button type="button" class="tdgo" data-act="tdGo" data-k="${t[0]}"><span class="c" aria-hidden="true">${t[2]?'✓':''}</span><span class="tx">${esc(t[1])}<small>${esc(t[3])}</small></span><span class="go" aria-hidden="true">${t[2]?'':'›'}</span></button><button type="button" class="rm" data-act="tdSkip" data-k="${t[0]}" aria-label="このやることを外す">×</button></div>`).join('')
-   +my.map((t,i)=>`<div class="tdr${t.ok?' ok':''}"><button type="button" class="c" data-act="tdTog" data-i="${i}" aria-pressed="${!!t.ok}">${t.ok?'✓':''}</button><span class="tx">${esc(t.t)}</span><button type="button" class="rm" data-act="tdDel" data-i="${i}" aria-label="消す">×</button></div>`).join('')
-   +(Object.keys(d.tskip).length?`<div style="text-align:right"><button type="button" data-act="tdRestore" style="min-height:30px;font-size:12px;border:0;background:none;color:var(--sub);text-decoration:underline">外したやることを戻す</button></div>`:'');
-}
-$('#todo-f').addEventListener('submit',x=>{x.preventDefault();const v=$('#todo-n').value.trim();if(!v)return;const d=day();if(!d.todos)d.todos=[];d.todos.push({t:v,ok:false});$('#todo-n').value='';commit()});
+
+
+
 function fitCv(){const on=document.body.classList.contains('ed-mode');for(const id of['st','ed']){const svg=$('#'+id);if(!svg)continue;const vw=svg.closest('.view');if(!on||vw.classList.contains('fs')||!vw.classList.contains('on')&&getComputedStyle(vw).display==='none'){svg.style.height='';continue}
   const nv=document.querySelector('.navtabs'),nb=nv&&(nv.closest('nav')||nv),bt=nb?nb.getBoundingClientRect().top:innerHeight-80,top=svg.getBoundingClientRect().top;svg.style.height=Math.max(200,Math.round(bt-top-10))+'px'}}
 function cvIntoView(id){const svg=$('#'+id),nv=document.querySelector('.navtabs'),bar=nv&&(nv.closest('nav')||nv);if(!svg||!bar)return;const over=svg.getBoundingClientRect().bottom-(bar.getBoundingClientRect().top-8);if(over>0)window.scrollBy(0,over)}
@@ -2612,35 +2562,16 @@ const edDone=()=>{seatEdit=false;sel=null;selIds=[];multi=false;draft=null;tab='
 /* ---------- 使い方ヒント（その場所に、1つずつ吹き出しで出す） ---------- */
 const mOpen=()=>$('#modal').classList.contains('on'),mIs=q=>mOpen()&&!!$('#mbox '+q);
 const TIPS=[
- ['nfKind',()=>mIs('#nf')&&!!$('#nf-kindseg'),'#nf-kindseg','はじめまして、案内役のはりますだよ！\nまずは種類をえらぼう。\n🍻「ごはん会」…お店・名簿・席・割り勘まで全部\n💴「精算だけ」…旅行・タクシー・共同購入など、立て替えをみんなで割るだけ',5],
- ['nfName',()=>mIs('#nf')&&TD().nfKind&&!($('#nf-title')||{}).value,'#nf-title','つぎは会の名前と日時を入れよう',4],
- ['nfMem',()=>mIs('#nf')&&TD().nfKind&&(TD().nfName||!!($('#nf-title')||{}).value),'#nf-mp .mp-n','参加する人をここで足そう。年次を入れると、割り勘の「傾斜」に使われるよ',3],
- ['nfTpl',()=>mIs('#nf-tplpick')&&TD().nfMem,'#nf-tplpick','お店の席の形を選んでおくと、席決めがすぐできるよ。わからなければ「あとで決める」でOK',9],
- ['party',()=>tab==='info'&&!mOpen(),'#ptabs .addp','2次会・3次会はここから増やせるよ。メンバーはそのまま引きつぐから、行かない人を外すだけ',13],
- ['invite',()=>tab==='info'&&!mOpen()&&TD().party,'.sendbox .big','ここからはLINEに送る文のつくり方。\n準備ができたら、ここで招待文を作ってLINEに貼るだけ！',7],
- ['mem',()=>tab==='mem'&&!mOpen(),'[data-act=addM]','メンバーの追加はここ。名前をタップすると男女やメモも直せるよ',1],
- ['memBook',()=>tab==='mem'&&!mOpen()&&TD().mem,'header [data-act=settings]','全部の会の仲間をまとめて管理したいときは、右上の⚙から「メンバー帳」へ。\n一度入れた人は、次の会でタップするだけで呼び出せるよ',1],
- ['memSt',()=>tab==='mem'&&!mOpen()&&TD().memBook,'#mlist .stb','このボタンをタップするだけで「参加→待ち→欠席」が切りかわるよ。待ち・欠席の人は下にまとまるよ',3],
- ['memCp',()=>tab==='mem'&&!mOpen()&&TD().memSt,'#v-mem [data-act=export]','名簿はここでコピーして、LINEにそのまま貼れるよ',7],
- ['seat',()=>tab==='seats'&&!seatEdit&&!mOpen(),'[data-act=seatEdit]','席はここから決めよう。お店の形は下の「図面を編集」で作れるよ',10],
- ['seatEd',()=>tab==='seats'&&seatEdit&&!mOpen()&&!!$('#trayh button'),'#trayh button','「おまかせ」で一気に座らせて、あとは席をタップで入れ替え！',6],
- ['layout',()=>tab==='layout'&&!mOpen(),'#parts','部品をタップで置いて、指で動かそう。終わったら下の「完了」',2],
- ['pay',()=>tab==='pay'&&payStep===1&&!mOpen(),'#psteps','会が終わったら①→④の順にやるだけ。まずはお店に払った人と金額から',8],
- ['set',()=>tab==='info'&&!mOpen()&&(S.opt.tips||{}).mem&&(S.opt.tips||{}).seat,'[data-act=settings]','メンバー帳・バックアップ・ヒントの出し直しはここ',9],
- ['dmTpl',()=>mIs('#dmtpl'),'#mbox #dmtpl','「かたちを変える」で、招待文に入れる項目や順番を自分好みにできるよ',2],
- ['rsvp',()=>mIs('#iv-by')&&TD().dmTpl,'#mbox #iv-by','出欠の締切を入れると、招待文に自動で入るよ',6],
- ['cpMem',()=>tab==='info'&&!mOpen()&&TD().invite,'#v-info .cprow','名簿と席表は、ここからコピーしてLINEにそのまま貼れるよ',7],
- ['map',()=>tab==='info'&&!mOpen()&&TD().invite&&!$('#maplk').classList.contains('off'),'#maplk','ここをタップすると、お店の場所が地図で開くよ',3],
- ['todo',()=>tab==='info'&&!mOpen()&&TD().cpMem,'#todo-s','やることリスト。ここをタップすると開くよ。押すとその画面に飛べて、自分のやることも足せるよ',1],
- ['sort',()=>tab==='mem'&&!mOpen()&&TD().memCp,'#msort','並び順は「年次順・参加数順・名前順」に切りかえられるよ',8],
- ['seatImg',()=>tab==='seats'&&!seatEdit&&!mOpen()&&TD().seat,'#v-seats .ovbtns .cpy','決めた席は画像でコピーして、LINEに貼れるよ',4],
- ['alt',()=>tab==='seats'&&seatEdit&&!mOpen()&&TD().seatEd,'#pats','席の案はいくつも作れるよ。案Aを残したまま、案Bで試せる',13],
- ['multi',()=>tab==='layout'&&!mOpen()&&TD().layout,'[data-act=multi]','「まとめて選ぶ」で卓をいくつか選んで「そろえる」と、きれいに並ぶよ',9],
- ['adj',()=>tab==='pay'&&payStep===2&&!mOpen()&&TD().pay,'#st2 .lr','ここが傾斜をつけた1人ずつの金額。名前をタップすると、その人だけ±100円や倍率を変えられるよ',6],
- ['payInfo',()=>tab==='pay'&&payStep===3&&!mOpen()&&TD().pay,'#st3 [data-act=payEdit]','ここで請求文を作ってLINEで送るよ。PayPayなどの受け取り方法は、一度入れると次から自動で入るよ',3],
- ['doneAll',()=>tab==='pay'&&payStep===4&&!mOpen()&&TD().pay,'#st4 [data-act=doneAll]','受け取った人から1人ずつチェック。全員そろったら、ここでまとめてチェックもできるよ',7],
- ['book',()=>mIs('#st-book'),'#mbox #st-book','メンバー帳に入れた人は、次の会でタップするだけで呼び出せるよ',1],
- ['backup',()=>mIs('#st-bk')&&TD().book,'#mbox #st-bk','スマホのデータを消すと消えちゃうので、ときどきバックアップしておこう',8],
+ ['nfKind',()=>mIs('#nf')&&!!$('#nf-kindseg'),'#nf-kindseg','はじめまして、案内役のはりますだよ！\n「ごはん会」…人・お店・席・割り勘まで全部\n「精算だけ」…旅行やタクシーなど、立て替えをみんなで割るだけ',3],
+ ['tl',()=>tab==='info'&&!mOpen()&&!!$('#tl .pm'),'#tl .pm','会の1日が上から順に並ぶよ。ここを押すと、お店や時間を入れられる',13],
+ ['party',()=>tab==='info'&&!mOpen()&&TD().tl,'#tl .dash','2次会・3次会はここから。メンバーはそのまま引きつぐから、行かない人を外すだけ',13],
+ ['todo',()=>tab==='info'&&!mOpen()&&(TD().party||day().kind==='split'),'#todo .h2r button','「いつまでに・何をする」を置けるよ。近くなると赤くなって、カレンダーにも入れられる',1],
+ ['invite',()=>tab==='info'&&!mOpen()&&TD().todo&&day().kind!=='split','#sendsec .primary','人とお店が決まったら、ここで招待文を作ってLINEで送ろう',7],
+ ['mem',()=>tab==='mem'&&!mOpen(),'[data-act=addM]','メンバーの追加はここ。名前を押すと、男女やメモ、途中参加も直せるよ',1],
+ ['memSt',()=>tab==='mem'&&!mOpen()&&TD().mem,'#mlist .stb','ここを押すたびに「参加→待ち→欠席」と変わるよ',3],
+ ['memBook',()=>tab==='mem'&&!mOpen()&&TD().memSt,'header [data-act=settings]','全部の会の仲間は、ここの「メンバー帳」でまとめて直せるよ。一度入れた人は、次の会で押すだけ',1],
+ ['seat',()=>tab==='seats'&&!seatEdit&&!mOpen()&&ev().items.length>0,'[data-act=seatEdit]','席はここから決めよう。「おまかせ」で一気に座らせることもできるよ',10],
+ ['pay',()=>tab==='pay'&&payStep===1&&!mOpen(),'#psteps','会が終わったら①→④の順にやるだけ。まずは、払った額と払った人から',8],
 ];
 const TD=()=>(S&&S.opt&&S.opt.tips)||{};
 let tipTab=null,tipCur=null,tipT=0,tipEl=null,tipForce=null,tipForceAt=0;
@@ -2696,7 +2627,7 @@ function showHome(){const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent),and=
    <div class="btns"><button class="primary" id="mclose">わかった</button></div></div>`);
   $('#mclose').onclick=closeModal;markUsed('home')}
 function showFeedback(){const ua=navigator.userAgent,dev=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':'その他',br=/ Line\//.test(ua)?'LINEの中':/CriOS|Chrome/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'その他';
-  const where={info:'会管理',mem:'名簿',seats:'席',layout:'図面',pay:'精算',book:'メンバー帳'}[tab]||'';
+  const where={home:'会の一覧',info:'会',mem:'名簿',seats:'席',layout:'図面',pay:'精算',book:'メンバー帳'}[tab]||'';
   modal(`<h2 style="font-size:18px">感想・バグを送る</h2><p class="sub" style="margin-top:-6px">書いてコピーしたら、このアプリをくれた人にLINEで送ってね。はりますが喜びます🦔</p>
    <div class="seg" id="fb-k" style="margin-bottom:8px"><button type="button" class="on" data-k="うまく動かない">🐛 不具合</button><button type="button" data-k="こうしてほしい">💡 要望</button><button type="button" data-k="感想">💬 感想</button></div>
    <label>どの画面で・どうなった？<textarea id="fb-t" style="min-height:110px" placeholder="例：精算の③で「請求文をコピー」を押しても何も起きない"></textarea></label>
@@ -2708,18 +2639,11 @@ function showFeedback(){const ua=navigator.userAgent,dev=/iPhone/.test(ua)?'iPho
     const txt=`【ハリカン／${kind}】\n${body}\n\n（${dev}・${br}${where?'・'+where+'の画面から':''}）`;
     try{await navigator.clipboard.writeText(txt);$('#fb-msg').textContent='コピーしました。LINEで送ってね！';hrPop('ありがと〜！送ってね')}catch(_){const t=$('#fb-t');t.value=txt;t.focus();t.select();$('#fb-msg').textContent='自動でコピーできませんでした。選択されている文字を長押しして「コピー」してください'}}}
 /* ---------- はりますの遊び心 ---------- */
-function hrSay(){const lt=$('#logintip');if(lt)lt.hidden=!!(docRef||!S||S.sample||(S.opt&&S.opt.loginTipOff)||!S.days.length);const el=$('#hrsay');if(!el)return;const d=day();let t='',pose=3;
-  if(d&&d.date&&!S.sample){const t0=new Date();t0.setHours(0,0,0,0);const x=new Date(d.date+'T00:00'),n=Math.round((x-t0)/864e5),st=settle(d),left=st.tr.filter(q=>!isDoneK(q.from.k+'>'+q.to.k,d)).length;
-    if(n>7)t='';else if(n>3){t=`あと${n}日！出欠そろってきた？`;pose=1}else if(n>1){t=`あと${n}日！お店の人数、伝えた？`;pose=6}else if(n===1){t='いよいよ明日！席表をみんなに送っておこう';pose=3}else if(n===0){t='今日は当日！楽しんできてね🍻';pose=4}
-    else if(n>=-14&&st.tr.length&&left){t=n===-1?'昨日はおつかれさま！精算しよう💰':`精算、あと${left}件だよ`;pose=8}}
-  el.hidden=!t;if(t){const h=`<img src="hr/${pose}.png" width="40" height="40" alt=""><span>${esc(t)}</span>`;if(el.innerHTML!==h)el.innerHTML=h}}
+
 const HR_COPY=['コピーしたよ！貼ってね','コピー完了！LINEにペタッと','コピーしたよ。送ったらひと休み☕','準備OK！貼りつけてね'];
 function hrPop(t){let p=$('#hrpop');if(!p){p=document.createElement('div');p.id='hrpop';document.body.appendChild(p)}
   p.innerHTML=`<img src="hr/7.png" width="44" height="44" alt=""><span>${esc(t||HR_COPY[Math.floor(Math.random()*HR_COPY.length)])}</span>`;p.classList.remove('on');void p.offsetWidth;p.classList.add('on');clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('on'),2200)}
-function celebrate(){let c=$('#party');if(c)c.remove();c=document.createElement('div');c.id='party';
-  const cols=['#d63a17','#f2b134','#24345f','#5fb37c','#ff8fa3','#fff'];let bits='';for(let i=0;i<46;i++){bits+=`<i style="left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-delay:${(Math.random()*.6).toFixed(2)}s;animation-duration:${(1.8+Math.random()*1.4).toFixed(2)}s;transform:rotate(${Math.random()*360|0}deg)"></i>`}
-  c.innerHTML=`<div class="cf">${bits}</div><div class="cbox"><img src="hr/15l.png" width="120" height="120" alt=""><b>精算ぜんぶ完了！</b><span>おつかれさま〜！幹事ありがとう🎉</span><button type="button" class="primary">やったね</button></div>`;
-  document.body.appendChild(c);const close=()=>{c.classList.add('bye');setTimeout(()=>c.remove(),300)};c.querySelector('button').onclick=close;c.onclick=x=>{if(x.target===c)close()};setTimeout(()=>{if(document.body.contains(c))close()},6000)}
+
 const allPaid=d=>{const st=settle(d);return st.tr.length>0&&st.tr.every(q=>isDoneK(q.from.k+'>'+q.to.k,d))};
 /* ---------- 1週間使っていない機能のお知らせ（1日1つまで・1機能1回） ---------- */
 const anyEv=f=>S.events.some(f),anyDay=f=>S.days.some(f);
@@ -2727,8 +2651,8 @@ const FEAT=[
  ['dmTpl','招待文のかたちを変える','招待文に入れる項目（日時・お店・会費など）や順番を、自分好みに変えられます。','#dmtpl',()=>false,()=>true,()=>{tab='info';render();showDM()}],
  ['rsvp','出欠の締切','締切日を入れると、招待文に「〇日までに返事ください」が自動で入ります。','#iv-by,#iv-byc',()=>anyDay(d=>d.rsvpBy),()=>true,()=>{tab='info';render();showDM()}],
  ['cpMem','名簿・席表をコピー','参加メンバーの一覧や席表を、LINEにそのまま貼れる形でコピーできます。','[data-act=export],[data-act=img]',()=>false,()=>ev().members.length>0,()=>{tab='info';render()}],
- ['map','住所から地図','お店の住所を入れておくと、タップひとつで地図が開きます。','#maplk',()=>false,()=>!!mapLink(ev().shop),()=>{tab='info';render()}],
- ['todo','やることリスト','「お店に人数を連絡」など、自分のやることを足してチェックできます。','#todo-f button,[data-act=tdTog]',()=>anyDay(d=>(d.todos||[]).length),()=>true,()=>{tab='info';render();$('#todo').open=true}],
+ ['map','住所から地図','お店の住所を入れておくと、タップひとつで地図が開きます。','.tlmap',()=>false,()=>!!mapLink(ev().shop),()=>{tab='info';render()}],
+ ['todo','やることリスト','「お店に人数を連絡」など、自分のやることを足してチェックできます。','#todo [data-nact=tdadd],[data-act=tdTog]',()=>anyDay(d=>(d.todos||[]).length),()=>true,()=>{tab='info';render()}],
  ['sort','名簿の並び替え','名簿を年次順・参加数順・名前順に切りかえられます。','#msort',()=>S.opt.msort&&S.opt.msort!=='year',()=>ev().members.length>1,()=>{tab='mem';render()}],
  ['seatImg','席表を画像でコピー','決めた席を画像にして、LINEに貼れます。','[data-act=img]',()=>false,()=>Object.keys(ev().seats||{}).length>0,()=>{tab='seats';seatEdit=false;render()}],
  ['alt','席の案A・B','案Aを残したまま、案Bで別の並びを試せます。','[data-act=alt],[data-act=altAdd]',()=>anyEv(e=>e.alts&&e.alts.s.length>1),()=>ev().members.length>1,()=>{tab='seats';seatEdit=true;render()}],
@@ -2756,11 +2680,12 @@ function nudgeCheck(){
   modal(`<div class="ndg"><img src="hr/${pose}.png" width="96" height="96" alt="" onerror="this.style.visibility='hidden'"><div class="hd">はりますからのお知らせ</div><h2>こんな機能もあるよ</h2><div class="nt">${esc(f[1])}</div><p>${esc(f[2])}</p>
    <div class="btns"><button id="ng-later">あとで</button><button class="primary" id="ng-go">やってみる</button></div><button type="button" id="ng-off" class="ngoff">お知らせをもう出さない</button></div>`);
   $('#ng-later').onclick=closeModal;
-  $('#ng-off').onclick=()=>{S.opt.nudgeOff=1;closeModal();commit(false,false);toast('お知らせを止めました（設定の「チュートリアルをもう一度見る」でまた出ます）')};
+  $('#ng-off').onclick=()=>{S.opt.nudgeOff=1;closeModal();commit(false,false);toast('お知らせを止めました（設定の「ヒントをもう一度見る」でまた出ます）')};
   $('#ng-go').onclick=()=>{closeModal();tipForce=TIPS.some(t=>t[0]===f[0])?f[0]:null;tipForceAt=Date.now();try{f[6]()}catch(_){}window.scrollTo(0,0);tipSoon(500)};
 }
 /* ---------- 名簿に追加（オーバーレイ） ---------- */
 function showAddM(){
+  if(!S.opt.ykSet&&!S.book.length){showSetup(showAddM);return}
   const e=ev();
   modal(`<h2 style="font-size:18px">${esc(e.title||'次会')}にメンバーを追加</h2><p class="sub" style="margin-top:-6px">メンバー帳から選ぶか、名前と${YL()}を入れて「追加」</p>
    <div id="am-mp"></div>
@@ -2794,24 +2719,8 @@ function memberPicker(box,cand,onChange,skip){
   return{members:()=>{if(N.value.trim())add();return cand.filter(c=>c.on).map(c=>{const b=toBook(c.name,c.year||'');if(c.sex&&!b.sex)b.sex=c.sex;return{id:uid(),name:c.name,ig:c.ig||'',bid:b.id,status:'go',paid:false,memo:c.memo||'',sex:c.sex||b.sex||''}})}};
 }
 /* ---------- 使い方ガイド（配布版） ---------- */
-const GSTEPS=[
- ['ようこそ！','「ハリカン」は、飲み会・ごはん会の名簿、傾斜つきの割り勘、1次会・2次会の精算、席順をスマホでまとめて管理する道具です。使い方を5つだけ紹介します。'],
- ['① メンバー帳','下の「メンバー帳」に、仲のいいメンバーを名前と年次（入社年など）で登録。上にいる人ほど多めに払う「傾斜リスト」になります。↑↓で入れ替えもOK。'],
- ['② 日と次会','上の「＋ 日を追加」で1日をつくり、1次会のお店・基準会費を入れます。「＋ 次会」で2次会を足すと、前の次会の参加者がコピーされます（行かない人は外すだけ）。'],
- ['③ 傾斜と立て替え','「精算」タブで、その次会の参加者の中から自動でなだらかに倍率がつきます（一番上×1.3〜一番下×0.8。変更OK）。だれが立て替えたかを選ぶと、その日の「だれが・だれに・いくら」をまとめて出します。'],
- ['④ 席と案内','「席」で図面を作って席順を決め、画像にしてLINEやインスタDMで送れます（任意）。「DM文面を作る」で案内文も作れます。'],
- ['⑤ 保存','データはこのスマホのブラウザに自動で保存されます（ブラウザの履歴・データを消すと消えるので注意。別のスマホとは共有されません）。使い方は右上の「？」でいつでも見られます。']
-];
-function showGuide(i=0){
-  const [h,t]=GSTEPS[i],last=i===GSTEPS.length-1;
-  modal(`<p class="sub" style="margin:0 0 4px">使い方 ${i+1} / ${GSTEPS.length}</p><h2 style="font-size:18px;margin-bottom:6px">${esc(h)}</h2><p style="margin:0">${esc(t)}</p>
-   <div class="btns">${i?'<button id="g-prev">戻る</button>':'<button id="g-skip">閉じる</button>'}<button class="primary" id="g-next">${last?'はじめる':'次へ'}</button></div>`);
-  $('#modal').classList.add('sheet');
-  const done=()=>{try{localStorage.setItem(LSG,'1')}catch(_){}closeModal();if(S.events.every(isBlank))showNewEvent()};
-  if($('#g-prev'))$('#g-prev').onclick=()=>showGuide(i-1);
-  if($('#g-skip'))$('#g-skip').onclick=done;
-  $('#g-next').onclick=()=>last?done():showGuide(i+1);
-}
+
+
 /* ---------- Claudeにログインしている人は、アカウントにも自動保存（本人だけが読める場所） ---------- */
 async function cloudInit(){
   try{const Cl=window.claude;if(!Cl||!Cl.use)return;const [db,u]=await Promise.all([Cl.use('db'),Cl.use('user')]);const id=u&&await u.id();if(!db||!id)return;
@@ -2835,6 +2744,241 @@ function hkLinkOpen(L){S.opt=S.opt||{};
   const names=mergeReplies(d,[r6]);commit();
   if(names.length){modal(`<h2>✓ 取りこみました</h2><p class="sub"><b>${esc(names.join('・'))}</b>さんの立て替えを「${esc(d.title||'精算')}」に入れました。<br>同じ人がもう一度送ってきたら、新しい方に置きかわります</p><div class="btns"><button id="hk-send">最新をLINEで共有</button><button class="primary" id="mclose">OK</button></div>`);$('#mclose').onclick=closeModal;$('#hk-send').onclick=()=>{closeModal();sendLine(inviteText(d),'LINEを開きました。グループに送るとみんなが最新を見られます')}}
   else toast('この返信は取りこみ済みか、名簿にいない人の分です')}
+/* ==================================================================
+   会の一覧・会のページ（1日の流れ）・やること・はります
+   ================================================================== */
+const IC={cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2.5v5M16 2.5v5"/>',ppl:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/>',seat:'<rect x="7" y="8" width="10" height="8" rx="1.5"/><path d="M9 4.500h1M14 4.500h1M9 19.500h1M14 19.500h1M3.500 12h.01M20.500 12h.01" stroke-width="3.400"/>',yen:'<circle cx="12" cy="12" r="9.5"/><path d="m8.500 7 3.500 5 3.500-5M12 12v5.500M9 13h6M9 15.700h6"/>',pin:'<path d="M12 21.500s7-6.300 7-12a7 7 0 0 0-14 0c0 5.700 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.500"/>',calp:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2.5v5M16 2.5v5M12 12.500v6M9 15.500h6"/>',ok:'<path d="m5 13 4.500 4.500L19 7.500"/>'};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const isGhost=d=>!d||(!d.made&&!d.kind&&d.title==='ごはん会'&&!d.date&&!(d.extras||[]).length&&!(d.todos||[]).length&&partiesOf(d).every(isBlank));
+const realDays=()=>S.days.filter(d=>!isGhost(d));
+const goOf=e=>e.members.filter(m=>m.status==='go');
+const diffOf=s=>{if(!s)return null;const t=new Date();t.setHours(0,0,0,0);const x=new Date(s+'T00:00');return isNaN(x)?null:Math.round((x-t)/864e5)};
+const dayDiff=d=>diffOf(d.date);
+const hhmm=e=>e.date&&e.date.includes('T')?e.date.split('T')[1].slice(0,5):'';
+const isoOf=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`,isoPlus=n=>{const t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()+n);return isoOf(t)};
+/* 精算だけの会は、お店の支払いがなくても「受け取り」が全部済めば終わり。「精算なしで終わり」にした会も終わり */
+function dayDone(d){if(d.closed)return true;const st=settle(d);return st.tr.length>0&&!st.warn.length&&st.tr.every(t=>isDoneK(t.from.k+">"+t.to.k,d))&&(d.kind==='split'||partiesOf(d).every(e=>e.payer&&+e.total>0))}
+function dropBlank(){const ids=new Set(S.days.filter(isGhost).map(d=>d.id));S.events=S.events.filter(e=>!ids.has(e.dayId));S.days=S.days.filter(d=>!ids.has(d.id))}
+/* その会がいまどの段階か（一覧とはりますのひとこと・タブの絵で同じものを使う） */
+function stageOf(d){const ps=partiesOf(d),n=dayDiff(d),xs=d.extras||[],split=d.kind==='split';if(dayDone(d))return{k:'end'};
+  const st=settle(d),left=st.tr.filter(t=>!isDoneK(t.from.k+'>'+t.to.k,d)).length,paid=split?xs.some(x=>+x.amt>0):ps.length>0&&ps.every(e=>e.payer&&+e.total>0),okx=xs.every(x=>!(+x.amt>0)||x.pay);
+  if(paid&&okx&&left)return{k:'left',left};
+  if(!split&&n!==null&&n<0)return{k:'bill'};
+  return{k:n===0?'today':'pre',n}}
+
+/* ---------- 上の1行・一覧 ---------- */
+let lastTab='';
+function renderTop(){if(lastTab!==tab){if(lastTab&&tab!=='info')$('#snack').classList.remove('on');lastTab=tab}const d=day(),home=tab==='home',bk=tab==='book',n=d?dayDiff(d):null;
+  $('#upB').hidden=home;$('#hdH').hidden=!home;$('#undo2').disabled=!hist.length;$('#undo2').hidden=home&&!hist.length;
+  const T=$('#hdT');T.classList.toggle('h',home||bk);T.disabled=home||bk;
+  $('#hdT b').textContent=home?'ハリカン':bk?'メンバー帳':d.title||'ごはん会';
+  $('#hdT small').textContent=home||bk?'':[d.date?fmtDay(d.date):'日付はまだ',n===null?'':n>0?`あと${n}日`:n===0?'今日！':''].filter(Boolean).join('・')+(d.kind==='split'?'・精算だけ':'');$('#hdT small').hidden=home||bk;
+  T.setAttribute('aria-label',home||bk?$('#hdT b').textContent:`${d.title}の名前と日付を直す`);
+  const ps=partiesOf(d),show=(tab==='mem'||tab==='seats')&&ps.length>1&&d.kind!=='split';$('#ptabs').hidden=!show;
+  const ph=ps.map(e=>`<button type="button" data-act="selParty" data-id="${esc(e.id)}" class="${e.id===S.cur?'on':''}" aria-pressed="${e.id===S.cur}">${esc(e.title||'次会')}</button>`).join('');if($('#ptabs').innerHTML!==ph)$('#ptabs').innerHTML=ph;
+  $('#snack').classList.toggle('tb',home);if(home)renderHome();renderFav();setHH()}
+const dueN=t=>diffOf(t.due),dueTxt=s=>{const n=diffOf(s);return n===null?'':n<0?`${-n}日すぎた`:n===0?'今日':n===1?'あす':fmtDay(s)};
+const todoSort=d=>(d.todos||[]).map((t,i)=>({t,i})).sort((a,b)=>(!!a.t.ok-!!b.t.ok)||(a.t.due||'9').localeCompare(b.t.due||'9')||a.i-b.i);
+function dayCard(d){const g=stageOf(d),ps=partiesOf(d),t=d.date?new Date(d.date+'T00:00'):null,n=dayPeople(d).length,shop=(ps.find(e=>e.shop&&e.shop.name)||{shop:{}}).shop.name;
+  const td=g.k==='end'?null:(todoSort(d).find(x=>!x.t.ok&&x.t.due&&dueN(x.t)<=7)||{}).t;
+  const tag={left:`あと${g.left}件`,bill:'精算する',today:'今日！',pre:g.n>0?`あと${g.n}日`:''}[g.k];
+  return`<button type="button" class="day" data-open="${esc(d.id)}">${t?`<span class="dt"><small>${t.getMonth()+1}月</small><b>${t.getDate()}</b><small>${'日月火水木金土'[t.getDay()]}曜</small></span>`:'<span class="dt no">日付<br>まだ</span>'}
+    <span class="nm"><b>${esc(d.title||'ごはん会')}</b><small>${[d.kind==='split'?'精算だけ':shop||(g.k==='pre'?'お店はまだ':''),n?n+'人':''].filter(Boolean).map(esc).join('・')||'これから準備'}</small>${td?`<small class="td${dueN(td)<=1?' r':''}">${esc(dueTxt(td.due))}：${esc(td.t)}</small>`:''}</span>
+    ${g.k==='end'?'<span class="stamp" aria-label="おわった会">済</span>':tag?`<span class="st${['left','bill','today'].includes(g.k)?' hot':''}">${tag}</span>`:''}</button>`}
+function renderHome(){const box=$('#homelist'),ds=realDays(),by=(a,b)=>(a.date||'9').localeCompare(b.date||'9');
+  if(!ds.length){const h=`<div class="hello"><button type="button" class="hrt" data-hr aria-label="はります" style="width:100%"><img src="hr/3.png" width="128" height="128" alt=""></button><h2>名簿も、席も、割り勘も。<br>これ1つで。</h2><p>どっちをつくる？</p></div>
+     <div class="pick2"><button type="button" data-nact="make" data-v="">ごはん会<small>人・お店・席・割り勘をまとめて</small></button><button type="button" data-nact="make" data-v="split">精算だけ<small>旅行・タクシー・プレゼントなどを割る</small></button></div>`;if(box.innerHTML!==h)box.innerHTML=h;return}
+  const G=new Map(ds.map(d=>[d,stageOf(d).k])),end=ds.filter(d=>G.get(d)==='end').sort((a,b)=>-(a.date||'0').localeCompare(b.date||'0')),money=ds.filter(d=>['left','bill'].includes(G.get(d))).sort(by),up=ds.filter(d=>['pre','today'].includes(G.get(d))).sort(by);
+  const sec=(t,a)=>a.length?`<h2 class="sec">${t}</h2>`+a.map(dayCard).join(''):'';
+  const h=sec('お金がまだ',money)+sec('これから',up)+(end.length?(money.length||up.length?`<details class="fold" data-od="home-end"${openD.has('home-end')?' open':''}><summary>おわった会（${end.length}）</summary>${end.map(dayCard).join('')}</details>`:sec('おわった会',end)):'')
+    +'<button type="button" class="primary mkbig" data-act="newEvent">＋ 会をつくる</button>';if(box.innerHTML!==h)box.innerHTML=h}
+/* ブラウザのタブ：はりますの絵と文字を、いまの状態に合わせる */
+let favNow='';
+function renderFav(){const ds=realDays(),in1=tab!=='home'&&tab!=='book'&&!isGhost(day())?day():null,L=in1?[in1]:ds,g=L.map(d=>[d,stageOf(d)]);
+  const td=g.find(x=>x[1].k==='today'),mo=g.find(x=>['left','bill'].includes(x[1].k)),f=td?'today':mo?'money':in1&&g[0][1].k==='end'?'done':'fav';
+  const t=(td?`今日！${td[0].title}`:mo?`お金がまだ：${mo[0].title}`:in1?in1.title:'')+(td||mo||in1?'｜':'')+'ハリカン';if(document.title!==t)document.title=t;
+  if(favNow!==f){favNow=f;const l=$('#favi');if(l)l.href='hr/'+(f==='fav'?'fav':'fav-'+f)+'.png'}}
+
+/* ---------- 会のページ：1日の流れ ---------- */
+function sayOf(d){const ps=partiesOf(d),g=stageOf(d),n=dayDiff(d),split=d.kind==='split',ppl=dayPeople(d).length,pn=e=>ps.length>1?(e.title||'次会')+'の':'';
+  if(d.guest)return{i:3,t:d.guest.me?'自分の立て替えを入れて、幹事さんに送ろう':'まず、自分の名前を選ぼう',b:'精算をひらく',go:'pay'};
+  if(g.k==='end')return{i:'15',t:d.closed?'この会はおわり。おつかれさま！':'精算ぜんぶ完了！幹事おつかれさま'};
+  if(g.k==='left')return{i:8,t:`受け取り、あと${g.left}件だよ`,b:'精算をひらく',go:'pay'};
+  if(g.k==='bill')return{i:8,t:n===-1?'昨日はおつかれさま！払ったお金を入れると、1人いくらか出るよ':'おつかれさま！払ったお金を入れると、1人いくらか出るよ',b:'精算する',go:'pay'};
+  if(!ppl)return{i:1,t:split?'まず、いっしょに割る人を入れよう':'まず、来る人を入れよう。わかる人だけでOK',b:'人を入れる',go:'addm'};
+  if(split)return{i:3,t:'立て替えたものと金額を入れよう',b:'立て替えを入れる',go:'pay'};
+  if(n===0)return{i:4,t:'今日は当日！楽しんできてね。会計が済んだら精算へ',b:'精算をひらく',go:'pay'};
+  const ns=ps.find(e=>!(e.shop&&e.shop.name)||!hhmm(e));if(ns)return{i:3,t:`${pn(ns)}お店と時間は決まった？わかるところだけでOK`,b:'お店・時間を入れる',go:'pedit',p:ns.id};
+  if(!d.invSent)return{i:7,t:'あとは招待文だけ！送ったら準備おわりだよ',b:'招待文をつくる',go:'dm',s:'もう送った'};
+  const se=ps.find(e=>seatKeys(e).length&&Object.keys(liveSeats(e)).length<goOf(e).length);if(se)return{i:6,t:`${pn(se)}席がまだの人が${goOf(se).length-Object.keys(liveSeats(se)).length}人いるよ`,b:'席を決める',go:'seats',p:se.id};
+  return{i:n===1?4:9,t:n===1?'いよいよ明日！あとは楽しむだけ':n>1?`準備ばっちり！あと${n}日、のんびり待とう`:'準備ばっちり！会が終わったら「精算」を開いてね'}}
+function renderInfo(){const d=day();if(!d)return;const ps=partiesOf(d),split=d.kind==='split';
+  const s=sayOf(d),sh=`<button type="button" class="hrt" data-hr aria-label="はりますを触る"><img src="hr/${s.i}.png" width="68" height="68" alt=""></button><div class="bb"><p>${esc(s.t)}</p>${s.b?`<div class="b"><button type="button" class="primary" data-nact="go" data-g="${s.go}" data-p="${esc(s.p||'')}">${esc(s.b)}</button>${s.s?`<button type="button" class="s" data-nact="sent">${s.s}</button>`:''}</div>`:''}</div>`;if($('#hrsay').innerHTML!==sh)$('#hrsay').innerHTML=sh;
+  let h='';
+  if(split){const xs=(d.extras||[]).filter(x=>+x.amt>0);h=`<div class="rowsb"><button type="button" data-tab="mem">${ic('ppl')}<span>いっしょに割る人</span><b>${dayPeople(d).length}人</b></button><button type="button" data-tab="pay">${ic('yen')}<span>立て替え${xs.length?`（${xs.length}件）`:''}</span><b>${xs.length?yen(xs.reduce((a,x)=>a+ +x.amt,0)):'まだ'}</b></button></div>`}
+  else h=ps.map((e,i)=>{const sp=e.shop||{},g=goOf(e).length,w=e.members.filter(m=>m.status==='wait').length,sk=seatKeys(e).length,ls=Object.keys(liveSeats(e)).length,ml=mapLink(sp),tb=safeUrl(sp.tabelog),od=e.date&&d.date&&e.date.slice(0,10)!==d.date;
+      return`<div class="stp1${i===ps.length-1?' l':''}"><div class="tm"><small>${esc(e.title||(i+1)+'次会')}</small>${od?`<small>${fmtDay(e.date.slice(0,10))}</small>`:''}${hhmm(e)||'<i>時間<br>まだ</i>'}</div><div class="pcard2"><button type="button" class="pm${sp.name?'':' no'}" data-nact="pedit" data-p="${esc(e.id)}"><b>${esc(sp.name||'お店を決める')}</b>${sp.name||sp.address||sp.memo?`<small>${esc(sp.address||'住所はまだ')}</small>`:'<small>お店・時間・集合場所を入れる</small>'}${(sp.memo||'').trim()?`<small>${esc(sp.memo.trim().split('\n').join('／'))}</small>`:''}<em>直す</em></button>
+       <div class="rw">${ml?`<a class="tlmap" href="${esc(ml)}" target="_blank" rel="noopener">${ic('pin')}地図</a>`:''}${tb?`<a href="${esc(tb)}" target="_blank" rel="noopener">食べログ</a>`:''}<button type="button" data-nact="goto" data-t="mem" data-p="${esc(e.id)}">${ic('ppl')}${g?g+'人':w?'待ち'+w+'人':'人を入れる'}</button><button type="button" data-nact="goto" data-t="seats" data-p="${esc(e.id)}">${ic('seat')}${sk?(g&&ls>=g?'席 決定':`席 ${ls}/${g}`):'席 なし'}</button></div></div></div>`}).join('')
+     +`<div class="stp1 e"><button type="button" class="dash" data-act="newParty">＋ ${ps.length+1}次会を足す</button></div>`;
+  if($('#tl').innerHTML!==h)$('#tl').innerHTML=h;
+  $('#sendsec').hidden=split;$('#closeB').hidden=!(d.closed||(!split&&dayPast(d)&&!dayDone(d)));$('#closeB').textContent=d.closed?'「おわった会」から戻す':'精算なしで、おわりにする'}
+function renderStats(){}function renderNext(){}function renderLinks(){}
+function setPartyDate(e,v){const d=S.days.find(y=>y.id===e.dayId);e.date=v;if(d&&partiesOf(d)[0]===e){const nd=v.slice(0,10);if(nd&&d.date!==nd)partiesOf(d).slice(1).forEach(p=>{if(!p.date||p.date.slice(0,10)===d.date)p.date=nd+'T'+(hhmm(p)||'21:00')});d.date=nd}}
+/* 次会（お店・時間）を直す */
+function showPartyEdit(id){const e=S.events.find(x=>x.id===id);if(!e)return;const d=S.days.find(y=>y.id===e.dayId),many=partiesOf(d).length>1,s=e.shop;let v=e.date||(d.date?d.date+'T19:00':'');const v0=e.date||'';let touched=false;
+  modal(`<h2>${esc(e.title||'次会')}のお店と時間</h2><form id="pe"><label>日にち・時間<button type="button" class="dtbtn" id="pe-d"></button></label><label>お店の名前<input id="pe-s" value="${esc(s.name||'')}" placeholder="例：焼肉 炭火亭" autocomplete="off"></label>
+   <label>住所（入れると「地図」ボタンが出ます）<input id="pe-a" value="${esc(s.address||'')}" placeholder="例：東京都渋谷区〇〇1-2-3" autocomplete="off"></label><label>食べログのURL<input id="pe-t" type="url" inputmode="url" value="${esc(s.tabelog||'')}" placeholder="https://tabelog.com/..."></label>
+   <label>メモ（集合場所・予約名など）<textarea id="pe-m" style="min-height:64px" placeholder="例：〇〇駅A3出口すぐ／予約名：たなか">${esc(s.memo||'')}</textarea></label><label>次会の呼び名<input id="pe-n" value="${esc(e.title||'')}"></label>
+   <div class="btns"${many?' style="justify-content:space-between"':''}>${many?`<button type="button" class="danger" id="pe-del">${esc(e.title||'この次会')}を消す</button>`:''}<span style="display:flex;gap:8px"><button type="button" id="mclose">やめる</button><button class="primary">保存</button></span></div></form>`);
+  const dr=()=>{$('#pe-d').textContent=v0||touched?(v?fmtDate(v):'日時を選ぶ（未定）'):'日時を選ぶ（未定）';$('#pe-d').classList.toggle('empty',!(v&&(v0||touched)))};dr();
+  $('#pe-d').onclick=()=>pickDate(v,q=>{v=q;touched=true;dr()});$('#mclose').onclick=closeModal;
+  if(many)$('#pe-del').onclick=()=>{S.cur=e.id;closeModal();act({dataset:{act:'delEvent'}})};
+  $('#pe').onsubmit=x=>{x.preventDefault();s.name=$('#pe-s').value.trim();s.address=$('#pe-a').value.trim();s.tabelog=$('#pe-t').value.trim();s.memo=$('#pe-m').value.trim();e.title=$('#pe-n').value.trim()||e.title;if(touched)setPartyDate(e,v);d.made=1;closeModal();commit();toast('保存しました')}}
+/* 会の名前と日付を直す */
+function showDayEdit(){const d=day(),e=partiesOf(d)[0];if(tab==='home'||tab==='book'||!e)return;let v=e.date||(d.date?d.date+'T19:00':''),had=!!(e.date||d.date);modal(`<h2>会の名前と日付</h2><form id="de"><label>名前<input id="de-t" value="${esc(d.title||'')}" required></label><label>日にち<button type="button" class="dtbtn" id="de-d"></button></label><div class="btns"><button type="button" id="mclose">やめる</button><button class="primary">保存</button></div></form>`);
+  const dr=()=>{$('#de-d').textContent=v?(d.kind==='split'?fmtDay(v.slice(0,10)):fmtDate(v)):'まだ決まっていない';$('#de-d').classList.toggle('empty',!v)};dr();$('#de-d').onclick=()=>pickDate(v,q=>{v=q;dr()});$('#mclose').onclick=closeModal;
+  $('#de').onsubmit=x=>{x.preventDefault();d.title=$('#de-t').value.trim()||d.title;d.made=1;if(v!==(e.date||'')&&(v||had))setPartyDate(e,v);closeModal();commit();toast('保存しました')}}
+/* 会をつくる：種類・名前・日にちだけ */
+function showNewEvent(kind){
+  modal(`<h2>会をつくる</h2><form id="nf"><div class="pick2" id="nf-kindseg"><button type="button" data-v="">ごはん会<small>お店や席も</small></button><button type="button" data-v="split">精算だけ<small>旅行など</small></button></div>
+   <label>名前<input id="nf-title" autocomplete="off" enterkeyhint="done"></label><label>日にち<button type="button" class="dtbtn empty" id="nf-dbtn">まだ決まっていない</button></label>
+   <p class="sub" style="margin:0">人やお店は、つくったあとで入れられます</p><div class="btns"><button type="button" id="mclose">やめる</button><button class="primary" id="nf-ok">つくる</button></div></form>`);
+  let k=kind==='split'?'split':'',date='';const dk=()=>{$('#nf-kindseg').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===k);b.setAttribute('aria-pressed',b.dataset.v===k)});$('#nf-title').placeholder=k?'例：沖縄旅行':'例：忘年会';if(date)$('#nf-dbtn').textContent=k?fmtDay(date.slice(0,10)):fmtDate(date)};dk();
+  $('#nf-kindseg').onclick=x=>{const b=x.target.closest('button');if(b){k=b.dataset.v;dk()}};$('#mclose').onclick=closeModal;
+  $('#nf-dbtn').onclick=()=>pickDate(date,v=>{date=v;$('#nf-dbtn').textContent='まだ決まっていない';$('#nf-dbtn').classList.toggle('empty',!v);dk()});
+  $('#nf').onsubmit=x=>{x.preventDefault();const e=newEvent(),d={id:uid(),title:$('#nf-title').value.trim()||(k?'精算':'ごはん会'),date:date.slice(0,10),done:{},made:1};if(k){d.kind='split';d.extras=[]}
+    Object.assign(e,{title:k?'精算':'1次会',dayId:d.id,date,fee:0,capOn:false,cap:20});e.shop={name:'',tabelog:'',address:'',mapUrl:'',memo:''};
+    if(S.sample)S={events:[],days:[],book:S.book||[],cur:null,sample:false,v:4,dmTpl:S.dmTpl,opt:S.opt};
+    dropBlank();S.days.push(d);S.events.push(e);closeModal();openDay(d.id,true);commit();scrollTo(0,0);toast(`「${d.title}」をつくりました`)}}
+function openDay(id,quiet){const p=S.events.find(y=>y.dayId===id);if(!p)return;S.cur=p.id;payParty='';payStep=0;openRow='';sel=null;selIds=[];multi=false;draft=null;filter='all';tab='info';if(!quiet){render();scrollTo(0,0)}}
+
+/* ---------- やること：いつまでに、何をする ---------- */
+function renderTodo(){const d=day();if(!d)return;if(!d.todos)d.todos=[];if(!d.tskip)d.tskip={};
+  const h=d.todos.length?todoSort(d).map(({t,i})=>`<div class="tk${t.ok?' ok':''}"><button type="button" class="c" data-act="tdTog" data-i="${i}" aria-pressed="${!!t.ok}" aria-label="${esc(t.t)}：${t.ok?'済み':'まだ'}"><i>${t.ok?'✓':''}</i></button><button type="button" class="n" data-nact="tdedit" data-i="${i}">${esc(t.t)}</button>${t.due?`<span class="d${!t.ok&&dueN(t)<=1?' r':''}">${esc(dueTxt(t.due))}</span>`:''}${t.due&&!t.ok?`<button type="button" class="ca" data-nact="tdcal" data-i="${i}" aria-label="「${esc(t.t)}」をカレンダーに入れる">${ic('calp')}</button>`:'<span style="width:12px"></span>'}</div>`).join(''):'<p class="tkno">「あすまでに、お店へ人数を連絡」のように、自分用のメモを置けます</p>';if($('#todo-l').innerHTML!==h)$('#todo-l').innerHTML=h}
+function showTodo(i){const d=day(),o=i==null?null:d.todos[i],T=o?{...o}:{t:'',due:''},n=dayDiff(d),opts=[['今日',isoPlus(0)],['あす',isoPlus(1)],['1週間後',isoPlus(7)]];if(d.date&&n>2){const t=new Date(d.date+'T12:00');t.setDate(t.getDate()-1);opts.push(['会の前日',isoOf(t)])}
+  modal(`<h2>${o?'やることを直す':'やることを足す'}</h2><form id="td"><label>何をする？<input id="td-t" value="${esc(T.t)}" placeholder="例：お店に人数を連絡" autocomplete="off" enterkeyhint="done"></label>${o?'':`<div class="chs" id="td-q">${(d.kind==='split'?['レシートを集める','みんなに入力をお願い','お金を送る']:['お店に人数を連絡','お店を予約','プレゼントを買う','お金をおろす']).map(q=>`<button type="button">${q}</button>`).join('')}</div>`}
+   <div class="sub" style="margin-bottom:6px">いつまでに？</div><div class="chs" id="td-d">${opts.map(([l,v])=>`<button type="button" data-v="${v}">${l}</button>`).join('')}<button type="button" data-v="">決めない</button></div><label>日にちを選ぶ<input type="date" id="td-date" value="${esc(T.due||'')}"></label>
+   ${o?`<button type="button" class="big1" id="td-cal">カレンダーに入れる</button>`:''}<div class="btns" style="justify-content:space-between">${o?'<button type="button" class="danger" id="td-del">消す</button>':'<span></span>'}<span style="display:flex;gap:8px"><button type="button" id="mclose">やめる</button><button class="primary">${o?'保存':'足す'}</button></span></div></form>`);
+  const dr=()=>{$('#td-d').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===(T.due||'')));if($('#td-cal'))$('#td-cal').hidden=!T.due};dr();
+  if($('#td-q'))$('#td-q').onclick=x=>{const b=x.target.closest('button');if(b)$('#td-t').value=b.textContent};
+  $('#td-d').onclick=x=>{const b=x.target.closest('button');if(b){T.due=b.dataset.v;$('#td-date').value=T.due;dr()}};$('#td-date').onchange=x=>{T.due=x.target.value;dr()};$('#mclose').onclick=closeModal;
+  const put=()=>{const v=$('#td-t').value.trim();if(!v){$('#td-t').focus();return null}T.t=v;const r=o||{ok:false};r.t=T.t;if(T.due)r.due=T.due;else delete r.due;if(!o)d.todos.push(r);d.made=1;closeModal();commit();return r};
+  if(o){$('#td-del').onclick=()=>{d.todos.splice(i,1);closeModal();commit();toast('やることを消しました')};$('#td-cal').onclick=()=>{const r=put();if(r)showCal(r)}}
+  $('#td').onsubmit=x=>{x.preventDefault();if(put())toast(o?'保存しました':'やることを足しました')};if(!o)setTimeout(()=>$('#td-t')&&$('#td-t').focus(),60)}
+/* カレンダーに入れる：Googleは予定づくりの画面を開く・iPhoneなどは予定ファイル（.ics） */
+function calOf(t,d){const a=t.due.replace(/-/g,''),e=new Date(t.due+'T12:00');e.setDate(e.getDate()+1);const b=isoOf(e).replace(/-/g,''),tt=`${t.t}（${d.title||'会'}）`;
+  const ix=s=>s.replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n'),st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  return{g:'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tt)+'&dates='+a+'/'+b,ics:['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//harikan//JP','BEGIN:VEVENT','UID:'+uid()+'@harikan',`DTSTAMP:${st}`,`DTSTART;VALUE=DATE:${a}`,`DTEND;VALUE=DATE:${b}`,'SUMMARY:'+ix(tt),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ix(tt),'TRIGGER:PT9H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}}
+function showCal(t){const d=day(),c=calOf(t,d);modal(`<h2>カレンダーに入れる</h2><p style="margin-top:0"><b>${esc(t.t)}</b><br>${esc(fmtDay(t.due))}</p><a class="big1 primary" id="cal-g" href="${esc(c.g)}" target="_blank" rel="noopener" style="display:grid;place-items:center;border-radius:10px;text-decoration:none">Googleカレンダーに入れる</a><button type="button" class="big1" id="cal-i">iPhoneなど、ほかのカレンダー</button><p class="sub">前もって知らせてほしいときは、カレンダーの画面で通知の時間を選んでね</p><div class="btns"><button id="mclose">閉じる</button></div>`);
+  $('#mclose').onclick=closeModal;$('#cal-g').onclick=()=>setTimeout(closeModal,200);
+  $('#cal-i').onclick=()=>{const u=URL.createObjectURL(new Blob([c.ics],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='yarukoto.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4e3);closeModal();toast('予定のファイルを出しました。開くとカレンダーに入ります')}}
+/* みんなに送る：次会が2つ以上なら、どれかを選ぶ */
+function sendPick(k){const ps=partiesOf(day()).filter(e=>k==='export'?e.members.length:e.items.length),go=e=>{S.cur=e.id;act({dataset:{act:k}})};
+  if(!ps.length){toast(k==='export'?'先に「名簿」で人を入れてね':'席の形がまだないよ。「席」で作れます');return}if(ps.length===1){go(ps[0]);return}
+  modal(`<h2>どの${k==='export'?'名簿':'席表'}を送る？</h2><div class="pick2">${ps.map(e=>`<button type="button" data-p="${esc(e.id)}" style="min-height:56px">${esc(e.title||'次会')}</button>`).join('')}</div><div class="btns"><button id="mclose">やめる</button></div>`);$('#mclose').onclick=closeModal;$('#mbox .pick2').onclick=x=>{const b=x.target.closest('[data-p]');if(b){closeModal();go(S.events.find(y=>y.id===b.dataset.p))}}}
+
+/* ---------- はります ---------- */
+function hrSay(){}
+const HR_TOUCH=['くすぐったい！','なになに？','はりはりしてきた〜！','乾杯のれんしゅう、しとく？','お肉のにおいがする…','幹事さん、いつもありがと','ちょっと休憩する？','えへへ'];let hrN=0;
+function hrTouch(b){const im=b.querySelector('img');if(!im||b.classList.contains('hop')||b.classList.contains('roll'))return;hrN++;const roll=hrN%4===0,src=im.getAttribute('src');im.src=roll?'hr/16.png':'hr/'+[7,4,6,13][hrN%4]+'.png';b.classList.add(roll?'roll':'hop');
+  const p=b.parentElement.querySelector('.bb p'),msg=roll?'ころころ〜':HR_TOUCH[(hrN*3)%HR_TOUCH.length];let old='';if(p){old=p.textContent;p.textContent=msg}else hrPop(msg);
+  setTimeout(()=>{b.classList.remove('hop','roll');if(im.isConnected)im.src=src;if(p&&p.isConnected&&p.textContent===msg)p.textContent=old},roll?1500:1300)}
+function celebrate(){let c=$('#party');if(c)c.remove();c=document.createElement('div');c.id='party';const d=day(),st=settle(d),sum=st.tr.reduce((a,t)=>a+t.v,0);
+  const cols=['#d63a17','#f2b134','#24345f','#5fb37c','#ff8fa3','#fff'];let bits='';for(let i=0;i<60;i++){bits+=`<i style="left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-delay:${(Math.random()*.9).toFixed(2)}s;animation-duration:${(1.8+Math.random()*1.4).toFixed(2)}s;transform:rotate(${Math.random()*360|0}deg)"></i>`}
+  c.innerHTML=`<div class="cf">${bits}</div><div class="cbox" role="dialog" aria-label="精算ぜんぶ完了"><img src="hr/15l.png" width="132" height="132" alt=""><b>精算ぜんぶ完了！</b><em>${yen(sum)}</em><span>${st.tr.length}件ぜんぶ受け取り。幹事おつかれさま！</span><button type="button" class="primary">やったね</button></div>`;
+  document.body.appendChild(c);const close=()=>{c.classList.add('bye');setTimeout(()=>c.remove(),300)};c.querySelector('button').onclick=close;c.onclick=x=>{if(x.target===c)close()}}
+
+/* ---------- 途中参加：割合ではなく金額で選ぶ ---------- */
+const PARTS4=[[1,'みんなと同じ','最初から最後までいた'],[.7,'少し減らす','1時間くらい遅れた・先に帰った'],[.5,'半分','半分くらいの時間だけいた'],[.3,'ちょっとだけ','最後に顔を出した']];
+const partOf=m=>{const v=+m.part;return v>0&&v<1?v:1},partTxt=v=>v>=1?'':v===.5?'半額':Math.round(v*10)+'割の額';
+/* その人がその割合だったら、いくらになるか（お会計がまだなら5,000円の会の例） */
+function partYen(e,m,v){if(!(+e.total>0)||m.status!=='go')return Math.ceil(5000*v/100)*100;const k=m.part;m.part=v>=1?'':v;const x=shares(e).find(y=>y.m===m);m.part=k;return x?x.amt:0}
+const partList=(e,m,cur,attr)=>PARTS4.map(([v,l,s])=>`<button type="button" ${attr} data-v="${v}" class="${cur===v?'on':''}" aria-pressed="${cur===v}"><span>${l}<small>${s}</small></span><b>${yen(partYen(e,m,v))}</b></button>`).join('');
+
+/* ---------- 精算：1件1行にたたむ（①と②で同じ形） ---------- */
+let pay1={d:'',id:''},pay2={d:'',id:''};
+function accInit(d,ps,xs){const ids=[...ps,...xs].map(x=>x.id);
+  if(pay1.d!==d.id||pay1.id&&!ids.includes(pay1.id)){const bad=ps.find(e=>!(e.payer&&+e.total>0))||xs.find(x=>!(x.pay&&+x.amt>0));pay1={d:d.id,id:bad?bad.id:''}}
+  if(pay2.d!==d.id||pay2.id&&!ids.includes(pay2.id))pay2={d:d.id,id:ids[0]||''}}
+const acc=(s,id,name,sub,amt,open,body)=>`<div class="it${open?' op':''}" data-it="${esc(id)}"><button type="button" class="ih" data-nact="acc" data-s="${s}" data-p="${esc(id)}" aria-expanded="${open}"><span class="in"><b>${name}</b>${sub}</span><span class="ia">${amt}</span><i aria-hidden="true"></i></button>${open?`<div class="ib">${body}</div>`:''}</div>`;
+const pName=e=>`${esc(e.title||'次会')}${e.shop&&e.shop.name?`<span style="font-weight:400">　${esc(e.shop.name)}</span>`:''}`;
+function p1Party(e){const go=goOf(e),pm=go.find(m=>m.id===e.payer),t=+e.total||0,open=pay1.id===e.id,miss=!go.length?'先に「名簿」で来た人を入れてね':!t?'払った額がまだ':!pm?'払った人がまだ':'';
+  return acc(1,e.id,pName(e),miss?`<small class="no">${miss}</small>`:`<small>${esc(pm.name)}が払った・${go.length}人</small>`,t?yen(t):'',open,`<div class="g"><label style="margin:0">払った額<div class="inline"><input type="number" inputmode="numeric" min="0" data-pt="${esc(e.id)}" data-k="total" value="${esc(e.total||'')}" placeholder="0"><span>円</span></div></label><label style="margin:0">払った人<select data-pp="${esc(e.id)}"><option value="">選ぶ</option>${go.map(m=>`<option value="${esc(m.id)}"${m.id===e.payer?' selected':''}>${esc(m.name)}</option>`).join('')}</select></label></div>`)}
+function p1Extra(d,x,people,rs,body){const pr=people.find(p=>p.k===x.pay),amt=+x.amt||0,open=pay1.id===x.id,by=x.src==='guest'?(people.find(p=>p.k===x.by)||{}).name:'',miss=!amt?'払った額がまだ':!pr?'払った人がまだ':!rs.length?'割る人がまだ':'';
+  return acc(1,x.id,esc(x.t||'ほかの立て替え'),miss?`<small class="no">${miss}</small>`:`<small>${esc(pr.name)}が払った・${x.mode==='pick'?rs.length+'人で割る':'全員で割る'}${by?by===pr.name?'・本人が入力':`・${esc(by)}さんが入力`:''}</small>`,amt?yen(amt):'',open,body)}
+const range=a=>{const v=a.filter(x=>x>0);if(!v.length)return'';const mn=Math.min(...v),mx=Math.max(...v);return`1人 ${mn===mx?yen(mn):yen(mn)+'〜'+yen(mx)}`};
+const signY=n=>`${n>0?'＋':'−'}${yen(Math.abs(n))}`;
+function p2Row(o){return`<div class="lr${o.op?' open':''}" role="button" tabindex="0" ${o.attr}><span class="lr-n">${esc(o.name)}<small>${o.sub}</small></span><span class="lr-x">×${o.rate.toFixed(2)}</span><span class="lr-a">${o.amt}${o.adj?`<i>${signY(o.adj)}</i>`:o.shift?`<i class="auto">自動${signY(o.shift)}</i>`:''}</span><span class="lr-cv" aria-hidden="true">${o.op?'▲':'▼'}</span></div>`}
+function p2Party(e){const sh=shares(e).sort((a,b)=>b.rate-a.rate||a.m.name.localeCompare(b.m.name,'ja')),sum=sh.reduce((a,x)=>a+x.amt,0),tot=+e.total||0,hi=num(e.hi,1.3),lo=num(e.lo,.8),n=sh.filter(x=>x.ov||x.adj).length,A=sh.reduce((a,x)=>a+x.adj,0);
+  const body=pay2.id!==e.id?'':`<div class="preset">${PRESETS.map(([l,h,l2])=>`<button type="button" data-act="preset" data-pid="${esc(e.id)}" data-h="${h}" data-l="${l2}" class="${Math.abs(hi-h)<1e-6&&Math.abs(lo-l2)<1e-6?'on':''}">${l}</button>`).join('')}</div>
+    <details data-od="${esc(e.id)}"${openD.has(e.id)?' open':''}><summary>傾斜の幅を細かく変える（×${hi.toFixed(2)}〜×${lo.toFixed(2)}）</summary><div class="stp"><div>上<button type="button" data-act="hl" data-pid="${esc(e.id)}" data-k="hi" data-v="-0.05" aria-label="上の人を下げる">−</button><b>×${hi.toFixed(2)}</b><button type="button" data-act="hl" data-pid="${esc(e.id)}" data-k="hi" data-v="0.05" aria-label="上の人を上げる">＋</button></div><div>下<button type="button" data-act="hl" data-pid="${esc(e.id)}" data-k="lo" data-v="-0.05" aria-label="下の人を下げる">−</button><b>×${lo.toFixed(2)}</b><button type="button" data-act="hl" data-pid="${esc(e.id)}" data-k="lo" data-v="0.05" aria-label="下の人を上げる">＋</button></div></div></details>
+    <div class="box2">${sh.length?sh.map(x=>{const op=openRow===e.id+':'+x.m.id;return p2Row({op,attr:`data-act="rowT" data-id="${esc(x.m.id)}" data-pid="${esc(e.id)}"`,name:x.m.name,sub:`${x.b?(x.b.year?ys(x.b.year):YL()+'なし'):'帳に未登録'}${x.m.id===e.payer?'・払った人':''}${x.part<1?`・<span class="ptag">途中参加 ${partTxt(x.part)}</span>`:''}`,rate:x.rate,amt:tot?yen(x.amt):'—',adj:x.adj,shift:x.shift})
+      +(op?`<div class="lpanel">${[-1000,-100,100,1000].map(v=>`<button type="button" data-act="adjA" data-id="${esc(x.m.id)}" data-pid="${esc(e.id)}" data-v="${v}">${v>0?'＋':'−'}${Math.abs(v)}</button>`).join('')}<button type="button" class="rs" data-act="adjReset" data-id="${esc(x.m.id)}" data-pid="${esc(e.id)}"${x.ov||x.adj?'':' disabled'}>傾斜どおりに戻す</button><div class="ptl"><p>途中から来た・先に帰ったときは？</p>${partList(e,x.m,x.part,`data-act="partSet" data-id="${esc(x.m.id)}" data-pid="${esc(e.id)}"`)}</div></div>`:'')}).join(''):'<div class="lr"><span class="lr-n sub">参加の人がいません</span></div>'}</div>
+    ${tot&&sum>tot&&sum-tot<100?`<p class="sub" style="font-size:13px;margin:8px 0 0">100円単位にそろえたので、払った人が${yen(sum-tot)}多く受け取ります</p>`:''}${tot&&sum!==tot&&!(sum>tot&&sum-tot<100)?`<div class="warnbox" style="margin:10px 0 0">⚠ 合計が払った額より ${yen(Math.abs(sum-tot))} ${sum<tot?'足りません':'多いです'}${A?`（手で${A>0?'足した':'引いた'}分 ${yen(Math.abs(A))}）`:''}。${sum<tot?'足りない分は、払った人の負担になります':'多い分は、払った人が受け取ります'}</div>`:''}
+    ${n?`<button type="button" data-act="resetParty" data-pid="${esc(e.id)}" style="width:100%;margin-top:10px">↺ ${esc(e.title||'次会')}を全部、傾斜どおりに戻す（${n}人分）</button>`:''}`;
+  return acc(2,e.id,pName(e),tot?`<small>${sh.length}人・${range(sh.map(x=>x.amt))}</small>`:'<small class="no">①で払った額を入れると出ます</small>',tot?yen(tot):'',pay2.id===e.id,body)}
+function p2Extra(d,x){const rs=extraShares(d,x),pr=dayPeople(d).find(p=>p.k===x.pay),amt=+x.amt||0,sm=rs.reduce((a,r)=>a+r.amt,0),[h0,l0]=xHL(x),na=Object.values(x.adj||{}).filter(v=>+v).length;
+  const body=pay2.id!==x.id?'':`<div class="preset xpre" style="margin-top:8px">${PRESETS.map(([l,h,lo])=>`<button type="button" data-act="xPre" data-xid="${esc(x.id)}" data-h="${h}" data-l="${lo}" class="${Math.abs(h0-h)<1e-6&&Math.abs(l0-lo)<1e-6?'on':''}">${l}</button>`).join('')}</div>
+    <div class="box2">${rs.length?rs.map(r=>{const op=openRow==='x:'+x.id+':'+r.k;return p2Row({op,attr:`data-act="xRowT" data-xid="${esc(x.id)}" data-k="${esc(r.k)}"`,name:r.name,sub:`${r.b&&r.b.year?ys(r.b.year):''}${r.k===x.pay?'・払った人':''}`,rate:r.rate,amt:yen(r.amt),adj:r.adj,shift:r.shift})+(op?`<div class="lpanel">${[-1000,-100,100,1000].map(v=>`<button type="button" data-act="xAdj" data-xid="${esc(x.id)}" data-k="${esc(r.k)}" data-v="${v}">${v>0?'＋':'−'}${Math.abs(v)}</button>`).join('')}<button type="button" class="rs" data-act="xAdjReset" data-xid="${esc(x.id)}" data-k="${esc(r.k)}"${r.adj?'':' disabled'}>傾斜どおりに戻す</button></div>`:'')}).join(''):'<div class="lr"><span class="lr-n sub">①で金額と割る人を入れると出ます</span></div>'}</div>
+    ${amt&&sm>amt?`<p class="sub" style="font-size:13px;margin:8px 0 0">100円単位にそろえたので、払った人が${yen(sm-amt)}多く受け取ります</p>`:amt&&rs.length&&sm<amt?`<div class="warnbox" style="margin:10px 0 0">⚠ ${yen(amt-sm)} 足りません（引いた分は、払った人の負担になります）</div>`:''}
+    ${na?`<button type="button" data-act="xAdjAll" data-xid="${esc(x.id)}" style="width:100%;margin-top:10px">↺ ${esc(x.t||'立て替え')}を全部、傾斜どおりに戻す（${na}人分）</button>`:''}`;
+  return acc(2,x.id,esc(x.t||'ほかの立て替え'),amt?`<small>${pr?'':'払った人がまだ・'}${rs.length}人・${range(rs.map(r=>r.amt))}</small>`:'<small class="no">①で払った額を入れると出ます</small>',amt?yen(amt):'',pay2.id===x.id,body)}
+/* 入力欄から出たときに描きなおす。指で押している最中は待つ（押したボタンが消えないように） */
+let pDown=false;['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>{pDown=false},true));addEventListener('pointerdown',()=>{pDown=true},true);
+function latePay(box){if(pDown){addEventListener('pointerup',()=>setTimeout(()=>latePay(box),60),{once:true});return}if(!(box.contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)))renderPay()}
+['#st1','#st1x'].forEach(q=>{const b=$(q);b.addEventListener('focusout',x=>{if(!b.contains(x.relatedTarget)||!/INPUT|SELECT|TEXTAREA/.test(x.relatedTarget.tagName))setTimeout(()=>latePay(b),0)})});
+
+/* PayPay：IDはずっと使える・リンクは期限があるので会ごと */
+const ppLink=t=>{const m=String(t||'').match(/https:\/\/[^\s<>"'　]+/);if(!m)return'';try{const u=new URL(m[0]);return u.hostname==='paypay.ne.jp'||u.hostname.endsWith('.paypay.ne.jp')?u.href:''}catch(_){return''}};
+function showPayHow(k){const b=S.book.find(x=>'b:'+x.id===k),d=day();if(!b)return;const cur=b.pay||'',m=cur.match(/PayPay ID[:：]\s*([^\s／]+)/),rest=cur.replace(/PayPay ID[:：]\s*[^\s／]*／?/,'').replace(/^／|／$/g,'');
+  modal(`<h2>${esc(b.name)}さんの受け取り方</h2><form id="ph"><label>PayPay ID（次の会にも残ります）<input id="ph-id" value="${esc(m?m[1]:'')}" placeholder="例：suzuki123" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+   <label>PayPayのリンク（この会だけ）<input id="ph-l" value="${esc((d.pplink||{})[k]||'')}" placeholder="コピーした文をそのまま貼ってOK" autocomplete="off"></label>
+   <label>ほかの方法<input id="ph-o" value="${esc(rest)}" placeholder="例：現金OK、〇〇銀行…"></label><p class="bk-msg warn2" id="ph-m" role="alert"></p><div class="btns"><button type="button" id="mclose">やめる</button><button class="primary">保存</button></div></form>`);
+  $('#mclose').onclick=closeModal;$('#ph').onsubmit=x=>{x.preventDefault();const raw=$('#ph-l').value.trim(),l=ppLink(raw);if(raw&&!l){$('#ph-m').textContent='PayPayのリンクが見つかりません。https://…paypay.ne.jp/… の入った文を貼ってね';$('#ph-l').focus();return}
+    const id=$('#ph-id').value.trim().replace(/^@/,''),o=$('#ph-o').value.trim();b.pay=[id?'PayPay ID: '+id:'',o].filter(Boolean).join('／');d.pplink=d.pplink||{};if(l)d.pplink[k]=l;else delete d.pplink[k];closeModal();commit();toast('受け取り方を保存しました')}}
+/* 請求の送る文。次会も、ほかの立て替えも、同じ形で出す */
+function billText(d,st){const L=[],y=n=>'¥'+Number(n||0).toLocaleString('ja-JP'),full=S.opt.billFull!==0,all=dayPeople(d);
+  if((d.msg||'').trim())L.push(d.msg.trim(),'');
+  L.push(`【${d.title||'ごはん会'}　精算】${d.date?fmtDay(d.date):''}`);
+  if(st.tr.length){L.push('','■ お支払い（だれ → だれに）');for(const t of st.tr)L.push(`　${t.from.name} → ${t.to.name}　${y(t.v)}${isDoneK(t.from.k+">"+t.to.k,d)?'（受け取り済み）':''}`);
+    const rc=[...new Set(st.tr.map(t=>t.to))].filter(p=>payOf(p.k)||(d.pplink||{})[p.k]);if(rc.length){L.push('','■ 受け取り方法');for(const p of rc){const v=payOf(p.k),l=(d.pplink||{})[p.k];if(v)L.push(`　${p.name}：${v}`);if(l)L.push(`　${p.name}にPayPayで払う → ${l}`)}}}
+  const one=(t,total,payer,who,rows)=>{L.push('',`■ ${t}　${total?y(total):'金額はまだ'}`,`　払った人：${payer||'未定'}`,`　割る人：${who}`);if(full&&rows.length)L.push(...rows.map(r=>`　・${r[0]} ${y(r[1])}`))};
+  L.push('','ーーー なにに使ったか ーーー');
+  if(d.kind!=='split')for(const e of st.ps){const sh=shares(e).filter(x=>x.amt).sort((a,b)=>b.amt-a.amt),pm=e.members.find(m=>m.id===e.payer),g=goOf(e);one(`${e.title||'次会'}${e.shop&&e.shop.name?'（'+e.shop.name+'）':''}`,+e.total,pm&&pm.name,`来た人 ${g.length}人`,sh.map(x=>[x.m.name,x.amt]))}
+  for(const x of d.extras||[]){if(!(+x.amt>0))continue;const rs=extraShares(d,x).sort((a,b)=>b.amt-a.amt),pr=all.find(p=>p.k===x.pay);one(x.t||'ほかの立て替え',+x.amt,pr&&pr.name,rs.length===all.length?`全員 ${rs.length}人`:`${rs.length}人${full?'':`（${rs.map(r=>r.name).join('・')}）`}`,rs.map(r=>[r.name,r.amt]))}
+  const ppl=st.ppl.filter(p=>p.owe).sort((a,b)=>b.owe-a.owe);
+  if(full&&ppl.length){L.push('','■ 1人ずつの合計');for(const p of ppl)L.push(`　${p.name}　${y(p.owe)}${p.lines.length>1?'（'+p.lines.map(l=>`${l.t} ${y(l.a)}`).join('＋')+'）':''}`)}
+  return L.join('\n')}
+$('#st-full').addEventListener('change',x=>{S.opt.billFull=x.target.checked?1:0;commit(false,false)});
+$('#st-line').onclick=()=>sendLine($('#st-prev').value,'LINEを開きました。グループを選んで送ってね');
+
+/* ---------- お知らせ（下から出て「戻す」が押せる） ---------- */
+let snapN=0,snackT=0;
+function toast(msg,kind){const f=$('#flash'),s=$('#snack'),can=kind==='redo'?false:hist.length>snapN;snapN=hist.length;f.textContent=msg;f.classList.add('new');clearTimeout(toastT);toastT=setTimeout(()=>f.classList.remove('new'),3200);
+  $('#snT').textContent=msg;$('#snU').hidden=!can;$('#snR').hidden=!(kind==='redo'&&fut.length);s.classList.add('on');clearTimeout(snackT);snackT=setTimeout(()=>s.classList.remove('on'),can||kind==='redo'?5000:3200)}
+
+/* ---------- 画面の行き来（スマホの「戻る」でも1つ前に戻る） ---------- */
+function goUp(){if(tab==='seats'&&seatEdit||tab==='layout'){edDone();return}tab=tab==='book'&&prevTab!=='book'?prevTab||'home':'home';sel=null;render();scrollTo(0,0)}
+let navBack=false;
+function navSync(){const deep=tab!=='home'||mOpen(),has=!!(history.state&&history.state.hk);try{if(deep&&!has)history.pushState({hk:1},'');else if(!deep&&has&&!navBack){navBack=true;history.back()}}catch(_){}}
+addEventListener('popstate',()=>{if(navBack){navBack=false;navSync();return}if($('#dtp').classList.contains('on')){$('#dtp').classList.remove('on')}else if(mOpen())closeModal();else if(tab!=='home')goUp();navSync()});
+new MutationObserver(()=>{if(mOpen())$('#snack').classList.remove('on');setTimeout(navSync,0)}).observe($('#modal'),{attributes:true,attributeFilter:['class']});
+document.addEventListener('keydown',x=>{if((x.key==='Enter'||x.key===' ')&&x.target.classList&&x.target.classList.contains('lr')){x.preventDefault();x.target.click()}});
+document.addEventListener('click',x=>{const hr=x.target.closest('[data-hr]');if(hr){hrTouch(hr);return}
+  const o=x.target.closest('[data-open]');if(o){openDay(o.dataset.open);return}
+  const t=x.target.closest('[data-nact]');if(!t)return;const p=t.dataset.p;
+  switch(t.dataset.nact){
+    case'up':goUp();break;case'dayedit':showDayEdit();break;case'make':showNewEvent(t.dataset.v);break;case'pedit':showPartyEdit(p);break;
+    case'undo':$('#snack').classList.remove('on');undo();break;case'redo':redo();break;
+    case'goto':S.cur=p;tab=t.dataset.t;sel=null;render();scrollTo(0,0);break;
+    case'go':{const g=t.dataset.g;if(p&&g!=='pedit')S.cur=p;if(g==='pedit')showPartyEdit(p);else if(g==='dm')showDM();else if(g==='addm'){tab='mem';render();scrollTo(0,0);showAddM()}else{tab=g;render();scrollTo(0,0)}break}
+    case'sent':day().invSent=1;commit();toast('招待文は「送った」にしました');break;
+    case'send':sendPick(t.dataset.k);break;
+    case'tdadd':showTodo(null);break;case'tdedit':showTodo(+t.dataset.i);break;case'tdcal':showCal(day().todos[+t.dataset.i]);break;
+    case'close':{const d=day();d.closed?delete d.closed:d.closed=1;commit();toast(d.closed?'「おわった会」に入れました':'「おわった会」から戻しました');break}
+    case'acc':{const v=t.dataset.s==='1'?pay1:pay2;v.id=v.id===p?'':p;openRow='';if(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName))document.activeElement.blur();renderPay();const q=document.querySelector(`#ps${t.dataset.s} [data-it="${p}"]`);if(q){const r=q.getBoundingClientRect(),h=document.querySelector('header').offsetHeight;if(r.top<h)scrollBy(0,r.top-h-8)}break}
+  }});
+
 /* ---------- 起動 ---------- */
 const flush=()=>{if(dirty){clearTimeout(timer);save()}};window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 try{const c=localStorage.getItem(LS);if(c)S=migrate(JSON.parse(c))}catch(e){S=null}
@@ -2843,10 +2987,9 @@ render();resetHist();setStatus('この端末に保存');
 
 cloudInit();
 /* 使い方ガイドは完成まで非表示。最初だけ年次の決め方を聞く */
-{const d0=day();if(!firstRun&&d0&&dayPast(d0)&&!dayDone(d0)){tab='pay';render()}}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(_){}
 const HK_LINK=hkLinkParam();if(HK_LINK){HK_LINK.raw=location.href;hkCleanUrl()}
-if(HK_LINK)setTimeout(()=>hkLinkOpen(HK_LINK),350);else if(firstRun&&!(S.opt&&S.opt.ykSet))setTimeout(showSetup,300);
-else setTimeout(nudgeCheck,1500);
+if(HK_LINK)setTimeout(()=>hkLinkOpen(HK_LINK),350);else setTimeout(nudgeCheck,1500);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(nudgeCheck,1200)});
 }
 
