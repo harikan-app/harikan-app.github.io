@@ -680,6 +680,7 @@ body.ed-mode #ptabs{display:none}
 .zk span{font-size:12.5px;padding:0;text-wrap:balance;letter-spacing:-.02em}#rv{background:rgba(18,12,30,.93)}
 @media(max-width:350px){.zkf button{font-size:12px;padding:5px 7px;letter-spacing:-.04em}}
 #hrwalk[hidden]{display:none}#hrwalk{z-index:4;align-items:flex-end;gap:4px;animation-name:hrw2}#hrwalk img,#hrwalk img:nth-child(n+2){flex:none;align-self:flex-end}@keyframes hrw2{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}#hrwalk .w-ho{animation:who .75s ease-in-out infinite}@keyframes who{0%,100%{transform:scale(1.06,.92)}45%{transform:translateY(-20px) scale(.96,1.05)}}#hrwalk .w-ru{animation:hrstep .24s ease-in-out infinite}#hrwalk .w-ro{transform-origin:50% 50%;animation:wro .9s linear infinite}@keyframes wro{to{transform:rotate(-360deg)}}
+#mbox .zkb{margin:0 0 10px;min-height:60px}#mbox .zkb img{width:40px!important;height:40px!important;border:0!important;background:none!important;padding:0!important;margin:0!important;border-radius:0!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -1558,6 +1559,7 @@ function showDM(){
 }
 function showSettings(){
   modal(`<h2 style="font-size:18px">設定</h2>
+   <button type="button" class="zkb" data-nact="zukan"><img src="hr/10.png" width="40" height="40" alt=""><span>はります図鑑</span><b id="zkc">${zCount()}／${ZD.length}</b></button>
    <button type="button" id="st-book" style="width:100%;min-height:56px;text-align:left;display:flex;justify-content:space-between;align-items:center"><span><b>メンバー帳</b><small class="sub" style="display:block;font-size:12px">会をまたいで使う名簿・傾斜の順番（${S.book.length}人）</small></span><span>›</span></button>
    <div class="card" style="padding:10px 12px;margin-top:10px"><b>メンバーの「年次」に入れるもの</b><small class="sub" style="display:block;font-size:12px">傾斜の並び順に使います。切り替えても入れた数字は変わりません</small><div class="seg" id="yk-seg" style="margin:8px 0 2px">${Object.entries(YK).map(([k,v])=>`<button type="button" data-yk="${k}" class="${(S.opt.yk||'join')===k?'on':''}">${v[0]}</button>`).join('')}</div><small class="sub" id="yk-note" style="font-size:12px">${yk()[3]}になります</small></div>
    <button type="button" id="st-gas" style="width:100%;min-height:50px;margin-top:10px;text-align:left">🔗 Googleの入力ページ（自分で設置した人向け）${S.opt.gasUrl?'：つながっています':''}</button>
@@ -2872,7 +2874,7 @@ function renderHome(){const box=$('#homelist'),ds=realDays(),by=(a,b)=>(a.date||
   const G=new Map(ds.map(d=>[d,stageOf(d).k])),end=ds.filter(d=>G.get(d)==='end').sort((a,b)=>-(a.date||'0').localeCompare(b.date||'0')),money=ds.filter(d=>['left','bill'].includes(G.get(d))).sort(by),up=ds.filter(d=>['pre','today'].includes(G.get(d))).sort(by);
   const sec=(t,a)=>a.length?`<h2 class="sec">${t}</h2>`+a.map(dayCard).join(''):'';
   const h=sec('お金がまだ',money)+sec('これから',up)+(end.length?(money.length||up.length?`<details class="fold" data-od="home-end"${openD.has('home-end')?' open':''}><summary>おわった会（${end.length}）</summary>${end.map(dayCard).join('')}</details>`:sec('おわった会',end)):'')
-    +levelCard()+`<button type="button" class="zkb" data-nact="zukan"><img src="hr/10.png" width="40" height="40" alt=""><span>はります図鑑</span><b id="zkc">${zCount()}／${ZD.length}</b></button>`+'<button type="button" class="primary mkbig" data-act="newEvent">＋ 会をつくる</button>';if(box.innerHTML!==h)box.innerHTML=h}
+    +levelCard()+'<button type="button" class="primary mkbig" data-act="newEvent">＋ 会をつくる</button>';if(box.innerHTML!==h)box.innerHTML=h}
 /* ブラウザのタブ：はりますの絵と文字を、いまの状態に合わせる */
 let favNow='';
 function renderFav(){const ds=realDays(),in1=tab!=='home'&&tab!=='book'&&!isGhost(day())?day():null,L=in1?[in1]:ds,g=L.map(d=>[d,stageOf(d)]);
@@ -3252,7 +3254,7 @@ function hrWalk(kind){if(tab!=='home'||document.hidden||mOpen()||hrCalm()||$('#h
   if(k==='solo')add(one(),62,'st');else if(k==='duo'){add(one(),54,'st');add(one(),54,'st',.2)}else if(k==='line')for(let i=0;i<5;i++)add(one(),44,'st',i*.12);else if(k==='oyako'){add(wId('よこむき'),64,'st');for(let i=0;i<4;i++)add(wId(i%2?'てくてく':'よこむき'),32,'st',.1+i*.1)}else if(k==='roll')for(let i=0;i<1+(Math.random()*3|0);i++)add(wId('ころころ'),50,'ro');else if(k==='race'){add(wId('てくてく'),50,'ru');add(one(),50,'ru',.1);add(one(),50,'ru',.05)}else for(let i=0;i<3;i++)add(one(),50,'ho',i*.18);
   const w=document.createElement('div'),dur={roll:7,race:6,hop:12}[k]||14;w.id='hrwalk';w.setAttribute('aria-hidden','true');w.style.animationDuration=dur+'s';w.innerHTML=L.map(([i,s,m,d])=>`<img src="${zSrc(i)}" class="w-${m}" width="${s}" height="${s}" alt="" style="width:${s}px;height:${s}px;animation-delay:-${d}s">`).join('');document.body.appendChild(w);
   const at=()=>{const b=document.querySelector('#homelist .mkbig'),t=b?b.getBoundingClientRect().top:innerHeight;w.style.bottom=Math.max(0,innerHeight-Math.min(t,innerHeight)-3)+'px';w.hidden=tab!=='home'};at();addEventListener('scroll',at,{passive:true});const iv=setInterval(at,400);setTimeout(()=>{removeEventListener('scroll',at);clearInterval(iv);w.remove()},dur*1000+300)}
-setTimeout(hrWalk,6e3);setInterval(hrWalk,3e4);
+setTimeout(hrWalk,3e4);setInterval(hrWalk,12e4);
 /* 図鑑：100のます目。まだの子は影だけ */
 let zkF=0;
 function showZukan(){const n=zCount(),L=()=>ZD.map((x,i)=>i).filter(i=>!zkF||ZD[i][0]===zkF);
