@@ -144,7 +144,7 @@ function join(inv){const E=ST.list[inv.s]||{mine:[],outs:[],me:null};E.inv=inv;E
   if(E.me==null){/* 招待に自分の分が入っていたら引きつぐのは名前を選んでから */}
   if(E.me==null&&ST.nm){const i=inv.n.indexOf(ST.nm);if(i>=0)E.me=i}if(E.me!=null)blank(E);ST.list[inv.s]=E;ST.cur=inv.s;save();return E}
 const blank=E=>{if(!E.mine.length)E.mine.push({id:rid(),t:'',amt:'',pick:0,who:[],hi:1,lo:1})};
-const HI=(i,t)=>`<div class="hi"><img src="hr/${i}.png" alt=""><p>${t}</p></div>`;
+const HI=(i,t)=>`<div class="hi"><img src="hr/${i}.webp" alt=""><p>${t}</p></div>`;
 async function readClip(){try{return await navigator.clipboard.readText()}catch(_){return null}}
 async function quickJoin(){const t=await readClip();const inv=findInvite(t||'');if(!inv){showPaste();return}const isNew=!ST.list[inv.s];join(inv);render();toast(isNew?`「${inv.t}」に参加しました`:`「${inv.t}」を最新にしました`)}
 function showPaste(){$('#paste').hidden=false;$('#pt').focus();$('#pmsg').textContent='招待のメッセージを長押し→コピーして、ここに貼りつけてね'}
@@ -156,7 +156,7 @@ function render(){const E=ST.list[ST.cur],app=$('#app');
   if(!E){app.innerHTML=`<div class="hero"><p class="big">幹事さんから届いた<br><b>LINEのリンクをタップ</b>すると、<br>ここに精算が出てきます</p><p class="sub" style="margin-top:14px">リンクで開けないときは、メッセージを長押しで「コピー」して↓</p><button class="go" id="jb">📋 コピーした招待で参加</button><p class="sub" style="margin-top:18px;font-size:11px;opacity:.6;word-break:break-all">（確認用）開いたアドレス：${esc(location.href)}</p></div>`+FOOT;$('#jb').onclick=quickJoin;$('#ttl').textContent='立て替え入力';$('#hsub').textContent='ハリカン';return}
   const n=E.inv.n,meName=E.me!=null?n[E.me]:'';
   $('#ttl').textContent=E.inv.t+' の立て替え';$('#hsub').textContent=E.inv.h?`幹事：${E.inv.h}`:'ハリカン';
-  let h=E.me!=null?HI(E.sent?7:3,E.sent?'送ってくれてありがとう！直したいときは、ここで直してもう1回送ってね':`${esc(meName)}さん、こんにちは！<br>払ったものがあったら教えてね`)+`<p class="meb">${esc(meName)}さん<button class="link" id="notme">ちがう人です</button></p>`:HI(3,`はじめまして、はりますだよ！<br>「${esc(E.inv.t)}」で払ったお金を、あつめてるんだ`)+`<h2>あなたのお名前は？</h2><div class="who">${n.map((nm,i)=>nm?`<button data-me="${i}" class="${i===E.me?'on':''}">${esc(nm)}</button>`:'').join('')}</div>`;
+  let h=E.me!=null?HI(E.sent?'ojigi':'kozeni',E.sent?'送ってくれてありがとう！直したいときは、ここで直してもう1回送ってね':`${esc(meName)}さん、こんにちは！<br>払ったものがあったら教えてね`)+`<p class="meb">${esc(meName)}さん<button class="link" id="notme">ちがう人です</button></p>`:HI('matane',`はじめまして、はりますだよ！<br>「${esc(E.inv.t)}」で払ったお金を、あつめてるんだ`)+`<h2>あなたのお名前は？</h2><div class="who">${n.map((nm,i)=>nm?`<button data-me="${i}" class="${i===E.me?'on':''}">${esc(nm)}</button>`:'').join('')}</div>`;
   if(E.me==null){app.innerHTML=h+''+FOOT;bind(E);return}
   h+=`<h2>なにに、いくら払った？ <small>（なければ、このまま「送る」でOK）</small></h2>`;
   h+=E.mine.map((x,i)=>{const pick=x.pick;return`<div class="card"><div class="chips">${QUICK.map(w=>`<button data-q="${i}" data-w="${w}" class="${x.t===w?'on':''}">${w}</button>`).join('')}</div>
