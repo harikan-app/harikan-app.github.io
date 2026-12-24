@@ -1765,7 +1765,7 @@ function renderPay(){
        <div class="sb2"><button type="button" class="xsend" data-act="gInvite">📤 入力ページを送る</button><button type="button" class="xsend b2" data-act="gPull">🔄 最新を取りこむ</button></div>
        <p class="sub" style="font-size:12px;margin:6px 0 0">${d.share&&d.share.pulled?`最後に取りこんだ時刻 ${new Date(d.share.pulled).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})}${gasWorks?'・30秒ごとに自動更新中':''}`:'まだ取りこんでいません'}</p>
        <details class="lineway"><summary>LINEでやりとりする方法（入力ページが使えないとき）</summary><div class="sb2" style="margin-top:8px"><button type="button" class="xsend b2" data-act="xInvite">📤 LINEで招待</button><button type="button" class="xsend b2" data-act="xReplies">📥 返信を貼る</button></div></details></div>`
-     :`<div class="sharebox"><p><b>みんなに自分で入れてもらう</b><br><span class="sub">友だちは、名前と金額を入れて「送る」を押すだけ。ここに自動で入るよ</span></p><button type="button" class="xsend" data-act="xInvite">${gotN?'最新をLINEで送る':'LINEでお願いする'}</button>${d.share&&d.share.k?`<div class="hnl">${people.map(p=>`<span class="${d.share.got&&d.share.got[p.k]?'ok':''}">${d.share.got&&d.share.got[p.k]?'✓ ':''}${esc(p.name)}</span>`).join('')}</div><p class="sub" style="margin:6px 0 0">${hnBad?'いま受け取れていないよ。電波を確かめてね':'✓の人は届いたよ。この画面を開いていれば、自動でふえるよ'}</p><button type="button" class="linkb" data-act="hnNow">いま確かめる</button>`:''}<button type="button" class="linkb" data-act="xQuickRep">LINEで届いた分を入れる</button><p class="sub hnp">内容は暗号にして、中継サービス（ntfy）を通るよ。預かりは約3日半</p></div>`):'';
+     :`<div class="sharebox"><p><b>みんなに自分で入れてもらう</b><br><span class="sub">${HN?'友だちは、名前と金額を入れて「送る」を押すだけ。ここに自動で入るよ':'友だちは、名前と金額を入れて送るだけ。届いたリンクを1回押すと、ここに入るよ'}</span></p><button type="button" class="xsend" data-act="xInvite">${gotN?'最新をLINEで送る':'LINEでお願いする'}</button>${d.share&&(d.share.k||gotN)?`<div class="hnl">${people.map(p=>`<span class="${d.share.got&&d.share.got[p.k]?'ok':''}">${d.share.got&&d.share.got[p.k]?'✓ ':''}${esc(p.name)}</span>`).join('')}</div><p class="sub" style="margin:6px 0 0">${!HN?'✓の人は届いたよ':hnBad?'いま受け取れていないよ。電波を確かめてね':'✓の人は届いたよ。この画面を開いていれば、自動でふえるよ'}</p>${HN?'<button type="button" class="linkb" data-act="hnNow">いま確かめる</button>':''}`:''}<button type="button" class="linkb" data-act="xQuickRep">リンクを押しても入らないとき</button>${HN?'<p class="sub hnp">内容は暗号にして、中継所を通るよ</p>':''}</div>`):'';
    const hostX=G?xs2.filter(x=>x.host):[],ownX=G?xs2.filter(x=>!x.host):xs2;
    if(!($('#st1x').contains(ae)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))$('#st1x').innerHTML=shareBox+(isSplit?'':gsec('yen','ほかの立て替え'))
      +(people.length?(G?'<div class="subh">あなたの立て替え（なければ、そのまま送ってOK）</div>':'')+ownX.map(xcard).join('')+`<button type="button" class="xadd" data-act="xAdd"${G&&!meP?' disabled':''}>＋ ${G?'自分の立て替えを足す':isSplit?(xs2.length?'立て替えをもう1つ足す':'立て替えたものを入れる'):'ほかの立て替えを足す（タクシー代など）'}</button>`+(G&&hostX.length?'<div class="subh">みんなの立て替え（入っていないものは外せます）</div>'+hostX.map(xcard).join(''):''):`<p class="sub" style="font-size:13px">${isSplit?'先に「名簿」で、いっしょに割る人を入れてね':'名簿に参加の人を入れると、ここで足せます'}</p>`);
@@ -2154,9 +2154,10 @@ function hkLinkParam(){let v=null;try{const q=new URLSearchParams(location.searc
 function hkCleanUrl(){try{history.replaceState(null,'',location.pathname)}catch(_){}}
 const hkInviteUrl=code=>HK_WEB+'g.html?j='+code+'&openExternalBrowser=1#j='+code;
 const hkReplyUrl=code=>HK_WEB+'?r='+code+'&openExternalBrowser=1#r='+code;
-/* ---------- 立て替えを、LINEで送り返さずに届ける（中継：ntfy.sh）
+/* ---------- 立て替えを、LINEで送り返さずに届ける（中継所。HN が空のあいだは、これまで通りLINEで送り返す）
+   ntfy.sh は 2026-12-16 から他サイトの画面からの送信を止めたので使えない
    中身は招待リンクに入っている鍵で暗号にする。中継所には暗号しか残らない ---------- */
-const HN='https://ntfy.sh/',HN_D='70h';
+const HN='',HN_D='70h';
 const hnB=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
 async function hnRoom(s,k){const t=await hnB('harikan-room|'+s+'|'+k),key=await crypto.subtle.importKey('raw',await hnB('harikan-key|'+s+'|'+k),'AES-GCM',false,['encrypt','decrypt']);return{t:'hk'+[...t.slice(0,16)].map(x=>x.toString(16).padStart(2,'0')).join(''),key}}
 async function hnLock(key,o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o))));return hkB64([...iv,...c])}
@@ -2168,7 +2169,7 @@ const HK_APP_URL=HK_WEB+'g.html'; /* 友だち用「立て替え入力」ペー�
 function hkPackObj(ver,o){const plain=new TextEncoder().encode(JSON.stringify(o)),ck=hkSum(plain);return hkToChars([ver,ck>>8,ck&255,...hkEnc(plain,ver>=7?HK_DICT2:HK_DICT)])}
 function hkFindCodes(t){const out=hkLinksIn(t);for(const r of (t||'').match(HK_RUN)||[]){try{const b=hkFromChars(r);if(b[0]<5||b[0]>8)continue;const plain=hkDec(b.slice(3),b[0]>=7?HK_DICT2:HK_DICT);if(hkSum(plain)!==((b[1]<<8)|b[2]))continue;out.push({ver:b[0],o:JSON.parse(new TextDecoder().decode(plain))})}catch(_){}}return out}
 const xLite=x=>({id:x.id,t:x.t||'',amt:+x.amt||0,pay:x.pay||'',mode:x.mode||'all',who:x.who||[],outs:x.outs||[],hi:xHL(x)[0],lo:xHL(x)[1],adj:x.adj||{},by:x.by||''});
-function inviteText(d){if(!d.share.sid||d.share.sid.length>6)d.share.sid=uid().slice(0,6);if(!d.share.k&&window.crypto&&crypto.subtle)d.share.k=HNK();d.share.at=Date.now();
+function inviteText(d){if(!d.share.sid||d.share.sid.length>6)d.share.sid=uid().slice(0,6);if(HN&&!d.share.k&&window.crypto&&crypto.subtle)d.share.k=HNK();d.share.at=Date.now();
   return `【ハリカン】${d.title||'精算'}で払ったもの、教えてね🦔\n名前と金額を入れて送るだけ。登録はいらないよ👇\n${hkInviteUrl(hkLinkPack(7,invite7(d)))}`}
 function inviteTextOld(d){if(!d.share.sid||d.share.sid.length>6)d.share.sid=uid().slice(0,6);const url=(S.opt.appUrl||HK_APP_URL);
   return `【ハリカン】${d.title||'精算'}の立て替え、書いてね🙏\nこのメッセージを長押しで「コピー」→ リンクを開いて「📋 コピーした招待で参加」\n${url}\n▼読みこみ用\n${hkPackObj(7,invite7(d))}`}
@@ -2186,7 +2187,7 @@ function invite7(d){shareSync(d);const sh=d.share,ppl=dayPeople(d),I=k=>sh.pk.in
   const n=sh.pk.map(k=>{const p=ppl.find(q=>q.k===k);return p?p.name:''});
   const x=sh.ix.map(id=>{const it=(d.extras||[]).find(y=>y.id===id);if(!it||!(+it.amt>0))return 0;const[hi,lo]=hl(it);return trimArr([it.t||'',+it.amt,I(it.pay),it.mode==='pick'?1:0,(it.who||[]).map(I).filter(i=>i>=0),(it.outs||[]).map(I).filter(i=>i>=0),hi,lo],[,,,0,[],[],1,1])});
   const g=(d.extras||[]).filter(it=>it.src==='guest'&&+it.amt>0).map(it=>{const[hi,lo]=hl(it),m=/^g(\d+)\.(.+)$/.exec(it.id);return trimArr([I(it.by),m?m[2]:it.id.slice(0,4),it.t||'',+it.amt,it.mode==='pick'?1:0,(it.who||[]).map(I).filter(i=>i>=0),(it.outs||[]).map(I).filter(i=>i>=0),hi,lo],[,,,,0,[],[],1,1])});
-  return{s:sh.sid,t:d.title||'精算',h:S.opt.myName||'',n,x,g,...(sh.k?{k:sh.k}:{})}}
+  return{s:sh.sid,t:d.title||'精算',h:S.opt.myName||'',n,x,g,...(HN&&sh.k?{k:sh.k}:{})}}
 /* 招待(v7) → 参加用の形 */
 function inv7to5(o){const K=i=>'i'+i,P=[];o.n.forEach((nm,i)=>{if(nm)P.push([K(i),nm])});
   const X=[];(o.x||[]).forEach((a,i)=>{if(!a)return;const[t,amt,pay,pick=0,who=[],outs=[],hi=1,lo=1]=a;X.push({id:'h'+i,t,amt,pay:K(pay),mode:pick?'pick':'all',who:who.map(K),outs:outs.map(K),hi,lo,adj:{},by:''})});
@@ -2239,7 +2240,7 @@ function showWhoAmI(d){const ppl=dayPeople(d);modal(`<h2>あなたはだれ？</
 /* 幹事：届いた立て替えを自動で受けとる */
 const HNK=()=>{const a=crypto.getRandomValues(new Uint8Array(12));return hkB64([...a])};let hnSeen={};try{hnSeen=JSON.parse(localStorage.getItem('harikan-net')||'{}')||{}}catch(_){} /* 「戻す」で消した分が、また勝手に入らないように */
 let hnBusy=false,hnBad=false,hnLast=0;
-const hnLive=()=>(S&&S.days||[]).filter(d=>!d.guest&&d.share&&d.share.k&&d.share.sid&&Date.now()-(d.share.at||0)<30*864e5);
+const hnLive=()=>!HN?[]:(S&&S.days||[]).filter(d=>!d.guest&&d.share&&d.share.k&&d.share.sid&&Date.now()-(d.share.at||0)<30*864e5);
 const hnTyping=()=>{const a=document.activeElement;return!!(a&&(/^(TEXTAREA|SELECT)$/.test(a.tagName)||(a.tagName==='INPUT'&&!/^(button|checkbox|radio|submit)$/.test(a.type))))};
 const hnFree=()=>!mOpen()&&!hnTyping()&&!$('#pz')&&!$('#rv')&&!$('#party');
 async function hnPull(tell){if(hnBusy||!S||!window.crypto||!crypto.subtle)return;const ds=hnLive().slice(-20);if(!ds.length)return;hnBusy=true;hnLast=Date.now();
