@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="ハリカン"><meta property="og:title" content="ハリカン｜はりきり幹事の、お助けアプリ"><meta property="og:description" content="ごはん会の名簿・席・割り勘を、これ1つで。登録なしで使えます"><meta property="og:url" content="https://harikan-app.github.io/"><meta property="og:image" content="https://harikan-app.github.io/ogp.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" id="favi" type="image/png" href="hr/fav.png?v=2"><link rel="apple-touch-icon" href="hr/touch.png"><meta name="theme-color" content="#2a1d16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 気さくで手早い、幹事の相棒。現場（当日のスマホ）で迷わない
    IDEA: 焼肉店の予約台帳と、部品を組み立てる店内図面
@@ -681,12 +681,58 @@ body.ed-mode #ptabs{display:none}
 @media(max-width:350px){.zkf button{font-size:12px;padding:5px 7px;letter-spacing:-.04em}}
 #hrwalk[hidden]{display:none}#hrwalk{z-index:4;align-items:flex-end;gap:4px;animation-name:hrw2}#hrwalk img,#hrwalk img:nth-child(n+2){flex:none;align-self:flex-end}@keyframes hrw2{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}#hrwalk .w-ho{animation:who .75s ease-in-out infinite}@keyframes who{0%,100%{transform:scale(1.06,.92)}45%{transform:translateY(-20px) scale(.96,1.05)}}#hrwalk .w-ru{animation:hrstep .24s ease-in-out infinite}#hrwalk .w-ro{transform-origin:50% 50%;animation:wro .9s linear infinite}@keyframes wro{to{transform:rotate(-360deg)}}
 #mbox .zkb{margin:0 0 10px;min-height:60px}#mbox .zkb img{width:40px!important;height:40px!important;border:0!important;background:none!important;padding:0!important;margin:0!important;border-radius:0!important;box-shadow:none!important}
+
+/* はります：「タップしてね」 */
+.say{padding-top:12px}.hrt .tap{position:absolute;right:-20px;top:-13px;z-index:2;background:#fff;color:#c2341a;border:2px solid #ff9db0;border-radius:999px;font:700 11px/1 "Zen Kaku Gothic New",sans-serif;padding:4px 7px 4px;white-space:nowrap;transform:rotate(7deg);animation:tapf 2.4s ease-in-out infinite;pointer-events:none;box-shadow:0 2px 5px rgba(0,0,0,.2)}.hrt .tap::after{content:"";position:absolute;left:12px;bottom:-6px;border:4px solid transparent;border-bottom:0;border-top-color:#ff9db0}@keyframes tapf{0%,70%,100%{transform:rotate(7deg)}80%{transform:rotate(-3deg) translateY(-3px) scale(1.06)}90%{transform:rotate(9deg)}}
+.hrt.busy .tap{opacity:0}.hello .hrt .tap{right:-46px;top:6px;font-size:13px;padding:6px 10px}
+#hdH .tap{left:36px;right:auto;top:-2px;font-size:10px;padding:3px 6px;border-width:1.5px}#hdH .tap::after{left:4px}#hdH{overflow:visible}.hd1 #hdT.h{padding-top:17px}
+/* ルーレットの入口 */
+.roul{position:relative;overflow:hidden;border:2px solid #ffd23f!important;background:linear-gradient(100deg,#8f1420,#c92f1c 45%,#8f1420)!important;color:#fff!important;font:400 17px/1.2 "Dela Gothic One",sans-serif!important;min-height:60px!important;text-shadow:0 2px 0 rgba(0,0,0,.4)}.roul::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);transform:translateX(-100%);animation:rsh 4.5s ease-in-out infinite}@keyframes rsh{0%,60%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+.rlt{display:flex;align-items:center;gap:8px;margin-bottom:8px}.rlt h2{margin:0!important}#mbox .rlt img{width:54px!important;height:54px!important;border:0!important;background:none!important;padding:0!important;margin:0!important;box-shadow:none!important;border-radius:0!important}
+.rlm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.rlm button{min-height:50px;font-weight:700;font-size:15px}.rlm .on{background:#c92f1c;border-color:#ffd23f;color:#fff}
+.rll{display:block;margin:4px 0 6px;font-size:15px}.rll small{font-weight:400;color:var(--sub);margin-left:8px;font-size:13px}.rlp{margin:4px 0 14px;font-weight:700;line-height:1.6}#rl-my{margin:-4px 0 14px;width:100%}.rlpp button{background:none}.rlg{position:sticky;bottom:-20px;z-index:3;background:var(--card);padding:10px 0 20px;margin:0 0 -16px!important}.rlo{display:flex;gap:10px;flex-wrap:wrap}.rlo label{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;min-height:44px;margin:0!important;font-size:15px;font-weight:700;color:var(--ink)}.rlo input{width:22px!important;height:22px;min-height:0!important;margin:0!important;accent-color:var(--ember)}
+/* 演出の画面 */
+#pz{--mn:"Shippori Mincho B1","Hiragino Mincho ProN","Noto Serif JP","Yu Mincho",serif;--u:min(100vw,460px);position:fixed;inset:0;z-index:119;background:#07060a;color:#fff;overflow:hidden;touch-action:manipulation}
+.pzs{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#pz .pzk{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:9;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;border:1.5px solid rgba(255,255,255,.6);font-size:14px;font-weight:700}
+.quake .pzs{animation:qk .32s linear}@keyframes qk{20%{transform:translate(-9px,5px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,3px)}}
+.hz{position:absolute;left:-60px;right:-60px;top:0;height:46px;background:repeating-linear-gradient(115deg,#ffc21f 0 26px,#17120c 26px 52px);animation:hzm 1.6s linear infinite;border-bottom:4px solid #ffc21f}.hz.b{top:auto;bottom:0;border-bottom:0;border-top:4px solid #ffc21f;animation-direction:reverse}@keyframes hzm{to{transform:translateX(57.400px)}}
+.pzs.red{background:radial-gradient(circle,#8d1414,#260406);}.red::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,70,40,.5),transparent 70%);animation:sir 1s ease-in-out infinite}@keyframes sir{50%{opacity:.15}}
+.alm{position:relative;text-align:center;width:100%;padding:16px 10px;background:rgba(0,0,0,.72);border-block:3px solid #ff5a36;animation:almin .3s ease-out}@keyframes almin{from{transform:scaleY(0)}}.alm b{display:block;font:800 calc(var(--u)*.135)/1.3 var(--mn);color:#ff6a45;letter-spacing:.04em}.alm p{margin:4px 0 0;font-weight:700}.alm i{display:none}
+.ttl{width:min(94vw,520px);text-align:center;animation:slm .22s cubic-bezier(.2,.9,.3,1)}@keyframes slm{from{transform:scale(2.4);opacity:0}}.ttl small{display:block;font:800 22px/1.4 var(--mn);margin-bottom:4px}.ttl b{display:block;font:800 calc(var(--u)*.29*var(--f))/1.12 var(--mn);transform:scaleY(1.18);transform-origin:0 0;white-space:nowrap}.ttl.wh{color:#17120c}.pzs:has(.ttl.wh){background:#f3ead8}.ttl.wh small{color:#c92f1c}
+.stg{background:radial-gradient(circle at 50% 42%,#3b1030,#0b0610 72%)}
+.pzt{position:absolute;top:calc(74px + env(safe-area-inset-top));left:10px;right:10px;text-align:center;font:800 24px/1.35 var(--mn);color:#ffe27a;text-shadow:0 0 12px #c92f1c}.pzt small{display:block;font:700 14px/1.5 "Zen Kaku Gothic New",sans-serif;color:#fff}
+.drm{display:grid;grid-template-columns:22% 1fr 22%;gap:6px;width:min(96vw,500px);padding:8px;border-radius:16px;background:linear-gradient(#ffe89a,#b3761a 50%,#ffe08a);box-shadow:0 0 0 4px #4a2408,0 10px 40px rgba(0,0,0,.7)}.drm>div{position:relative;height:168px;background:linear-gradient(#c9bfae,#fffaf0 28% 72%,#c9bfae);border-radius:9px;overflow:hidden;box-shadow:inset 0 0 14px rgba(60,30,0,.5)}
+.drm span{position:absolute;left:0;right:0;top:0;display:grid;place-items:center;color:#24140a;font:800 calc((min(96vw,500px)*.53)*.28*var(--f,1))/1 var(--mn);white-space:nowrap}.ds span{font-size:0}.ds img{width:92%;max-height:96%;object-fit:contain}.drm .fast span{filter:blur(2.500px);opacity:.75}
+.dn::after{content:"";position:absolute;inset:23% 4px;border:3px solid #c92f1c;border-radius:8px;pointer-events:none}
+.drm.rch{animation:rchg .8s ease-in-out infinite}@keyframes rchg{50%{box-shadow:0 0 0 4px #ff5a36,0 0 46px 12px #ff7a3a}}
+.pzm{min-height:92px;display:grid;place-items:center;margin-top:18px;text-align:center}.pzm b{font:400 26px/1.3 "Dela Gothic One",sans-serif;text-shadow:0 3px 0 #4a0d12}.pzm.rea b{font:800 calc(var(--u)*.17)/1.1 var(--mn);color:#ffe27a;text-shadow:0 0 18px #ff4a22,0 4px 0 #7d1208;animation:slm .25s}.pzm.hot b{font-size:32px;color:#ffd23f;text-shadow:0 0 14px #ff4a22,0 3px 0 #7d1208;animation:slm .25s}
+.pzl{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}.pzl:empty{display:none}.pzl.dim{background:rgba(5,2,10,.72)}.pzl.blk2{background:#000}.pzl.blk2 p{font:800 26px/1.4 var(--mn);animation:rvin .5s}
+.swm img{position:absolute;right:-110px;animation:swm 1.3s linear both}@keyframes swm{to{transform:translateX(calc(-100vw - 230px))}}
+.stu{text-align:center;animation:slm .25s}.stu img{width:calc(var(--u)*.34)}.stu.s1 img{width:calc(var(--u)*.46)}.stu.s2 img{width:calc(var(--u)*.6)}.stu.s3 img{width:calc(var(--u)*.78)}.stu p{font:800 calc(var(--u)*.075)/1.3 var(--mn);margin:6px 0 0;text-shadow:0 0 10px #000}.stu.s2 p{color:#ffb03a}.stu.s3 p{color:#ff7a5a;font-size:calc(var(--u)*.115)}
+.cut{width:110vw;transform:rotate(-8deg);text-align:center}.cu1{height:calc(var(--u)*.4);overflow:hidden;background:repeating-linear-gradient(90deg,#c92f1c 0 14px,#e5472c 14px 30px);border-block:5px solid #ffd23f;animation:cuti .28s ease-out;display:grid;place-items:center}@keyframes cuti{from{transform:translateX(-110vw)}}.cu1 img{width:calc(var(--u)*1.1);height:calc(var(--u)*.4);object-fit:cover;object-position:50% 62%}.cut p{white-space:nowrap;font:800 calc(var(--u)*.078)/1.3 var(--mn);margin:10px 0 0;text-shadow:0 0 12px #ff4a22,0 3px 0 #000}.cut.b .cu1{background:repeating-linear-gradient(90deg,#24468f 0 14px,#3560b8 14px 30px)}
+#pz .psh{pointer-events:auto;width:calc(var(--u)*.52);height:calc(var(--u)*.52);border-radius:50%;border:8px solid #ffe08a;background:radial-gradient(circle at 38% 30%,#ff9a7a,#e02a1a 45%,#8d0f10);color:#fff;box-shadow:0 10px 0 #55090b,0 0 50px #ff5a36;animation:pshp .5s ease-in-out infinite alternate}#pz .psh:active{transform:translateY(8px);box-shadow:0 2px 0 #55090b}.psh b{white-space:nowrap;font:800 calc(var(--u)*.1)/1 var(--mn);letter-spacing:-.06em;text-shadow:0 3px 0 #55090b}@keyframes pshp{to{box-shadow:0 10px 0 #55090b,0 0 80px 14px #ff8a4a}}
+.gau{width:calc(var(--u)*.6);height:14px;border:2px solid #fff;border-radius:99px;overflow:hidden;margin-top:14px}.gau i{display:block;height:100%;background:linear-gradient(90deg,#ff5a36,#ffd23f);animation:gau 3.5s linear both;transform-origin:0 0}@keyframes gau{to{transform:scaleX(0)}}
+.pzs.win{background:radial-gradient(circle at 50% 38%,#7a1c3f,#170716 74%);overflow:auto;justify-content:safe center}.win::before{content:"";position:fixed;inset:0;background:#fff;z-index:5;pointer-events:none;animation:fls .8s ease-out both}
+.ryb{position:fixed;left:50%;top:40%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;opacity:.3;background:repeating-conic-gradient(#ffd23f 0 8deg,transparent 8deg 15deg,#ff7a5a 15deg 23deg,transparent 23deg 30deg);animation:rays 18s linear infinite}
+#pz .cf{position:fixed;inset:0;pointer-events:none}#pz .cf i{position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;animation:rvf 2.6s linear infinite}
+.wbx{position:relative;width:min(94vw,520px);text-align:center;padding:20px 0}.wbx .wt{font:800 22px/1.4 var(--mn);color:#ffe27a;margin:0;text-shadow:0 2px 6px #000}.wim{width:calc(var(--u)*.5);aspect-ratio:1;object-fit:contain;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}.wbx h2{font:800 calc(var(--u)*.25*var(--f))/1.15 var(--mn)!important;margin:2px 0!important;color:#fff!important;white-space:nowrap;text-shadow:0 0 22px #ff4a22,0 4px 0 #7d1208;animation:slm .35s .15s both}.wbx h2 small{font-size:22px;margin-left:4px}.wbx .wl{font:400 24px/1.4 "Dela Gothic One",sans-serif;color:#ffd23f;margin:6px 0 0;text-shadow:0 3px 0 #7d1208}
+.pzb{display:flex;gap:10px;justify-content:center;margin-top:20px}#pz .pzb button{min-height:54px;padding:0 20px;font-size:17px;font-weight:700}#pz .pzb button:not(.primary){background:rgba(0,0,0,.45);color:#fff;border-color:#fff}
+.tms{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(94vw,500px);text-align:center;margin-top:20px}.tms.n3{grid-template-columns:repeat(3,1fr)}.tms>div{background:rgba(0,0,0,.5);border:3px solid #ff8fa8;border-radius:14px;padding:6px 4px 10px;min-height:170px}.tms .tm1{border-color:#7fb8ec}.tms .tm2{border-color:#ffd23f}.tms .tm3{border-color:#7cc06a}.tms img{width:62px}.tms b{display:block;font:400 15px/1.4 "Dela Gothic One",sans-serif}.tms ul{list-style:none;margin:4px 0 0;padding:0}.tms li{font-weight:700;font-size:16px;line-height:1.6;overflow-wrap:anywhere;animation:slm .25s}
+.deal{height:110px;display:grid;place-items:center}.deal b{font:800 calc(var(--u)*.2*var(--f))/1 var(--mn);animation:slm .2s;white-space:nowrap}
+.ord{list-style:none;margin:0;padding:8px 0;width:min(88vw,420px);max-height:66vh;overflow:auto}.ord li{display:flex;align-items:center;gap:14px;background:rgba(0,0,0,.5);border:2px solid #7a4a6a;border-radius:12px;padding:6px 14px;margin-bottom:7px;animation:oin .28s ease-out}@keyframes oin{from{transform:translateX(70vw)}}.ord i{font:400 24px/1 "Dela Gothic One",sans-serif;color:#ffd23f;min-width:34px}.ord b{font:800 23px/1.4 var(--mn);text-align:left;overflow-wrap:anywhere}.ord li:first-child{border-color:#ffd23f}
+.aud{position:absolute;bottom:42px;left:0;right:0;display:flex;justify-content:center;gap:0}.aud img{width:min(20vw,92px);animation:audj .56s ease-in-out infinite alternate}@keyframes audj{to{transform:translateY(-11px)}}
+body:has(.hello) #hdH .tap{display:none}
+.hnl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hnl span{border:1.5px dashed var(--sub);border-radius:999px;padding:3px 11px;font-size:14px;color:var(--sub)}.hnl .ok{border:1.5px solid #3f9d5a;background:#3f9d5a;color:#fff;font-weight:700}.sharebox .hnp{font-size:12px;margin:4px 0 0}.mp-yk{margin:6px 0 0}.mp-yk .chs{margin-top:6px}.mp-y[hidden]{display:none!important}
+@media(max-height:640px){.wim{width:calc(var(--u)*.36)}}
+@media (prefers-reduced-motion:reduce){#pz *,#pz *::before,.hrt .tap,.roul::after{animation:none!important}.win::before{display:none}}
+.wbx h2,.wim,.ryb{pointer-events:none}
 </style>
 </head>
 <body>
 <header><div class="hd1">
   <button type="button" id="upB" data-nact="up" aria-label="会の一覧へもどる"><svg class="i" viewBox="0 0 24 24"><path d="M15 4.500 7.500 12l7.500 7.500"/></svg></button>
-  <button type="button" id="hdH" class="hrt" data-hr aria-label="はります"><img src="hr/3.png" alt=""></button>
+  <button type="button" id="hdH" class="hrt" data-hr aria-label="はります"><img src="hr/3.png" alt=""><span class="tap">タップしてね</span></button>
   <button type="button" id="hdT" data-nact="dayedit"><b>ハリカン</b><small></small></button>
   <span id="status"></span>
   <button type="button" class="hb" id="undo2" data-nact="undo" aria-label="1つ戻す"><svg class="i" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9"/></svg>戻す</button>
@@ -1578,7 +1624,7 @@ function showSettings(){
     if(!D){toast('戻せるデータがありませんでした');return}
     if(!await ask(`リセット前のデータ（会 ${D.days.length}件・メンバー ${D.book.length}人）に戻します。いまのデータは消えます。いいですか？`,'戻す'))return;
     S=D;ensureDays();try{localStorage.removeItem(LS+'-prev')}catch(_){}closeModal();tab='home';views.ed.for=null;views.st.for=null;render();resetHist();dirty=true;save();toast('リセット前のデータに戻しました')};
-  $('#st-gas').onclick=()=>{closeModal();setTimeout(showGasSetup,200)};$('#st-join').onclick=()=>{closeModal();quickJoin()};$('#st-bk').onclick=showBackup;$('#st-home').onclick=showHome;$('#st-fb').onclick=showFeedback;$('#st-tip').onclick=()=>{S.opt.tips={};S.opt.tipsOff=0;S.opt.nudgeOff=0;closeModal();tab='home';commit();toast('ヒントをはじめから出します。会をひらいてみてね')};
+  $('#st-gas').onclick=()=>{closeModal();setTimeout(showGasSetup,200)};$('#st-join').onclick=()=>{closeModal();quickJoin()};$('#st-bk').onclick=showBackup;$('#st-home').onclick=showHome;$('#st-fb').onclick=showFeedback;$('#st-tip').onclick=()=>{S.opt.tips={};S.opt.tipsOff=0;S.opt.tipsRe=1;S.opt.nudgeOff=0;closeModal();tab='home';commit();toast('ヒントをはじめから出します。会をひらいてみてね')};
   $('#st-book').onclick=()=>{closeModal();prevTab=tab==='book'?prevTab:tab;tab='book';render();window.scrollTo(0,0)};
   $('#yk-seg').onclick=x=>{const b=x.target.closest('[data-yk]');if(!b)return;const was=S.opt.yk||'join';S.opt.yk=b.dataset.yk;$('#yk-seg').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b));$('#yk-note').textContent=yk()[3]+'になります';applyOpt();commit();
     if(was!==S.opt.yk&&S.book.some(z=>+z.year)&&((was==='age')!==(S.opt.yk==='age')))toast('年齢⇔年の切り替えです。メンバー帳で「並べ直す」を押すと、新しい向きで並びます')};
@@ -1719,7 +1765,7 @@ function renderPay(){
        <div class="sb2"><button type="button" class="xsend" data-act="gInvite">📤 入力ページを送る</button><button type="button" class="xsend b2" data-act="gPull">🔄 最新を取りこむ</button></div>
        <p class="sub" style="font-size:12px;margin:6px 0 0">${d.share&&d.share.pulled?`最後に取りこんだ時刻 ${new Date(d.share.pulled).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})}${gasWorks?'・30秒ごとに自動更新中':''}`:'まだ取りこんでいません'}</p>
        <details class="lineway"><summary>LINEでやりとりする方法（入力ページが使えないとき）</summary><div class="sb2" style="margin-top:8px"><button type="button" class="xsend b2" data-act="xInvite">📤 LINEで招待</button><button type="button" class="xsend b2" data-act="xReplies">📥 返信を貼る</button></div></details></div>`
-     :`<div class="sharebox"><p><b>みんなに自分で入れてもらう</b><br><span class="sub">友だちは、名前と金額を入れて送るだけ。届いたリンクを1回押すと、ここに入るよ</span></p><button type="button" class="xsend" data-act="xInvite">${gotN?'最新をLINEで送る':'LINEでお願いする'}</button>${gotN?`<p class="sub" style="margin:8px 0 0">届いた人：${Object.keys(d.share.got).map(k=>esc((people.find(p=>p.k===k)||{}).name||'?')).join('・')}</p>`:''}<button type="button" class="linkb" data-act="xQuickRep">リンクを押しても入らないとき</button></div>`):'';
+     :`<div class="sharebox"><p><b>みんなに自分で入れてもらう</b><br><span class="sub">友だちは、名前と金額を入れて「送る」を押すだけ。ここに自動で入るよ</span></p><button type="button" class="xsend" data-act="xInvite">${gotN?'最新をLINEで送る':'LINEでお願いする'}</button>${d.share&&d.share.k?`<div class="hnl">${people.map(p=>`<span class="${d.share.got&&d.share.got[p.k]?'ok':''}">${d.share.got&&d.share.got[p.k]?'✓ ':''}${esc(p.name)}</span>`).join('')}</div><p class="sub" style="margin:6px 0 0">${hnBad?'いま受け取れていないよ。電波を確かめてね':'✓の人は届いたよ。この画面を開いていれば、自動でふえるよ'}</p><button type="button" class="linkb" data-act="hnNow">いま確かめる</button>`:''}<button type="button" class="linkb" data-act="xQuickRep">LINEで届いた分を入れる</button><p class="sub hnp">内容は暗号にして、中継サービス（ntfy）を通るよ。預かりは約3日半</p></div>`):'';
    const hostX=G?xs2.filter(x=>x.host):[],ownX=G?xs2.filter(x=>!x.host):xs2;
    if(!($('#st1x').contains(ae)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))$('#st1x').innerHTML=shareBox+(isSplit?'':gsec('yen','ほかの立て替え'))
      +(people.length?(G?'<div class="subh">あなたの立て替え（なければ、そのまま送ってOK）</div>':'')+ownX.map(xcard).join('')+`<button type="button" class="xadd" data-act="xAdd"${G&&!meP?' disabled':''}>＋ ${G?'自分の立て替えを足す':isSplit?(xs2.length?'立て替えをもう1つ足す':'立て替えたものを入れる'):'ほかの立て替えを足す（タクシー代など）'}</button>`+(G&&hostX.length?'<div class="subh">みんなの立て替え（入っていないものは外せます）</div>'+hostX.map(xcard).join(''):''):`<p class="sub" style="font-size:13px">${isSplit?'先に「名簿」で、いっしょに割る人を入れてね':'名簿に参加の人を入れると、ここで足せます'}</p>`);
@@ -1874,7 +1920,8 @@ async function act(t){
     case'gInvite':{const d=day();if(!dayPeople(d).length){toast('先に「名簿」で人を入れてね');break}if(!d.share)d.share={sid:uid(),got:{}};d.share.gas=1;if(!S.opt.myName){const n=await askText('入力ページに出す、幹事（あなた）の名前は？','例：たっくー');if(n===null)break;S.opt.myName=n.trim()}commit(false);
       sendLine(`【ハリカン】${d.title||'精算'}の立て替え、書いてね🙏\nリンクを開いて「自分の名前 → 立て替え → 保存」するだけ（ログイン不要）\n入っていないもの（乗ってないタクシーなど）も、そこで外せるよ\n${gasLink(d)}`,'LINEを開きました。グループを選んで送ってね（文はコピー済み）');setTimeout(()=>gasPull(d,true),4000);break}
     case'gPull':{const d=day();if(!d.share){toast('先に入力ページを送ってね');break}await gasPull(d,false);break}
-    case'xInvite':{const d=day();if(!dayPeople(d).length){toast('先に「名簿」で人を入れてね');break}if(!d.share)d.share={sid:uid(),got:{}};const iv=inviteText(d);commit(false);sendLine(iv,'LINEを開きました。グループを選んで送ってね（文はコピー済み）');break}
+    case'xInvite':{const d=day();if(!dayPeople(d).length){toast('先に「名簿」で人を入れてね');break}if(!d.share)d.share={sid:uid(),got:{}};const iv=inviteText(d);commit(false);renderPay();sendLine(iv,'LINEを開きました。グループを選んで送ってね（文はコピー済み）');break}
+    case'hnNow':hnPull(true);break;
     case'xReplies':{const d=day();if(!d.share){toast('先に招待を送ってね');break}showPasteReplies(d);break}
     case'xReply':{const d=day();if(!d.guest||!d.guest.me)break;sendLine(replyText(d),'LINEを開きました。幹事さんか、グループに送ってね');break}
     case'xJoin':quickJoin();break;
@@ -2107,12 +2154,21 @@ function hkLinkParam(){let v=null;try{const q=new URLSearchParams(location.searc
 function hkCleanUrl(){try{history.replaceState(null,'',location.pathname)}catch(_){}}
 const hkInviteUrl=code=>HK_WEB+'g.html?j='+code+'&openExternalBrowser=1#j='+code;
 const hkReplyUrl=code=>HK_WEB+'?r='+code+'&openExternalBrowser=1#r='+code;
+/* ---------- 立て替えを、LINEで送り返さずに届ける（中継：ntfy.sh）
+   中身は招待リンクに入っている鍵で暗号にする。中継所には暗号しか残らない ---------- */
+const HN='https://ntfy.sh/',HN_D='70h';
+const hnB=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+async function hnRoom(s,k){const t=await hnB('harikan-room|'+s+'|'+k),key=await crypto.subtle.importKey('raw',await hnB('harikan-key|'+s+'|'+k),'AES-GCM',false,['encrypt','decrypt']);return{t:'hk'+[...t.slice(0,16)].map(x=>x.toString(16).padStart(2,'0')).join(''),key}}
+async function hnLock(key,o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o))));return hkB64([...iv,...c])}
+async function hnOpen(key,t){try{const b=Uint8Array.from(hkUnB64(t));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))))}catch(_){return null}}
+const hnFetch=async(u,o)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),9000);try{return await fetch(u,{...o,signal:a.signal,cache:'no-store',credentials:'omit'})}finally{clearTimeout(t)}};
+
 
 const HK_APP_URL=HK_WEB+'g.html'; /* 友だち用「立て替え入力」ページ（https://claude.ai/artifact/6VZST4NBDgBpRaZboKkAd1）の短縮URL */ /* 友だち用「立て替え入力」ページ */
 function hkPackObj(ver,o){const plain=new TextEncoder().encode(JSON.stringify(o)),ck=hkSum(plain);return hkToChars([ver,ck>>8,ck&255,...hkEnc(plain,ver>=7?HK_DICT2:HK_DICT)])}
 function hkFindCodes(t){const out=hkLinksIn(t);for(const r of (t||'').match(HK_RUN)||[]){try{const b=hkFromChars(r);if(b[0]<5||b[0]>8)continue;const plain=hkDec(b.slice(3),b[0]>=7?HK_DICT2:HK_DICT);if(hkSum(plain)!==((b[1]<<8)|b[2]))continue;out.push({ver:b[0],o:JSON.parse(new TextDecoder().decode(plain))})}catch(_){}}return out}
 const xLite=x=>({id:x.id,t:x.t||'',amt:+x.amt||0,pay:x.pay||'',mode:x.mode||'all',who:x.who||[],outs:x.outs||[],hi:xHL(x)[0],lo:xHL(x)[1],adj:x.adj||{},by:x.by||''});
-function inviteText(d){if(!d.share.sid||d.share.sid.length>6)d.share.sid=uid().slice(0,6);
+function inviteText(d){if(!d.share.sid||d.share.sid.length>6)d.share.sid=uid().slice(0,6);if(!d.share.k&&window.crypto&&crypto.subtle)d.share.k=HNK();d.share.at=Date.now();
   return `【ハリカン】${d.title||'精算'}で払ったもの、教えてね🦔\n名前と金額を入れて送るだけ。登録はいらないよ👇\n${hkInviteUrl(hkLinkPack(7,invite7(d)))}`}
 function inviteTextOld(d){if(!d.share.sid||d.share.sid.length>6)d.share.sid=uid().slice(0,6);const url=(S.opt.appUrl||HK_APP_URL);
   return `【ハリカン】${d.title||'精算'}の立て替え、書いてね🙏\nこのメッセージを長押しで「コピー」→ リンクを開いて「📋 コピーした招待で参加」\n${url}\n▼読みこみ用\n${hkPackObj(7,invite7(d))}`}
@@ -2130,7 +2186,7 @@ function invite7(d){shareSync(d);const sh=d.share,ppl=dayPeople(d),I=k=>sh.pk.in
   const n=sh.pk.map(k=>{const p=ppl.find(q=>q.k===k);return p?p.name:''});
   const x=sh.ix.map(id=>{const it=(d.extras||[]).find(y=>y.id===id);if(!it||!(+it.amt>0))return 0;const[hi,lo]=hl(it);return trimArr([it.t||'',+it.amt,I(it.pay),it.mode==='pick'?1:0,(it.who||[]).map(I).filter(i=>i>=0),(it.outs||[]).map(I).filter(i=>i>=0),hi,lo],[,,,0,[],[],1,1])});
   const g=(d.extras||[]).filter(it=>it.src==='guest'&&+it.amt>0).map(it=>{const[hi,lo]=hl(it),m=/^g(\d+)\.(.+)$/.exec(it.id);return trimArr([I(it.by),m?m[2]:it.id.slice(0,4),it.t||'',+it.amt,it.mode==='pick'?1:0,(it.who||[]).map(I).filter(i=>i>=0),(it.outs||[]).map(I).filter(i=>i>=0),hi,lo],[,,,,0,[],[],1,1])});
-  return{s:sh.sid,t:d.title||'精算',h:S.opt.myName||'',n,x,g}}
+  return{s:sh.sid,t:d.title||'精算',h:S.opt.myName||'',n,x,g,...(sh.k?{k:sh.k}:{})}}
 /* 招待(v7) → 参加用の形 */
 function inv7to5(o){const K=i=>'i'+i,P=[];o.n.forEach((nm,i)=>{if(nm)P.push([K(i),nm])});
   const X=[];(o.x||[]).forEach((a,i)=>{if(!a)return;const[t,amt,pay,pick=0,who=[],outs=[],hi=1,lo=1]=a;X.push({id:'h'+i,t,amt,pay:K(pay),mode:pick?'pick':'all',who:who.map(K),outs:outs.map(K),hi,lo,adj:{},by:''})});
@@ -2167,7 +2223,7 @@ function joinInvite(o){if(o&&o.n&&!o.p)o=inv7to5(o);let d=S.days.find(y=>y.guest
   d.extras=o.x.filter(x=>!(me&&x.by===me)).map(x=>{const old=(d.extras||[]).find(y=>y.id===x.id);const outs=(x.outs||[]).filter(q=>q!==me);if(me&&old&&(old.outs||[]).includes(me))outs.push(me);return{...x,host:true,outs}}).concat(mine);
   d.title=o.t;d.guest.title=o.t;d.guest.v=o.v||5;d.guest.host=o.h||d.guest.host;S.cur=e.id;return{d,isNew}}
 function askText(q,ph){return new Promise(res=>{modal(`<h2 style="font-size:18px">${esc(q)}</h2><input id="at-v" placeholder="${esc(ph||'')}" autocomplete="off"><div class="btns"><button id="at-no">やめる</button><button class="primary" id="at-ok">OK</button></div>`);
-  const done=v=>{closeModal();res(v)};$('#at-ok').onclick=()=>done($('#at-v').value);$('#at-no').onclick=()=>done(null);$('#at-v').onkeydown=x=>{if(x.key==='Enter')done($('#at-v').value)};setTimeout(()=>$('#at-v').focus(),50)})}
+  const done=v=>{closeModal();res(v)};$('#at-ok').onclick=()=>done($('#at-v').value);$('#at-no').onclick=()=>done(null);$('#at-v').onkeydown=x=>{if(x.key==='Enter')done($('#at-v').value)};setTimeout(()=>{const i=$('#at-v');if(i)i.focus()},50)})}
 function showJoin(){modal(`<h2>LINEの招待から参加</h2><p class="sub">幹事さんから届いたLINEのメッセージを<b>長押しして「コピー」</b>してから、下のボタンを押してね</p>
   <button type="button" class="primary" id="jn-paste" style="width:100%;min-height:52px;font-size:16px">📋 コピーした招待を読みこむ</button>
   <textarea id="jn-text" placeholder="うまくいかないときは、ここに貼りつけ" style="min-height:70px;margin-top:10px"></textarea><p class="bk-msg" id="jn-msg"></p>
@@ -2179,6 +2235,26 @@ function showJoin(){modal(`<h2>LINEの招待から参加</h2><p class="sub">幹�
   $('#jn-text').oninput=()=>go($('#jn-text').value)}
 function showWhoAmI(d){const ppl=dayPeople(d);modal(`<h2>あなたはだれ？</h2><p class="sub">自分の名前をタップしてね</p><div class="xwho" style="margin:8px 0 0">${ppl.map(p=>`<button type="button" data-k="${esc(p.k)}">${esc(p.name)}</button>`).join('')}</div><div class="btns"><button id="mclose">あとで</button></div>`);
   $('#mclose').onclick=closeModal;$('#mbox').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{d.guest.me=b.dataset.k;closeModal();commit();toast(`${b.textContent}さんとして書きます`)})}
+
+/* 幹事：届いた立て替えを自動で受けとる */
+const HNK=()=>{const a=crypto.getRandomValues(new Uint8Array(12));return hkB64([...a])};let hnSeen={};try{hnSeen=JSON.parse(localStorage.getItem('harikan-net')||'{}')||{}}catch(_){} /* 「戻す」で消した分が、また勝手に入らないように */
+let hnBusy=false,hnBad=false,hnLast=0;
+const hnLive=()=>(S&&S.days||[]).filter(d=>!d.guest&&d.share&&d.share.k&&d.share.sid&&Date.now()-(d.share.at||0)<30*864e5);
+const hnTyping=()=>{const a=document.activeElement;return!!(a&&(/^(TEXTAREA|SELECT)$/.test(a.tagName)||(a.tagName==='INPUT'&&!/^(button|checkbox|radio|submit)$/.test(a.type))))};
+const hnFree=()=>!mOpen()&&!hnTyping()&&!$('#pz')&&!$('#rv')&&!$('#party');
+async function hnPull(tell){if(hnBusy||!S||!window.crypto||!crypto.subtle)return;const ds=hnLive().slice(-20);if(!ds.length)return;hnBusy=true;hnLast=Date.now();
+  try{const rooms=new Map();for(const d of ds){const r=await hnRoom(d.share.sid,d.share.k);rooms.set(r.t,{d,key:r.key})}
+    const r=await hnFetch(HN+[...rooms.keys()].join(',')+'/json?poll=1&since=all&sched=1');if(!r.ok)throw 0;const best=new Map();
+    for(const l of (await r.text()).split('\n')){if(!l)continue;let m;try{m=JSON.parse(l)}catch(_){continue}const R=m.event==='message'&&rooms.get(m.topic);if(!R||!m.message)continue;const o=await hnOpen(R.key,m.message);if(!o||!o.r||o.r.s!==R.d.share.sid||!Number.isInteger(o.r.m)||!(o.at>0)||o.at>Date.now()+864e5)continue;const k=m.topic+o.r.m,b=best.get(k);if(!b||b.o.at<o.at)best.set(k,{o,d:R.d})}
+    const was=hnBad;hnBad=false;const news=[...best.values()].filter(({o,d})=>S.days.includes(d)&&o.at>Math.max((d.share.ms||{})[o.r.m]||0,tell?0:(hnSeen[d.share.sid]||{})[o.r.m]||0));
+    if(!news.length){if(was||tell)renderPay();if(tell)toast('いまのところ、新しい入力はないよ');return}
+    if(!hnFree()){setTimeout(()=>hnPull(),2500);return}
+    const got=[];for(const{o,d}of news){const c=normCodes(d,[{ver:8,o:o.r}]);if(!c.length)continue;const n=mergeReplies(d,c);if(!n.length)continue;(d.share.ms=d.share.ms||{})[o.r.m]=o.at;(hnSeen[d.share.sid]=hnSeen[d.share.sid]||{})[o.r.m]=o.at;got.push([d,n[0]])}
+    try{localStorage.setItem('harikan-net',JSON.stringify(hnSeen))}catch(_){}
+    if(got.length){commit();const names=[...new Set(got.map(x=>x[1]))].map(n=>n+'さん').join('・');toast(`${names}の分が届いたよ！${got[0][0]!==day()||tab!=='pay'?`（${got[0][0].title}）`:''}`);if(tab==='pay')hrPop('とどいたよ〜！')}
+  }catch(e){hnBad=true;if(tell){renderPay();toast('いま受け取れなかったよ。電波を確かめて、もう一度押してね')}}finally{hnBusy=false}}
+setInterval(()=>{if(document.hidden)return;const near=tab==='pay'&&day()&&day().share;if(Date.now()-hnLast>(near?(hnBad?30000:12000):90000))hnPull()},3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>hnPull(),500)});setTimeout(()=>hnPull(),900);
 /* 1タップ：コピーしてあるLINEの文をそのまま読む */
 async function quickReplies(d){let t='';try{t=await navigator.clipboard.readText()}catch(_){}
   const cs=normCodes(d,hkFindCodes(t)).concat(gasFindBundles(t));if(!cs.length){setTimeout(()=>showPasteReplies(d),250);if(t)setTimeout(()=>{const m=$('#rp-msg');if(m)m.textContent='コピーした中に返信が見つかりませんでした。返信のメッセージを長押し→コピーしてね'},400);return}
@@ -2642,48 +2718,49 @@ addEventListener('resize',()=>setTimeout(fitCv,50));
 const edDone=()=>{seatEdit=false;sel=null;selIds=[];multi=false;draft=null;tab='seats';render();window.scrollTo(0,0)};
 /* ---------- 使い方ヒント（その場所に、1つずつ吹き出しで出す） ---------- */
 const mOpen=()=>$('#modal').classList.contains('on'),mIs=q=>mOpen()&&!!$('#mbox '+q);
+const TRE=()=>!!(S&&S.opt&&S.opt.tipsRe);
 const TIPS=[
- ['tl',()=>tab==='info'&&!mOpen()&&!!$('#tl .pm'),'#tl .pm','会の1日が、上から順にならぶよ〜！\nお店や時間が決まったら、ここをぽちっと押して教えてね','kangae'],
- ['party',()=>tab==='info'&&!mOpen()&&TD().tl,'#tl .dash','もう1軒いく？2次会はここから！\nメンバーは連れてくるから、帰る人だけ外してね','kanpai'],
- ['todo',()=>tab==='info'&&!mOpen()&&(TD().party||day().kind==='split'),'#todo .h2r button','忘れそうなこと、はりますが覚えておくよ！\n近づいたら赤くして教えるね。カレンダーにも入れられるよ','memo'],
- ['invite',()=>tab==='info'&&!mOpen()&&TD().todo&&day().kind!=='split','#sendsec .primary','みんなへのお知らせは、はりますが書いておいたよ！\nここからLINEで送ってね','sumaho'],
- ['mem',()=>tab==='mem'&&!mOpen(),'[data-act=addM]','来る人をここから教えてね！\n1人ふえるたびに、はりますの仲間もふえるよ','matane'],
- ['memSt',()=>tab==='mem'&&!mOpen()&&TD().mem,'#mlist .stb','お返事まちの人は、ここをぽちぽち。\n「参加→待ち→欠席」って変わるよ','good'],
- ['memBook',()=>tab==='mem'&&!mOpen()&&TD().memSt,'header [data-act=settings]','一度教えてくれた人は、ちゃんと覚えてるよ！\nまとめて直したいときは、ここの「メンバー帳」へどうぞ','doya'],
- ['seat',()=>tab==='seats'&&!seatEdit&&!mOpen()&&ev().items.length>0,'[data-act=seatEdit]','席ぎめ、なやむよね〜。\n「おまかせ」を押せば、はりますがぱぱっと座らせるよ','hirameki'],
- ['pay',()=>tab==='pay'&&payStep===1&&!mOpen(),'#psteps','おつかれさま！ここからは計算の時間だよ。\nまずは「いくら・だれが払ったか」だけ教えて。あとはまかせて！','kozeni'],
+ ['party',()=>tab==='info'&&!mOpen()&&day().kind!=='split'&&(TRE()||(partiesOf(day()).length===1&&(e=>e&&e.shop&&e.shop.name&&hhmm(e))(partiesOf(day())[0])&&!(dayDiff(day())<0))),'#tl .dash','2次会もするなら、ここから足せるよ！\nメンバーは連れてくるから、帰る人だけ外してね','kanpai'],
+ ['todo',()=>tab==='info'&&!mOpen()&&(TRE()||(day().kind!=='split'&&day().invSent&&dayDiff(day())>0&&dayDiff(day())<=14&&!(day().todos||[]).length)),'#todo .h2r button','当日までに忘れそうなこと、はりますが覚えておくよ！\n近づいたら赤くして教えるね','memo'],
+ ['mem',()=>tab==='mem'&&!mOpen()&&(TRE()||(!dayPeople(day()).length)),'[data-act=addM]','来る人をここから教えてね！\n1人ふえるたびに、はりますの仲間もふえるよ','matane'],
+ ['memSt',()=>tab==='mem'&&!mOpen()&&(TRE()||(dayPeople(day()).length>1&&ev().members.every(m=>m.status==='go')&&!(dayDiff(day())<0))),'#mlist .stb','お返事まちの人は、ここをぽちぽち。\n「参加→待ち→欠席」って変わるよ','good'],
+ ['memBook',()=>tab==='mem'&&!mOpen()&&(TRE()||(realDays().length>1&&S.book.length>2)),'header [data-act=settings]','一度教えてくれた人は、ちゃんと覚えてるよ！\nまとめて直したいときは、ここの「メンバー帳」へどうぞ','doya'],
+ ['seat',()=>tab==='seats'&&!seatEdit&&!mOpen()&&ev().items.length>0&&(TRE()||(goOf(ev()).length>1&&!Object.keys(liveSeats(ev())).length)),'[data-act=seatEdit]','席ぎめ、なやむよね〜。\n「おまかせ」を押せば、はりますがぱぱっと座らせるよ','hirameki'],
+ ['pay',()=>tab==='pay'&&payStep===1&&!mOpen()&&(TRE()||(!(day().extras||[]).length&&partiesOf(day()).every(e=>!(+e.total>0)))),'#psteps','「いくら・だれが払ったか」だけ教えて。\nあとの計算は、はりますにまかせて！','kozeni'],
 ];
 const TD=()=>(S&&S.opt&&S.opt.tips)||{};
 let tipTab=null,tipCur=null,tipT=0,tipEl=null,tipForce=null,tipForceAt=0;
 setTimeout(()=>TIPS.forEach(t=>{new Image().src=hrSrc(t[4]||4)}),1800);
 function tipSoon(ms){clearTimeout(tipT);tipT=setTimeout(tipCheck,ms||300)}
 function tipHide(){$('#tip').classList.remove('on');if(tipEl)tipEl.classList.remove('tipglow');tipCur=null;tipEl=null}
-function tipDone(id,all){if(tipForce===id)tipForce=null;tipWait=true;tipDoneAt=Date.now();tipScr=tipScrKey();if(!S.opt.tips)S.opt.tips={};if(all)S.opt.tipsOff=1;else S.opt.tips[id]=1;tipHide();commit(false,false);tipSoon(1200)}
-/* 次のヒントは、前のヒントの操作が終わってから出す */
-let tipAct=0,tipWait=false,tipDoneAt=0,tipScr='';
-const tipScrKey=()=>[tab,typeof payStep!=='undefined'?payStep:'',typeof seatEdit!=='undefined'?seatEdit:'',$('#modal').classList.contains('on')?(($('#mbox h2')||{}).textContent||'m'):''].join('|');
-['pointerdown','keydown','input'].forEach(ev=>addEventListener(ev,x=>{if(x.target&&x.target.closest&&x.target.closest('#tip'))return;tipAct=Date.now()},true));
-function tipBusy(sel){if(!tipWait)return false;
-  if(!(tipAct>tipDoneAt||tipScrKey()!==tipScr))return true;
-  const a=document.activeElement,typing=a&&(/^(TEXTAREA|SELECT)$/.test(a.tagName)||(a.tagName==='INPUT'&&!/^(button|checkbox|radio|submit)$/.test(a.type))||a.isContentEditable);
-  if(typing){const el=document.querySelector(sel);if(!(el&&el.contains(a)))return true}
-  return Date.now()-tipAct<1800}
+function tipDone(id,all){if(tipForce===id)tipForce=null;tipDoneAt=Date.now();tipStay=tipStayKey();if(!S.opt.tips)S.opt.tips={};if(all)S.opt.tipsOff=1;else S.opt.tips[id]=1;tipHide();commit(false,false)}
+/* ヒントを出すのは「それが役に立つ段階」で「手が止まって」「場所が見えている」とき。1つの画面で1回に1つだけ */
+let tipAct=Date.now(),tipDoneAt=0,tipStay='',tipOnAt=0;
+const tipStayKey=()=>tab+'|'+(tab==='mem'&&S?dayPeople(day()).length:tab==='pay'?payStep:'');
+['pointerdown','keydown','input','wheel','touchmove'].forEach(ev=>addEventListener(ev,x=>{if(x.target&&x.target.closest&&x.target.closest('#tip'))return;tipAct=Date.now()},{capture:true,passive:true}));
+const tipIdle=()=>Date.now()-tipAct;
+const tipSee=el=>{const r=el.getBoundingClientRect(),h=document.querySelector('header').getBoundingClientRect().bottom,nv=document.querySelector('.navtabs'),n=nv&&nv.offsetWidth&&!nv.contains(el)?nv.getBoundingClientRect().top:innerHeight;return r.width>0&&r.height>0&&(!!el.closest('header')||r.top>=h-2)&&r.top+Math.min(r.height,60)<=n};
+const tipCalm=()=>hnFree()&&!document.hidden&&!$('#flash').classList.contains('new')&&!document.querySelector('.hrt.busy');
 function tipCheck(){
   if(!S||!S.opt)return tipHide();const done=S.opt.tips||{};
   if(tipForce){const ft=TIPS.find(x=>x[0]===tipForce),fe=ft&&document.querySelector(ft[2]);if(!fe||!fe.getBoundingClientRect().width){if(Date.now()-tipForceAt>4000)tipForce=null;else{tipSoon(400);return}}}
   if(S.opt.tipsOff&&!tipForce)return tipHide();
-  const t=TIPS.find(([id,ok,sel])=>{if(tipForce)return id===tipForce;if(done[id])return false;try{if(!ok())return false}catch(_){return false}const el=document.querySelector(sel);if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0});
-  if(!t){tipHide();if(tipWait)tipSoon(900);return}
-  if(!tipForce&&tipCur!==t[0]&&tipBusy(t[2])){tipSoon(600);return}
-  tipWait=false;
-  if(tipCur===t[0]&&$('#tip').classList.contains('on')){if(tipTab!==tab){tipTab=tab;const r=tipEl.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-130)tipEl.scrollIntoView({block:'center',behavior:'instant'})}tipPos();return}
-  tipHide();tipCur=t[0];tipTab=tab;tipEl=document.querySelector(t[2]);
-  const r=tipEl.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-130)tipEl.scrollIntoView({block:'center',behavior:'instant'});
-  tipEl.classList.add('tipglow');
-  const n=TIPS.filter(x=>done[x[0]]).length+1;
+  const t=TIPS.find(([id,ok,sel])=>{if(tipForce)return id===tipForce;if(done[id])return false;try{if(!ok())return false}catch(_){return false}const el=document.querySelector(sel);return!!el&&el.getBoundingClientRect().width>0});
+  if(!t){tipHide();return}
+  const el=document.querySelector(t[2]);
+  if(tipCur===t[0]&&$('#tip').classList.contains('on')){tipEl=el;el.classList.add('tipglow');tipPos();return}
+  if(tipCur)tipHide();
+  if(!tipForce){const re=S.opt.tipsRe;if(!tipCalm()||tipIdle()<(re?1500:3000)||Date.now()-tipDoneAt<(re?2500:20000)||(!re&&tipStay===tipStayKey())||!tipSee(el)){tipSoon(800);return}}
+  tipCur=t[0];tipTab=tab;tipEl=el;tipOnAt=Date.now();
+  if(tipForce&&!tipSee(el))el.scrollIntoView({block:'center',behavior:'instant'});
+  el.classList.add('tipglow');
   $('#tip').innerHTML=`<div class="tw"><img src="${hrSrc(t[4]||4)}" width="60" height="60" alt="" onerror="this.style.visibility='hidden'"><div><div class="hd">はりますのヒント</div><div class="bd">${esc(t[3])}</div></div></div><div class="tr2"><button class="sk" data-tipx="all">もう出さない</button><button data-tipx="ok">OK</button></div><i class="ar"></i>`;
   $('#tip').classList.add('on');tipPos();
 }
+/* 教える前に自分で使えた機能は、もう説明しない */
+document.addEventListener('click',x=>{if(!S||!S.opt||S.opt.tipsRe||!x.target.closest)return;for(const t of TIPS){if((S.opt.tips||{})[t[0]]||tipCur===t[0]||t[0]==='pay')continue;try{if(x.target.closest(t[2])&&t[1]()){(S.opt.tips=S.opt.tips||{})[t[0]]=1;dirty=true;clearTimeout(timer);timer=setTimeout(save,600)}}catch(_){}}},true);
+/* 「こんな機能もあるよ」は、開いた直後ではなく、一覧で手が空いているときだけ */
+setInterval(()=>{if(tab!=='home'||tipIdle()<7000||!tipCalm()||tipCur)return;if(realDays().some(d=>['today','left','bill'].includes(stageOf(d).k)))return;nudgeCheck()},2000);
 function tipPos(){if(!tipEl||!$('#tip').classList.contains('on'))return;const b=$('#tip'),r=tipEl.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight,cx=r.left+r.width/2;
   b.classList.toggle('away',r.bottom<0||r.top>innerHeight);
   /* 上のバー（日の選択・日を追加）と下のタブは隠さない */
@@ -2696,7 +2773,7 @@ function tipPos(){if(!tipEl||!$('#tip').classList.contains('on'))return;const b=
   b.style.left=left+'px';b.style.top=top+'px';b.classList.toggle('up',up);b.classList.toggle('dn',!up);
   const a=b.querySelector('.ar');a.style.left=Math.max(12,Math.min(w-26,cx-left-7))+'px'}
 addEventListener('scroll',()=>requestAnimationFrame(tipPos),true);addEventListener('resize',()=>requestAnimationFrame(tipPos));
-document.addEventListener('click',x=>{if(!tipCur||!$('#tip').classList.contains('on'))return;if(x.target.closest&&x.target.closest('#tip button'))return;tipDone(tipCur,false)},true);
+document.addEventListener('click',x=>{if(!tipCur||!$('#tip').classList.contains('on'))return;if(x.target.closest&&x.target.closest('#tip'))return;if(Date.now()-tipOnAt<1500&&!tipEl.contains(x.target)){tipDoneAt=Date.now();tipHide();return}tipDone(tipCur,false)},true);
 $('#tip').addEventListener('click',x=>{const b=x.target.closest('[data-tipx]');if(!b||!tipCur)return;x.stopPropagation();tipDone(tipCur,b.dataset.tipx==='all')});
 document.addEventListener('click',x=>{if(tipCur&&tipEl&&tipEl.contains(x.target)){const id=tipCur;setTimeout(()=>tipDone(id),0)}},true);
 function showHome(){const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent),and=/Android/i.test(navigator.userAgent),line=/ Line\//i.test(navigator.userAgent);
@@ -2764,9 +2841,8 @@ function nudgeCheck(){
 }
 /* ---------- 名簿に追加（オーバーレイ） ---------- */
 function showAddM(){
-  if(!S.opt.ykSet&&!S.book.length){showSetup(showAddM);return}
   const e=ev();
-  modal(`<h2 style="font-size:18px">${esc(e.title||'次会')}にメンバーを追加</h2><p class="sub" style="margin-top:-6px">メンバー帳から選ぶか、名前と${YL()}を入れて「追加」</p>
+  modal(`<h2 style="font-size:18px">${esc(e.title||'次会')}にメンバーを追加</h2><p class="sub" style="margin-top:-6px">メンバー帳から選ぶか、名前を入れて「追加」</p>
    <div id="am-mp"></div>
    <div class="btns" style="position:sticky;bottom:0;background:var(--card);padding-top:8px"><button id="mclose">やめる</button><button class="primary" id="am-ok" disabled>追加する</button></div>`);
   const mp=memberPicker($('#am-mp'),[],n=>{$('#am-ok').disabled=!n;$('#am-ok').textContent=n?`${n}人を追加する`:'追加する'},b=>e.members.some(m=>m.status==='go'&&bookOf(m)===b));
@@ -2775,7 +2851,8 @@ function showAddM(){
 }
 /* ---------- メンバーを選ぶ部品（日の追加・次会の追加で共通） ---------- */
 function memberPicker(box,cand,onChange,skip){
-  box.innerHTML=`<div class="box2 mp-list" style="max-height:34vh;overflow:auto;margin-bottom:8px"></div><div class="inline mp-row"><input class="mp-n" placeholder="名前を足す" autocomplete="off"><input class="mp-y" type="number" inputmode="numeric" placeholder="${YL()}" aria-label="${YL()}"><span class="sx3 mp-sx" role="group" aria-label="男女（任意）"><button type="button" data-v="m">男</button><button type="button" data-v="f">女</button></span><button type="button" class="mp-b primary">＋ 追加</button></div>`;
+  box.innerHTML=`<div class="box2 mp-list" style="max-height:34vh;overflow:auto;margin-bottom:8px"></div><div class="inline mp-row"><input class="mp-n" placeholder="名前を足す" autocomplete="off"><input class="mp-y" type="number" inputmode="numeric" placeholder="${YL()}" aria-label="${YL()}"><span class="sx3 mp-sx" role="group" aria-label="男女（任意）"><button type="button" data-v="m">男</button><button type="button" data-v="f">女</button></span><button type="button" class="mp-b primary">＋ 追加</button></div><div class="mp-yk" hidden><button type="button" class="linkb" data-ykq>上の人に多めに払ってもらうなら</button></div>`;
+  {const yw=box.querySelector('.mp-yk'),yi=box.querySelector('.mp-y'),yon=S.opt.ykSet||S.book.some(b=>b.year);yi.hidden=!yon;yw.hidden=!!yon;yw.onclick=x=>{if(x.target.closest('[data-ykq]')){yw.innerHTML='<b>上下は、何で決める？</b><div class="chs">'+Object.entries(YK).map(([k,v])=>`<button type="button" data-yk="${k}">${v[0]}</button>`).join('')+'</div>';return}const b=x.target.closest('[data-yk]');if(!b)return;S.opt.yk=b.dataset.yk;S.opt.ykSet=1;dirty=true;applyOpt();yi.hidden=false;yi.placeholder=YL();yi.setAttribute('aria-label',YL());yw.hidden=true;yi.focus()}}
   const L=box.querySelector('.mp-list'),N=box.querySelector('.mp-n'),Y=box.querySelector('.mp-y');
   const bkOf=c=>S.book.find(y=>y.id===c.bid)||S.book.find(y=>y.name.trim()===c.name.trim());
   const inC=b=>cand.some(c=>c.bid===b.id||c.name.trim()===b.name.trim());
@@ -2785,7 +2862,7 @@ function memberPicker(box,cand,onChange,skip){
   const draw=()=>{const bk=S.book.filter(b=>!inC(b)&&!(skip&&skip(b)));
     L.innerHTML=(cand.length?`<div class="mp-hd"><span>参加する人（タップで外す）</span></div>`+cand.map((c,i)=>`<div class="tr${c.on?'':' ok'}"><span class="w"><b>${esc(c.name)}</b>${yt(c)?`<small>${yt(c)}</small>`:''}</span><button type="button" data-mp="${i}" class="${c.on?'on':''}">${c.on?'行く ✓':'行かない'}</button></div>`).join(''):'')
      +(bk.length?`<div class="mp-hd"><span>メンバー帳から足す（${bk.length}人）</span><button type="button" class="mp-all">全員足す</button></div>`+bk.map(b=>`<div class="tr ok"><span class="w"><b>${esc(b.name)}</b><small>${b.year?ys(b.year):YL()+'なし'}</small></span><button type="button" data-mb="${esc(b.id)}">足す</button></div>`).join(''):'')
-     ||'';L.classList.toggle('mp-none',!L.innerHTML);if(!L.innerHTML)L.innerHTML='<p class="mp-tip">👇 名前と'+YL()+'を入れて「＋追加」を押してね</p>';
+     ||'';L.classList.toggle('mp-none',!L.innerHTML);if(!L.innerHTML)L.innerHTML='<p class="mp-tip">👇 名前を入れて「＋追加」を押してね</p>';
     onChange&&onChange(count())};
   const SX=box.querySelector('.mp-sx');SX.onclick=x=>{const t=x.target.closest('[data-v]');if(!t)return;const was=t.classList.contains('on');SX.querySelectorAll('button').forEach(y=>y.classList.remove('on'));if(!was)t.classList.add('on')};
   const add=()=>{const v=N.value.trim();if(!v)return;const y=Y.value.trim(),sx=(SX.querySelector('.on')||{dataset:{}}).dataset.v||'',b=S.book.find(z=>z.name.trim()===v),c=cand.find(z=>z.name.trim()===v);
@@ -3045,8 +3122,8 @@ function toast(msg,kind){const f=$('#flash'),s=$('#snack'),can=kind==='redo'?fal
 /* ---------- 画面の行き来（スマホの「戻る」でも1つ前に戻る） ---------- */
 function goUp(){if(tab==='seats'&&seatEdit||tab==='layout'){edDone();return}tab=tab==='book'&&prevTab!=='book'?prevTab||'home':'home';sel=null;render();scrollTo(0,0)}
 let navBack=false;
-function navSync(){const deep=tab!=='home'||mOpen()||!!$('#rv'),has=!!(history.state&&history.state.hk);try{if(deep&&!has)history.pushState({hk:1},'');else if(!deep&&has&&!navBack){navBack=true;history.back()}}catch(_){}}
-addEventListener('popstate',()=>{if(navBack){navBack=false;navSync();return}if($('#rv')){rvClose();return}if($('#dtp').classList.contains('on')){$('#dtp').classList.remove('on')}else if(mOpen())closeModal();else if(tab!=='home')goUp();navSync()});
+function navSync(){const deep=tab!=='home'||mOpen()||!!$('#rv')||!!$('#pz'),has=!!(history.state&&history.state.hk);try{if(deep&&!has)history.pushState({hk:1},'');else if(!deep&&has&&!navBack){navBack=true;history.back()}}catch(_){}}
+addEventListener('popstate',()=>{if(navBack){navBack=false;navSync();return}if($('#pz')){rlClose();return}if($('#rv')){rvClose();return}if($('#dtp').classList.contains('on')){$('#dtp').classList.remove('on')}else if(mOpen())closeModal();else if(tab!=='home')goUp();navSync()});
 new MutationObserver(()=>{if(mOpen())$('#snack').classList.remove('on');setTimeout(navSync,0)}).observe($('#modal'),{attributes:true,attributeFilter:['class']});
 document.addEventListener('keydown',x=>{if((x.key==='Enter'||x.key===' ')&&x.target.classList&&x.target.classList.contains('lr')){x.preventDefault();x.target.click()}});
 document.addEventListener('click',x=>{const hr=x.target.closest('[data-hr]');if(hr){hrTouch(hr);return}
@@ -3079,7 +3156,7 @@ const ACC={xmas:'<path d="M12 40C14 18 30 6 50 10c8 2 14 10 13 20" fill="#d63a2f
  pumpkin:'<ellipse cx="35" cy="34" rx="23" ry="16" fill="#f08a24" stroke="#5a3216" stroke-width="3"/><ellipse cx="35" cy="34" rx="9" ry="16" fill="none" stroke="#5a3216" stroke-width="2.500"/><path d="M34 18c0-6 4-9 8-9" fill="none" stroke="#4c7a3a" stroke-width="5" stroke-linecap="round"/>'};
 /* 絵ごとの頭の位置（左から％・上から％・傾き） */
 const HEAD={memo:[44,27,0],kangae:[50,18,2],hirameki:[50,20,2],sumaho:[58,18,-2],kozeni:[50,24,2],hokkori:[44,24,0],hakushu:[48,18,0],good:[50,25,-2],yatta:[52,24,0],kanpai:[60,20,4],saifu:[42,24,0],doya:[50,18,-2],karaoke:[52,21,-4],matane:[42,20,-4],1:[50,20,0],3:[42,15,-8],4:[38,14,-10],5:[34,24,-8],6:[48,16,2],7:[46,18,-4],8:[40,20,-4],9:[38,42,-4],15:[42,18,-6]};
-function hrPic(i,size,attr){const k=seasonOf(),h=HEAD[i],w=Math.round(size*.42);return`<button type="button" class="hrt" ${attr||''} aria-label="はりますを触る" style="width:${size}px;height:${size}px"><img src="${hrSrc(i)}" width="${size}" height="${size}" alt="">${k&&h?`<svg class="acc" viewBox="0 0 70 52" width="${w}" height="${Math.round(w*.74)}" aria-hidden="true" style="left:${h[0]}%;top:${h[1]}%;transform:translate(-50%,-82%) rotate(${h[2]}deg)">${ACC[k]}</svg>`:''}</button>`}
+function hrPic(i,size,attr){const k=seasonOf(),h=HEAD[i],w=Math.round(size*.42);return`<button type="button" class="hrt" ${attr||''} aria-label="はりますを触る" style="width:${size}px;height:${size}px"><img src="${hrSrc(i)}" width="${size}" height="${size}" alt=""><span class="tap">タップしてね</span>${k&&h?`<svg class="acc" viewBox="0 0 70 52" width="${w}" height="${Math.round(w*.74)}" aria-hidden="true" style="left:${h[0]}%;top:${h[1]}%;transform:translate(-50%,-82%) rotate(${h[2]}deg)">${ACC[k]}</svg>`:''}</button>`}
 /* 名簿：1人ふえるたびに、小さいはりますがぴょこっと並ぶ */
 let crowdN={};
 function renderCrowd(){const box=$('#crowd');if(!box)return;const e=ev(),n=goOf(e).length,was=crowdN[e.id],show=Math.min(n,14),P=['3','yatta','7','good','4','kanpai','hakushu','13','karaoke','ok','hokkori','matane','yakiniku','doya'];crowdN[e.id]=n;const from=was===undefined||tab!=='mem'?n:was;
@@ -3088,13 +3165,6 @@ function renderCrowd(){const box=$('#crowd');if(!box)return;const e=ev(),n=goOf(
 const LEVELS=[[0,'みならい幹事'],[1,'かけだし幹事'],[3,'たよれる幹事'],[6,'ベテラン幹事'],[10,'名幹事'],[20,'でんせつの幹事']];
 function levelOf(c){const n=c===undefined?realDays().filter(d=>!d.guest&&!d.closed&&dayDone(d)).length:c;let i=0;while(LEVELS[i+1]&&n>=LEVELS[i+1][0])i++;return{n,name:LEVELS[i][1],from:LEVELS[i][0],next:LEVELS[i+1]}}
 function levelCard(){const L=levelOf(),cu=L.next&&L.next[0]<=10,a=L.next?(cu?L.next[0]:10):5,on=L.next?(cu?L.n:L.n-10):5;return`<div class="lv"><div><small>あなたは</small><b>${L.name}</b><small>${L.next?`あと${L.next[0]-L.n}回で「${L.next[1]}」`:`${L.n}回も終えた、すごい人！`}</small></div><div class="hks" aria-hidden="true">${Array.from({length:a},(_,i)=>`<i class="hk${i<on?'':' no'}">${i<on?'済':''}</i>`).join('')}</div></div>`}
-/* はりますルーレット：だれにするかを決めるだけ（金額は変わらない） */
-function showRoulette(){const ppl=dayPeople(day());if(ppl.length<2){toast('2人以上いると、ルーレットができるよ');return}const T=['端数を払う人','最後の1品を食べる人','次の幹事','2次会のお店を決める人'];let tp=T[0],on=false;
-  modal(`<h2>はりますルーレット</h2><div class="chs" id="rl-t">${T.map((x,i)=>`<button type="button" class="${i?'':'on'}">${x}</button>`).join('')}</div><div class="rlb"><img src="hr/3.png" id="rl-h" width="96" height="96" alt=""><p id="rl-m" aria-live="polite">だれになるかな〜？</p></div><div class="rln" id="rl-n">${ppl.map(p=>`<span>${esc(p.name)}</span>`).join('')}</div><button type="button" class="primary big1" id="rl-go">ころころスタート！</button><div class="btns"><button id="mclose">閉じる</button></div>`);
-  $('#mclose').onclick=()=>{on=false;closeModal()};$('#rl-t').onclick=x=>{const b=x.target.closest('button');if(!b||on)return;tp=b.textContent;$('#rl-t').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b))};
-  $('#rl-go').onclick=()=>{if(on)return;on=true;const S_=[...$('#rl-n').children],u=new Uint32Array(1);crypto.getRandomValues(u);const win=u[0]%ppl.length,slow=matchMedia('(prefers-reduced-motion:reduce)').matches,tot=slow?0:ppl.length*Math.ceil(18/ppl.length);let i=slow?win:0;const end=tot+win,im=$('#rl-h');im.src='hr/16.png';im.className='rolling';$('#rl-go').disabled=true;$('#rl-m').textContent='ころころころ…';
-    const step=()=>{if(!$('#rl-n')||!on)return;S_.forEach((s,k)=>s.classList.toggle('on',k===i%ppl.length));if(i>=end){on=false;im.className='';im.src=hrSrc(['yatta','hirameki','ok','6'][Math.random()*4|0]);hrBurst(im,'rainbow',12);$('#rl-m').innerHTML=`<small>${esc(tp)}は…</small><b>${esc(ppl[win].name)}さん！</b>`;$('#rl-go').disabled=false;$('#rl-go').textContent='もう1回';return}i++;const l=end-i;setTimeout(step,l<8?90+(8-l)*45:70)};step()}}
-
 /* ==================================================================
    はります：100種類・5つのレア度・動き・図鑑
    ================================================================== */
@@ -3229,9 +3299,9 @@ const MOTS='boing jump clap shake tilt sob swing munch breath dance puff bow dru
 /* 触ったとき：ノーマルとマスターはその場で変身。スーパー以上は、画面いっぱいの登場になる */
 function hrTouch(b){const im=b.querySelector('img');if(!im||$('#rv'))return;const g=zDraw(),x=ZD[g.i];if(g.r>=3){hrReveal(g);return}
   const p=b.parentElement.querySelector('.bb p');if(!b._o)b._o={src:im.getAttribute('src'),t:p?p.textContent:''};
-  clearTimeout(b._t);motOff(b);b.classList.remove('shine');const tok=b._k=(b._k||0)+1,show=()=>{if(!im.isConnected||b._k!==tok)return;void b.offsetWidth;im.src=zSrc(g.i);b.classList.add('noacc','busy','m-'+x[2]);if(g.r===2)b.classList.add('shine');hrBurst(b,x[3],g.r===2?11:7);if(g.r===2)hrBurst(b,'star',6)};
+  clearTimeout(b._t);const was=b.classList.contains('noacc');motOff(b);if(was)b.classList.add('noacc');b.classList.add('busy');b.classList.remove('shine');const tok=b._k=(b._k||0)+1,show=()=>{if(!im.isConnected||b._k!==tok)return;void b.offsetWidth;im.src=zSrc(g.i);b.classList.add('noacc','busy','m-'+x[2]);if(g.r===2)b.classList.add('shine');hrBurst(b,x[3],g.r===2?11:7);if(g.r===2)hrBurst(b,'star',6)};
   const pre=new Image();pre.onload=pre.onerror=show;pre.src=zSrc(g.i);const tg=(g.neu?'<span class="rk nw">NEW</span>':'')+rChip(g.r);if(p)p.innerHTML=`<span class="rks">${tg}</span>${esc(x[4])}`;else hrPop(x[4],zSrc(g.i),tg);
-  b._t=setTimeout(()=>{motOff(b);b.classList.remove('shine');const o=b._o;b._o=null;if(im.isConnected)im.src=o.src;if(p&&p.isConnected&&p.querySelector('.rks'))p.textContent=o.t},2600)}
+  b._t=setTimeout(()=>{motOff(b);b.classList.add('noacc','busy');b.classList.remove('shine');const o=b._o;b._o=null;b._k++;const k=b._k,fin=()=>{if(b._k===k&&!b._o)motOff(b)};if(im.isConnected){im.src=o.src;(im.decode?im.decode():Promise.resolve()).then(()=>requestAnimationFrame(()=>requestAnimationFrame(fin)),fin)}else fin();if(p&&p.isConnected&&p.querySelector('.rks'))p.textContent=o.t},2600)}
 /* レアな登場：まるまったはりますが転がってくる → 光る → ぱっ！ レアなほど長く、はでになる */
 function rvClose(){const v=$('#rv');if(!v)return;clearTimeout(v._t);v._d=true;v.classList.add('bye');setTimeout(()=>{v.remove();navSync()},220)}
 function hrReveal(g,head){const o=$('#rv');if(o)o.remove();const x=ZD[g.i],r=g.r,v=document.createElement('div');v.id='rv';v.className='r'+r;v.setAttribute('role','dialog');v.setAttribute('aria-label',`${RN[r]}：${x[1]}`);
@@ -3272,6 +3342,93 @@ function hrPop(t,i,tag){let p=$('#hrpop');if(!p){p=document.createElement('div')
 /* 使いそうな絵を、手があいたときに先に読んでおく */
 setTimeout(()=>{['good','ok','hakushu','yatta','kanpai','kozeni','memo'].forEach(n=>{new Image().src=hrSrc(n)})},2500);
 
+/* ==================================================================
+   はりますルーレット：パチンコみたいな演出で、いろんなことを決める
+   当たる人は、始める前に同じ確率で決めてある（演出は結果に関係しない）
+   ================================================================== */
+const RLC=[['おごる',['ぜんぶおごる人','2軒目をおごる人','デザートをおごる人','次の1杯をおごる人','タクシー代を出す人','コンビニアイスをおごる人']],
+ ['ばつゲーム',['モノマネする人','一発ギャグをする人','恋バナをする人','すべらない話をする人','変顔で写真をとる人','はずかしい話をする人']],
+ ['役目',['王さま（命令できる人）','乾杯のあいさつ','しめのあいさつ','カメラ係','注文係','2軒目を決める人','次の幹事']],
+ ['ごほうび',['最後の1品を食べる人','好きなものをたのめる人','きょう払わなくていい人','みんなにほめられる人']]];
+const RLW=[{i:['からっぽ','えーん'],t:'ゴチになります！！'},{i:['こあくま','おにさん'],t:'さあ、どうぞ！！'},{i:['おうさま','大将'],t:'たのんだよ！！'},{i:['てんし','おひめさま'],t:'おめでとう！！'},{i:['きんぴかはります'],t:'決定！！'}];
+let RL={mode:'pick',cat:0,tp:RLC[0][1][0],my:'',n:1,tm:2,off:new Set(),ex:[],day:'',fast:false,snd:false};try{const v=JSON.parse(localStorage.getItem('harikan-rl')||'{}');RL.fast=!!v.fast;RL.snd=!!v.snd}catch(_){}
+const rlRand=n=>{const u=new Uint32Array(1);const m=Math.floor(4294967296/n)*n;do crypto.getRandomValues(u);while(u[0]>=m);return u[0]%n},rlMix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rlRand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const rlAll=()=>[...dayPeople(day()).map(p=>p.name),...RL.ex],rlOn=()=>rlAll().filter((n,i)=>!RL.off.has(i));
+function showRoulette(){const d=day();if(RL.day!==d.id){RL.day=d.id;RL.off=new Set();RL.ex=[]}try{document.fonts&&document.fonts.load('800 40px "Shippori Mincho B1"','緊急会議決定')}catch(_){}
+  modal(`<div class="rlt"><img src="${zSrc(wId('ころころ'))}" width="54" height="54" alt=""><h2>はりますルーレット</h2></div><div id="rl-b"></div><div class="btns rlg" style="justify-content:space-between"><button id="mclose">閉じる</button><button type="button" class="primary" id="rl-go">運命を、まわす！</button></div>`);$('#mclose').onclick=closeModal;
+  const seg=(k,a,v)=>`<div class="chs" data-k="${k}">${a.map(([x,l])=>`<button type="button" data-v="${x}" class="${String(x)===String(v)?'on':''}" aria-pressed="${String(x)===String(v)}">${l}</button>`).join('')}</div>`;
+  const dr=()=>{const A=rlAll(),on=rlOn(),mx=Math.max(1,Math.min(3,on.length-1));if(RL.n>mx)RL.n=mx;
+    $('#rl-b').innerHTML=`<div class="rlm" data-k="mode">${[['pick','だれか選ぶ'],['any','おまかせ'],['team','チーム分け'],['order','順番ぎめ']].map(([v,l])=>`<button type="button" data-v="${v}" class="${RL.mode===v?'on':''}" aria-pressed="${RL.mode===v}">${l}</button>`).join('')}</div>
+      ${RL.mode==='pick'?`<b class="rll">なにを決める？</b>${seg('cat',RLC.map((c,i)=>[i,c[0]]),RL.my?-1:RL.cat)}${seg('tp',RLC[RL.cat][1].map(x=>[x,x]),RL.my?'':RL.tp)}<input id="rl-my" value="${esc(RL.my)}" placeholder="自分で書く（例：朝ごはん係）" maxlength="24" autocomplete="off"><b class="rll">何人？</b>${seg('n',Array.from({length:mx},(_,i)=>[i+1,i+1+'人']),RL.n)}`:RL.mode==='any'?'<p class="rlp">お題も、当たる人も、ぜんぶ運まかせ。<br>なにが出るかは、はりますも知らないよ</p>':RL.mode==='team'?`<b class="rll">いくつに分ける？</b>${seg('tm',[2,3,4].filter(x=>x<=Math.max(2,on.length)).map(x=>[x,x+'チーム']),RL.tm)}`:'<p class="rlp">歌う順・話す順・くじを引く順などに</p>'}
+      <b class="rll">まわす人（${on.length}人）<small>押すと外せるよ</small></b><div class="chs rlpp" data-k="who">${A.map((n,i)=>`<button type="button" data-v="${i}" class="${RL.off.has(i)?'':'on'}" aria-pressed="${!RL.off.has(i)}">${esc(n)}</button>`).join('')}<button type="button" data-v="add">＋ 足す</button></div>
+      <div class="rlo"><label><input type="checkbox" id="rl-snd"${RL.snd?' checked':''}>音を出す</label><label><input type="checkbox" id="rl-fast"${RL.fast?' checked':''}>演出みじかめ</label></div>`;
+    $('#rl-go').disabled=on.length<2;$('#rl-go').textContent=on.length<2?'2人以上でまわせるよ':'運命を、まわす！'};dr();
+  const sv=()=>{try{localStorage.setItem('harikan-rl',JSON.stringify({fast:RL.fast,snd:RL.snd}))}catch(_){}};
+  $('#rl-b').onclick=async e=>{const b=e.target.closest('[data-v]');if(!b)return;const k=b.parentElement.dataset.k,v=b.dataset.v;
+    if(k==='mode')RL.mode=v;else if(k==='cat'){RL.cat=+v;RL.tp=RLC[RL.cat][1][0];RL.my=''}else if(k==='tp'){RL.tp=v;RL.my=''}else if(k==='n')RL.n=+v;else if(k==='tm')RL.tm=+v;else if(k==='who'){if(v==='add'){const n=await askText('だれを足す？（このルーレットだけ）','例：店長');if(n&&n.trim())RL.ex.push(n.trim().slice(0,16));showRoulette();return}const i=+v;RL.off.has(i)?RL.off.delete(i):RL.off.add(i)}dr()};
+  $('#rl-b').addEventListener('input',e=>{if(e.target.id==='rl-my'){RL.my=e.target.value;$('#rl-b').querySelectorAll('[data-k=tp] .on,[data-k=cat] .on').forEach(x=>x.classList.toggle('on',!RL.my))}if(e.target.id==='rl-snd'){RL.snd=e.target.checked;sv()}if(e.target.id==='rl-fast'){RL.fast=e.target.checked;sv()}});
+  $('#rl-go').onclick=()=>{if(rlOn().length>1)rlStart()}}
+
+/* ---- 音（その場で作る。ファイルは使わない） ---- */
+let rlAC=null;function rlSnd(k){if(!RL.snd)return;try{rlAC=rlAC||new(window.AudioContext||window.webkitAudioContext)();const c=rlAC;if(c.state==='suspended')c.resume();const t=c.currentTime,o=(f,at,len,type,v,f2)=>{const s=c.createOscillator(),g=c.createGain();s.type=type||'square';s.frequency.setValueAtTime(f,t+at);if(f2)s.frequency.linearRampToValueAtTime(f2,t+at+len);g.gain.setValueAtTime(v||.05,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+at+len);s.connect(g);g.connect(c.destination);s.start(t+at);s.stop(t+at+len+.02)};
+  if(k==='tick')o(880,0,.04,'square',.025);else if(k==='stop'){o(160,0,.16,'triangle',.22,70);o(620,0,.06,'square',.04)}else if(k==='slam'){o(90,0,.5,'sawtooth',.12,40);o(180,0,.2,'square',.05,60)}else if(k==='alarm')[0,.5,1].forEach(a=>{o(520,a,.24,'square',.05,700);o(700,a+.24,.24,'square',.05,520)});else if(k==='reach')[392,523,659,784].forEach((f,i)=>o(f,i*.08,.3,'square',.05));else if(k==='swarm')for(let i=0;i<14;i++)o(400+i*70,i*.07,.12,'triangle',.07);else if(k==='push')o(1200,0,.18,'square',.06,300);else if(k==='dark')o(70,0,1.2,'sine',.2,45);else if(k==='win')[523,659,784,1047,784,1047,1319].forEach((f,i)=>{o(f,i*.11,.34,'square',.05);o(f/2,i*.11,.34,'triangle',.1)})}catch(_){}}
+
+/* ---- 演出の進行。とばす・戻る・閉じるでいつでも止まる ---- */
+let rlT=null;
+function rlClose(){if(rlT)rlT.dead=true;rlT=null;const p=$('#pz');if(p)p.remove();navSync()}
+async function rlStart(){if($('#pz'))return;const T=rlT={dead:false,skip:hrCalm(),fast:RL.fast},v=document.createElement('div');v.id='pz';v.setAttribute('role','dialog');v.setAttribute('aria-label','はりますルーレット');v.innerHTML='<div class="pzs" id="pzs"></div><button type="button" class="pzk" id="pzk">とばす ▶▶</button>';document.body.appendChild(v);navSync();$('#pzk').onclick=()=>{T.skip=true;if(T.wake)T.wake()};
+  const pool=rlOn();try{if(RL.mode==='team')await rlTeam(T,rlMix(pool));else if(RL.mode==='order')await rlOrder(T,rlMix(pool));else{let c=RL.cat,tp=RL.my.trim()||RL.tp,n=RL.n;if(RL.my.trim())c=4;if(RL.mode==='any'){c=rlRand(RLC.length);tp=RLC[c][1][rlRand(RLC[c][1].length)];n=1}await rlPick(T,pool,tp,c,Math.min(n,pool.length-1||1))}}catch(e){if(e!=='stop')throw e}}
+const rlSleep=(T,ms)=>new Promise((ok,ng)=>{if(T.dead)return ng('stop');if(T.skip)return ok();const id=setTimeout(fin,ms*(T.fast?.55:1));function fin(){clearTimeout(id);T.wake=null;T.dead?ng('stop'):ok()}T.wake=fin});
+const rlPut=(h,cls)=>{const s=$('#pzs');s.className='pzs '+(cls||'');s.innerHTML=h;return s},rlShake=()=>{const p=$('#pz');if(p&&!hrCalm()){p.classList.remove('quake');void p.offsetWidth;p.classList.add('quake')}};
+const rlFit=t=>{const n=[...t].reduce((q,c)=>q+(c.charCodeAt(0)<256?.6:1),0);return n<=3?1:n<=4?.76:n<=5?.62:n<=6?.52:n<=7?.44:n<=8?.385:n<=10?.31:n<=13?.24:n<=16?.195:.13};
+/* 大きな題字：黒い画面に、太い明朝がどーんと出る */
+async function rlSlam(T,big,small,ms,cls){if(T.skip&&!T.dead)return;rlPut(`<div class="ttl ${cls||''}">${small?`<small>${esc(small)}</small>`:''}<b style="--f:${rlFit(big)}">${esc(big)}</b></div>`,'blk');rlSnd('slam');rlShake();await rlSleep(T,ms)}
+async function rlIntro(T,tp){if(T.skip)return;rlPut(`<div class="hz"></div><div class="alm"><i></i><b>はります警報</b><p>だれかの運命が、決まろうとしています</p><i></i></div><div class="hz b"></div>`,'red');rlSnd('alarm');await rlSleep(T,1500);if(!T.fast)await rlSlam(T,'緊急会議','ただいまより',800);await rlSlam(T,tp.replace(/（.*）/,''),'本日の議題',1250,'wh')}
+/* 3つのドラム：左右がはります、まんなかが名前 */
+function rlStage(tp,left){rlPut(`<div class="hz"></div><div class="pzt">${esc(tp)}${left>1?`<small>のこり ${left}人</small>`:''}</div><div class="drm"><div class="ds" id="d0"></div><div class="dn" id="d1"></div><div class="ds" id="d2"></div></div><div class="pzm" id="pzm" aria-live="polite"></div><div class="aud" aria-hidden="true">${['ふつうのはります','わーい','どや顔','ばんざい','はくしゅ'].map((n,i)=>`<img src="${zSrc(wId(n))}" alt="" style="animation-delay:-${i*.23}s">`).join('')}</div><div class="hz b"></div><div class="pzl" id="pzl"></div>`,'stg')}
+const RLS=['かんぱい','だいすき','ばんざい','どや顔','カラオケ','もぐもぐ','サンタ','プリン'];
+class Drum{constructor(el,items,img){this.el=el;this.it=items;this.p=rlRand(items.length);this.v=0;this.img=img;this.last=-1;el.innerHTML='<span></span>'.repeat(4);this.sp=[...el.children];this.draw()}
+  draw(){const n=this.it.length,k=Math.floor(this.p),H=this.el.clientHeight*(this.img?1:.62),mid=(this.el.clientHeight-H)/2;this.sp.forEach((s,j)=>{const q=k-1+j,x=this.it[((q%n)+n)%n];if(s._x!==x){s._x=x;if(this.img)s.innerHTML=`<img src="${zSrc(wId(x))}" alt="">`;else{s.textContent=x;s.style.setProperty('--f',rlFit(x))}}s.style.height=H+'px';s.style.transform=`translateY(${(q-this.p)*-H+mid}px)`});this.el.classList.toggle('fast',this.v>9);if(k!==this.last){this.last=k;if(!this.img&&this.v<14)rlSnd('tick')}}
+  spin(T,v){this.v=v;this.on=true;let t0=performance.now();const f=t=>{if(!this.on||T.dead)return;this.p+=this.v*Math.min(.05,(t-t0)/1000);t0=t;this.draw();requestAnimationFrame(f)};requestAnimationFrame(f)}
+  /* i番に、ぴったり止める */
+  stop(T,i,ms,turns){this.on=false;const n=this.it.length,a=this.p;let b=Math.ceil(a)+turns*n;while(((b%n)+n)%n!==i)b++;const D=b-a;ms*=T.fast?.6:1;return new Promise((ok,ng)=>{const t0=performance.now();const f=t=>{if(T.dead)return ng('stop');const u=T.skip?1:Math.min(1,(t-t0)/ms),e=1-Math.pow(1-u,3.2);const np=a+D*e;this.v=(np-this.p)*60;this.p=np;if(u>=1){this.p=((b%n)+n)%n;this.v=0}this.draw();u<1?requestAnimationFrame(f):ok()};requestAnimationFrame(f)})}}
+const rlMsg=(t,c)=>{const m=$('#pzm');if(m){m.className='pzm '+(c||'');m.innerHTML=`<b>${t}</b>`}};
+const rlLayer=(h,c)=>{const l=$('#pzl');if(l){l.className='pzl '+(c||'');l.innerHTML=h}};
+/* ---- 予告いろいろ ---- */
+const RLY={
+ async swarm(T){rlMsg('はります群！！','hot');rlSnd('swarm');const n=34;rlLayer(Array.from({length:n},(_,i)=>`<img src="${zSrc(wId(['てくてく','よこむき','ジャンプ','わーい','ころころ'][i%5]))}" alt="" style="top:${(i*37%88)}%;width:${44+i*13%46}px;animation-delay:${(i*.045).toFixed(2)}s;animation-duration:${(1.1+(i*7%5)*.12).toFixed(2)}s">`).join(''),'swm');await rlSleep(T,2500)},
+ async step(T){const A=[['ふつうのはります','…ねぇ'],['かんがえ中','きこえる？'],['おにさん','そろそろ、だれかが'],['ほしぞらはります','えらばれる！！']],n=2+rlRand(3);for(let i=0;i<n;i++){rlLayer(`<div class="stu s${i}"><img src="${zSrc(wId(A[i][0]))}" alt=""><p>${A[i][1]}</p></div>`,'dim');rlSnd('stop');await rlSleep(T,820)}},
+ async eyes(T){rlLayer(`<div class="cut"><div class="cu1"><img src="${zSrc(wId('ぷんぷん'))}" alt=""></div><p>にがさないよ…？</p></div>`,'dim');rlSnd('slam');rlShake();await rlSleep(T,1500)},
+ async dark(T){rlLayer('<p>………しーん………</p>','blk2');rlSnd('dark');await rlSleep(T,1500)},
+ async purse(T){rlLayer(`<div class="cut b"><div class="cu1"><img src="${zSrc(wId('からっぽ'))}" alt=""></div><p>おさいふ、最大のピンチ</p></div>`,'dim');rlSnd('slam');rlShake();await rlSleep(T,1500)}};
+/* 「押せ！」ボタン。押さなくても、3.5秒で進む */
+async function rlPush(T){if(T.skip)return;rlLayer('<button type="button" class="psh" id="psh"><b>押せ！！</b></button><div class="gau"><i></i></div>','dim');const b=$('#psh');b.onclick=()=>{if(T.wake)T.wake()};b.focus({preventScroll:true});await rlSleep(T,T.fast?6300:3500);rlSnd('push');try{navigator.vibrate&&!hrCalm()&&navigator.vibrate(60)}catch(_){}rlLayer('');rlShake()}
+async function rlPick(T,pool,tp,c,n){const win=[];let rest=rlMix(pool);await rlIntro(T,tp);
+  for(let r=0;r<n;r++){if(T.dead)throw'stop';const w=rlRand(rest.length),name=rest[w];await rlSpin(T,rest,w,tp,n-r,r>0);win.push(name);rest=rest.filter((_,i)=>i!==w);if(r<n-1){rlMsg(esc(name)+'さん、決定！','hot');rlSnd('win');await rlSleep(T,1300)}}
+  rlWin(T,win,tp,c)}
+async function rlSpin(T,pool,w,tp,left,quick){rlStage(tp,left);const S=rlMix(RLS),d0=new Drum($('#d0'),S,true),d1=new Drum($('#d1'),pool),d2=new Drum($('#d2'),S,true),go=()=>{d0.spin(T,17);d1.spin(T,20);d2.spin(T,19)};
+  if(T.skip){await d1.stop(T,w,0,0);return}
+  const sym=rlRand(S.length),re=quick||T.fast?0:rlRand(100)<34?1+rlRand(2):0;go();rlMsg('');await rlSleep(T,900);
+  for(let k=0;k<re;k++){await d0.stop(T,rlRand(S.length),600,1);rlSnd('stop');await d2.stop(T,(Math.round(d0.p)+1+rlRand(S.length-1))%S.length,500,1);rlSnd('stop');await rlSleep(T,250);rlMsg('もう1回！×'+(k+2),'hot');rlSnd('reach');go();await rlSleep(T,900)}
+  const ys=rlMix(quick||T.fast?['step','eyes','swarm']:Object.keys(RLY));if(!quick){await RLY[ys[0]](T);rlLayer('');rlMsg('')}
+  await d0.stop(T,sym,700,1);rlSnd('stop');rlShake();await rlSleep(T,300);await d2.stop(T,sym,T.fast?700:1500,1);rlSnd('stop');rlShake();$('#pz .drm').classList.add('rch');rlMsg('リーチ！！','rea');rlSnd('reach');await rlSleep(T,1100);
+  if(!quick&&!T.fast){await RLY[ys[1]](T);rlLayer('')}
+  rlMsg('');await rlPush(T);d1.v=20;
+  const N=pool.length,trick=N>1&&!quick&&rlRand(100)<45;
+  if(trick){const f=(w-1+N)%N;await d1.stop(T,f,T.fast?2200:4200,Math.max(1,Math.ceil(9/N)));rlSnd('stop');rlMsg(esc(pool[f])+'さん…？');await rlSleep(T,1000);if(!T.skip){rlLayer('<p>と、みせかけて</p>','blk2');rlSnd('dark');await rlSleep(T,1000);rlLayer('');rlShake()}await d1.stop(T,w,380,0)}
+  else await d1.stop(T,w,T.fast?2400:4800,Math.max(1,Math.ceil(10/N)));
+  rlSnd('stop');rlShake();await rlSleep(T,650)}
+const rlEnd=(T,h,cls)=>{const k=$('#pzk');if(k)k.remove();rlPut(h,'win '+(cls||''));rlSnd('win');const im=$('#pzs .wim')||$('#pzs h2');if(im){hrBurst(im,'rainbow',20);setTimeout(()=>im.isConnected&&hrBurst(im,'rainbow',16),700)}try{navigator.vibrate&&!hrCalm()&&navigator.vibrate([60,60,160])}catch(_){}$('#pz-q').onclick=()=>rlClose();$('#pz-a').onclick=()=>{rlClose();rlStart()};$('#pz-a').focus({preventScroll:true})};
+const rlBits=()=>hrCalm()?'':`<div class="cf" aria-hidden="true">${Array.from({length:60},(_,i)=>`<i style="left:${(i*61%100)}%;background:${['#ffd23f','#ff9db0','#93c8f7','#a5e0a0','#c3a5f0','#fff'][i%6]};animation-delay:${(i%13*.1).toFixed(2)}s;animation-duration:${(2+(i%7)*.2).toFixed(2)}s"></i>`).join('')}</div>`,rlBtns='<div class="pzb"><button type="button" class="primary" id="pz-a">もう1回！</button><button type="button" id="pz-q">お題にもどる</button></div>';
+function rlWin(T,win,tp,c){const W=RLW[c]||RLW[4],im=W.i[rlRand(W.i.length)];rlEnd(T,`<div class="ryb" aria-hidden="true"></div>${rlBits()}<div class="wbx"><p class="wt">${esc(tp)}</p><img class="wim" src="${zSrc(wId(im))}" alt="">${win.map(n=>`<h2 style="--f:${rlFit(n)*(win.length>1?.62:1)}">${esc(n)}<small>さん</small></h2>`).join('')}<p class="wl">${W.t}</p>${rlBtns}</div>`)}
+async function rlTeam(T,a){const n=Math.min(RL.tm,a.length),C=['あか','あお','きいろ','みどり'],I=['はちはります','そらいろ','きんぴかはります','はっぱのせ'];I[0]='さくらいろ';if(!T.skip){await rlIntro(T,'チーム分け')}
+  rlPut(`<div class="hz"></div><div class="tms n${n}">${Array.from({length:n},(_,i)=>`<div class="tm${i}"><img src="${zSrc(wId(I[i]))}" alt=""><b>${C[i]}チーム</b><ul></ul></div>`).join('')}</div><div class="deal" id="deal"></div><div class="hz b"></div>`,'stg');const U=[...document.querySelectorAll('#pz .tms ul')];
+  for(let i=0;i<a.length;i++){const dl=$('#deal');if(!T.skip){dl.innerHTML=`<b style="--f:${rlFit(a[i])}">${esc(a[i])}</b>`;rlSnd('tick');await rlSleep(T,a.length>14?260:520)}const li=document.createElement('li');li.textContent=a[i];U[i%n].appendChild(li);rlSnd('stop')}
+  const h=$('#pz .tms').outerHTML;await rlSleep(T,500);rlEnd(T,`${rlBits()}<div class="wbx"><h2 style="--f:.5">チーム、決定！</h2>${h}${rlBtns}</div>`)}
+async function rlOrder(T,a){if(!T.skip)await rlIntro(T,'順番ぎめ');rlPut('<div class="hz"></div><ol class="ord" id="ord"></ol><div class="hz b"></div>','stg');
+  for(let i=0;i<a.length;i++){const o=$('#ord'),li=document.createElement('li');li.innerHTML=`<i>${i+1}</i><b>${esc(a[i])}</b>`;if(!i||i===a.length-1)await rlSleep(T,700);o.appendChild(li);li.scrollIntoView({block:'nearest'});rlSnd('stop');if(!T.skip&&!i)rlShake();await rlSleep(T,a.length>14?230:430)}
+  const h=$('#ord').outerHTML.replace('id="ord"','');await rlSleep(T,500);rlEnd(T,`${rlBits()}<div class="wbx"><h2 style="--f:.5">順番、決定！</h2>${h}${rlBtns}</div>`)}
+
 /* ---------- 起動 ---------- */
 const flush=()=>{if(dirty){clearTimeout(timer);save()}};window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 try{const c=localStorage.getItem(LS);if(c)S=migrate(JSON.parse(c))}catch(e){S=null}
@@ -3282,8 +3439,8 @@ cloudInit();
 /* 使い方ガイドは完成まで非表示。最初だけ年次の決め方を聞く */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(_){}
 const HK_LINK=hkLinkParam();if(HK_LINK){HK_LINK.raw=location.href;hkCleanUrl()}
-if(HK_LINK)setTimeout(()=>hkLinkOpen(HK_LINK),350);else setTimeout(nudgeCheck,1500);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(nudgeCheck,1200)});
+if(HK_LINK)setTimeout(()=>hkLinkOpen(HK_LINK),350);
+document.addEventListener('visibilitychange',()=>{});
 }
 
 </script>
