@@ -1267,6 +1267,11 @@ body:has(.hello) #hdH .tap{display:none}
 #rv.gr{--kt:#e0a838}#rv.gr.r4{--kt:#b78cf0}#rv .gn i,#rv.zcd.gr .rvr{background-image:linear-gradient(100deg,var(--kt),var(--k) 22%,#fff 38%,var(--k) 55%,var(--kt) 72%,#fff 88%,var(--kt))}
 #rv.s2:not(.s3) .gt{color:#fff;text-shadow:0 0 4px #2a1400,0 0 9px #2a1400,0 0 16px #2a1400,0 2px 3px #2a1400}
 #rv.gr .rvk button{white-space:nowrap}@media(max-width:350px){#rv.gr .rvk button{padding:0 12px;font-size:14px}}
+
+/* みんなに入れてもらう・QR */
+.shb .sb2{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:8px}.shb .sb2 button{margin:0;min-height:54px;font-size:16px;white-space:nowrap;padding:0 6px}.shb .sb2 .b2{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.shd{margin-top:8px}.shd summary{min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--sub);cursor:pointer;text-decoration:underline}.shd button{width:100%;margin-bottom:8px;font-weight:700}.shd p{margin:0;font-size:13px}
+.qrm{text-align:center}.qrm h2{margin:2px 0 10px}.qrb{width:min(74vw,320px);margin:0 auto;border-radius:18px;overflow:hidden;border:3px solid var(--line);background:#fff}.qrb svg{display:block;width:100%;height:auto}.qrm>p{font-weight:700;margin:12px 0 6px;min-height:1.6em}.qrm .hnl{justify-content:center}.hnl .nw{animation:qnw .9s ease-in-out 2}@keyframes qnw{50%{transform:scale(1.16)}}
 </style>
 </head>
 <body>
@@ -2305,7 +2310,7 @@ function renderPay(){
        <div class="sb2"><button type="button" class="xsend" data-act="gInvite">📤 入力ページを送る</button><button type="button" class="xsend b2" data-act="gPull">🔄 最新を取りこむ</button></div>
        <p class="sub" style="font-size:12px;margin:6px 0 0">${d.share&&d.share.pulled?`最後に取りこんだ時刻 ${new Date(d.share.pulled).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})}${gasWorks?'・30秒ごとに自動更新中':''}`:'まだ取りこんでいません'}</p>
        <details class="lineway"><summary>LINEでやりとりする方法（入力ページが使えないとき）</summary><div class="sb2" style="margin-top:8px"><button type="button" class="xsend b2" data-act="xInvite">📤 LINEで招待</button><button type="button" class="xsend b2" data-act="xReplies">📥 返信を貼る</button></div></details></div>`
-     :`<div class="sharebox"><p><b>みんなに自分で入れてもらう</b><br><span class="sub">${HN?'友だちは、名前と金額を入れて「送る」を押すだけ。ここに自動で入るよ':'友だちは、名前と金額を入れて送るだけ。届いたリンクを1回押すと、ここに入るよ'}</span></p><button type="button" class="xsend" data-act="xInvite">${gotN?'最新をLINEで送る':'LINEでお願いする'}</button>${d.share&&(d.share.k||gotN)?`<div class="hnl">${people.map(p=>`<span class="${d.share.got&&d.share.got[p.k]?'ok':''}">${d.share.got&&d.share.got[p.k]?'✓ ':''}${esc(p.name)}</span>`).join('')}</div><p class="sub" style="margin:6px 0 0">${!HN?'✓の人は届いたよ':hnBad?'いま受け取れていないよ。電波を確かめてね':'✓の人は届いたよ。この画面を開いていれば、自動でふえるよ'}</p>${HN?'<button type="button" class="linkb" data-act="hnNow">いま確かめる</button>':''}`:''}<button type="button" class="linkb" data-act="xQuickRep">リンクを押しても入らないとき</button>${HN?'<p class="sub hnp">内容は暗号にして、中継所を通るよ</p>':''}</div>`):'';
+     :`<div class="sharebox shb"><p><b>みんなに入れてもらう</b><br><span class="sub">リンクを送るだけ。みんなは「名前 → なにを → いくら」で終わり。ここに自動で入るよ</span></p><div class="sb2"><button type="button" class="xsend" data-act="xInvite">LINEで送る</button><button type="button" class="xsend b2" data-act="xQr">QRを見せる</button></div>${d.share&&(d.share.k||gotN)?`<div class="hnl">${people.map(p=>`<span class="${d.share.got&&d.share.got[p.k]?'ok':''}">${d.share.got&&d.share.got[p.k]?'✓ ':''}${esc(p.name)}</span>`).join('')}</div>${hnBad?'<p class="sub" style="margin:6px 0 0">いま受け取れていないよ。電波を確かめてね</p>':''}<details class="shd"><summary>届かないとき</summary><button type="button" data-act="hnNow">いま確かめる</button><button type="button" data-act="xQuickRep">LINEで届いた分を読みこむ</button><p class="sub">内容は暗号にして、中継所を通るよ</p></details>`:''}</div>`):'';
    const hostX=G?xs2.filter(x=>x.host):[],ownX=G?xs2.filter(x=>!x.host):xs2;
    if(!($('#st1x').contains(ae)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))$('#st1x').innerHTML=shareBox+(isSplit?'':gsec('yen','ほかの立て替え'))
      +(people.length?(G?'<div class="subh">あなたの立て替え（なければ、そのまま送ってOK）</div>':'')+ownX.map(xcard).join('')+`<button type="button" class="xadd" data-act="xAdd"${G&&!meP?' disabled':''}>＋ ${G?'自分の立て替えを足す':isSplit?(xs2.length?'立て替えをもう1つ足す':'立て替えたものを入れる'):'ほかの立て替えを足す（タクシー代など）'}</button>`+(G&&hostX.length?'<div class="subh">みんなの立て替え（入っていないものは外せます）</div>'+hostX.map(xcard).join(''):''):`<p class="sub" style="font-size:13px">${isSplit?'先に「名簿」で、いっしょに割る人を入れてね':'名簿に参加の人を入れると、ここで足せます'}</p>`);
@@ -2462,6 +2467,7 @@ async function act(t){
     case'gPull':{const d=day();if(!d.share){toast('先に入力ページを送ってね');break}await gasPull(d,false);break}
     case'xInvite':{const d=day();if(!dayPeople(d).length){toast('先に「名簿」で人を入れてね');break}if(!d.share)d.share={sid:uid(),got:{}};const iv=inviteText(d);commit(false);renderPay();sendLine(iv,'LINEを開きました。グループを選んで送ってね（文はコピー済み）');break}
     case'hnNow':hnPull(true);break;
+    case'xQr':{const d=day();if(!dayPeople(d).length){toast('先に「名簿」で人を入れてね');break}if(!d.share)d.share={sid:uid(),got:{}};showQr(d);break}
     case'xReplies':{const d=day();if(!d.share){toast('先に招待を送ってね');break}showPasteReplies(d);break}
     case'xReply':{const d=day();if(!d.guest||!d.guest.me)break;sendLine(replyText(d),'LINEを開きました。幹事さんか、グループに送ってね');break}
     case'xJoin':quickJoin();break;
@@ -2712,7 +2718,7 @@ function hkPackObj(ver,o){const plain=new TextEncoder().encode(JSON.stringify(o)
 function hkFindCodes(t){const out=hkLinksIn(t);for(const r of (t||'').match(HK_RUN)||[]){try{const b=hkFromChars(r);if(b[0]<5||b[0]>8)continue;const plain=hkDec(b.slice(3),b[0]>=7?HK_DICT2:HK_DICT);if(hkSum(plain)!==((b[1]<<8)|b[2]))continue;out.push({ver:b[0],o:JSON.parse(new TextDecoder().decode(plain))})}catch(_){}}return out}
 const xLite=x=>({id:x.id,t:x.t||'',amt:+x.amt||0,pay:x.pay||'',mode:x.mode||'all',who:x.who||[],outs:x.outs||[],hi:xHL(x)[0],lo:xHL(x)[1],adj:x.adj||{},by:x.by||''});
 function inviteText(d){if(!d.share.sid||d.share.sid.length>6)d.share.sid=uid().slice(0,6);if(HN&&!d.share.k&&window.crypto&&crypto.subtle)d.share.k=HNK();d.share.at=Date.now();
-  return `【ハリカン】${d.title||'精算'}で払ったもの、教えてね🦔\n名前と金額を入れて送るだけ。登録はいらないよ👇\n${hkInviteUrl(hkLinkPack(7,invite7(d)))}`}
+  return `【ハリカン】${d.title||'精算'}で払ったもの、教えてね🦔\n名前を選んで、数字を打つだけ。登録はいらないよ👇\n${hkInviteUrl(hkLinkPack(7,invite7(d)))}`}
 function inviteTextOld(d){if(!d.share.sid||d.share.sid.length>6)d.share.sid=uid().slice(0,6);const url=(S.opt.appUrl||HK_APP_URL);
   return `【ハリカン】${d.title||'精算'}の立て替え、書いてね🙏\nこのメッセージを長押しで「コピー」→ リンクを開いて「📋 コピーした招待で参加」\n${url}\n▼読みこみ用\n${hkPackObj(7,invite7(d))}`}
 function replyText(d){const g=d.guest;if(g.v===7){const me=dayPeople(d).find(p=>p.k===g.me),mine=(d.extras||[]).filter(x=>x.mine),outs=(d.extras||[]).filter(x=>!x.mine&&(x.outs||[]).includes(g.me));
@@ -2778,13 +2784,35 @@ function showJoin(){modal(`<h2>LINEの招待から参加</h2><p class="sub">幹�
   $('#jn-text').oninput=()=>go($('#jn-text').value)}
 function showWhoAmI(d){const ppl=dayPeople(d);modal(`<h2>あなたはだれ？</h2><p class="sub">自分の名前をタップしてね</p><div class="xwho" style="margin:8px 0 0">${ppl.map(p=>`<button type="button" data-k="${esc(p.k)}">${esc(p.name)}</button>`).join('')}</div><div class="btns"><button id="mclose">あとで</button></div>`);
   $('#mclose').onclick=closeModal;$('#mbox').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{d.guest.me=b.dataset.k;closeModal();commit();toast(`${b.textContent}さんとして書きます`)})}
+/* ---------- QRコード（文字→白黒のます目）。外のサービスは使わず、その場で作る ---------- */
+function qrMake(text){const D=[...new TextEncoder().encode(text)],EC={L:[[7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28],[1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8],1],M:[[10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26],[1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16],0]};
+  const raw=v=>{let r=(16*v+128)*v+64;if(v>1){const n=(v/7|0)+2;r-=(25*n-10)*n-55;if(v>6)r-=36}return r};
+  let v=0,E=null;for(const k of['M','L']){for(let i=1;i<=20;i++){const cap=(raw(i)>>3)-EC[k][0][i-1]*EC[k][1][i-1];if(D.length+(i<10?2:3)<=cap){if(k==='M'&&i>11)break;v=i;E=EC[k];break}}if(v)break}if(!v)return null;
+  const N=17+4*v,ecl=E[0][v-1],nb=E[1][v-1],tot=raw(v)>>3,cap=tot-ecl*nb,B=[];const put=(x,n)=>{for(let i=n-1;i>=0;i--)B.push(x>>i&1)};put(4,4);put(D.length,v<10?8:16);D.forEach(b=>put(b,8));put(0,Math.min(4,cap*8-B.length));while(B.length%8)B.push(0);
+  const C=[];for(let i=0;i<B.length;i+=8)C.push(parseInt(B.slice(i,i+8).join(''),2));for(let p=0xec;C.length<cap;p^=0xec^0x11)C.push(p);
+  /* リード・ソロモン */
+  const mul=(a,b)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>7)*0x11d);z^=(b>>i&1)*a}return z&255},gen=[...Array(ecl-1).fill(0),1];{let r=1;for(let i=0;i<ecl;i++){for(let j=0;j<ecl;j++){gen[j]=mul(gen[j],r);if(j+1<ecl)gen[j]^=gen[j+1]}r=mul(r,2)}}
+  const rs=d=>{const r=Array(ecl).fill(0);for(const b of d){const f=b^r.shift();r.push(0);gen.forEach((g,i)=>r[i]^=mul(g,f))}return r};
+  const sh=nb-tot%nb,sl=(tot/nb|0)-ecl,bl=[];let o=0;for(let i=0;i<nb;i++){const d=C.slice(o,o+=sl+(i<sh?0:1));bl.push([d,rs(d)])}const out=[];for(let i=0;i<=sl;i++)bl.forEach(b=>{if(i<b[0].length)out.push(b[0][i])});for(let i=0;i<ecl;i++)bl.forEach(b=>out.push(b[1][i]));
+  /* 形 */
+  const M=Array.from({length:N},()=>Array(N).fill(0)),F=Array.from({length:N},()=>Array(N).fill(0)),set=(x,y,c)=>{if(x<0||y<0||x>=N||y>=N)return;M[y][x]=c?1:0;F[y][x]=1};
+  for(let i=0;i<N;i++){set(6,i,i%2===0);set(i,6,i%2===0)}for(const[a,b]of[[3,3],[N-4,3],[3,N-4]])for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const d=Math.max(Math.abs(x),Math.abs(y));set(a+x,b+y,d!==2&&d!==4)}
+  if(v>1){const n=(v/7|0)+2,st=Math.ceil((v*4+4)/(n*2-2))*2,P=[6];for(let p=N-7;P.length<n;p-=st)P.splice(1,0,p);P.forEach((a,i)=>P.forEach((b,j)=>{if((!i&&!j)||(!i&&j===n-1)||(i===n-1&&!j))return;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)set(a+x,b+y,Math.max(Math.abs(x),Math.abs(y))!==1)}))}
+  const fmt=m=>{const d=E[2]<<3|m;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>9)*0x537);const b=(d<<10|r)^0x5412,g=i=>b>>i&1;for(let i=0;i<6;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));for(let i=0;i<8;i++)set(N-1-i,8,g(i));for(let i=8;i<15;i++)set(8,N-15+i,g(i));set(8,N-8,1)};fmt(0);
+  if(v>6){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>11)*0x1f25);const b=v<<12|r;for(let i=0;i<18;i++){const c=b>>i&1,a=N-11+i%3,d=i/3|0;set(a,d,c);set(d,a,c)}}
+  let i=0;for(let R=N-1;R>=1;R-=2){if(R===6)R=5;for(let k=0;k<N;k++)for(let j=0;j<2;j++){const x=R-j,y=((R+1)&2)===0?N-1-k:k;if(!F[y][x]&&i<out.length*8){M[y][x]=out[i>>3]>>(7-(i&7))&1;i++}}}
+  const MK=[(x,y)=>(x+y)%2,(x,y)=>y%2,x=>x%3,(x,y)=>(x+y)%3,(x,y)=>((x/3|0)+(y/2|0))%2,(x,y)=>x*y%2+x*y%3,(x,y)=>(x*y%2+x*y%3)%2,(x,y)=>((x+y)%2+x*y%3)%2],ap=m=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!F[y][x]&&MK[m](x,y)===0)M[y][x]^=1};
+  const pen=()=>{let s=0,dk=0;for(let t=0;t<2;t++)for(let y=0;y<N;y++){let run=0,c=-1,h='';for(let x=0;x<N;x++){const k=t?M[x][y]:M[y][x];h+=k;if(k===c){run++;if(run===5)s+=3;else if(run>5)s++}else{c=k;run=1}}for(const q of['10111010000','00001011101'])for(let p=h.indexOf(q);p>=0;p=h.indexOf(q,p+1))s+=40}for(let y=0;y<N;y++)for(let x=0;x<N;x++){dk+=M[y][x];if(x+1<N&&y+1<N&&M[y][x]===M[y][x+1]&&M[y][x]===M[y+1][x]&&M[y][x]===M[y+1][x+1])s+=3}return s+Math.floor(Math.abs(dk*20-N*N*10)/(N*N))*10};
+  let bm=0,bs=1e9;for(let m=0;m<8;m++){ap(m);fmt(m);const s=pen();if(s<bs){bs=s;bm=m}ap(m)}ap(bm);fmt(bm);return M}
+/* 白いふちつきの絵にする */
+function qrSvg(t){const M=qrMake(t);if(!M)return'';const N=M.length,q=4;let d='';M.forEach((r,y)=>{for(let x=0;x<N;x++)if(r[x]){let w=1;while(x+w<N&&r[x+w])w++;d+=`M${x+q} ${y+q}h${w}v1h-${w}z`;x+=w-1}});return`<svg viewBox="0 0 ${N+q*2} ${N+q*2}" shape-rendering="crispEdges" role="img" aria-label="QRコード"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#1c120c"/></svg>`}
 
 /* 幹事：届いた立て替えを自動で受けとる */
 const HNK=()=>{const a=crypto.getRandomValues(new Uint8Array(12));return hkB64([...a])};let hnSeen={};try{hnSeen=JSON.parse(localStorage.getItem('harikan-net')||'{}')||{}}catch(_){} /* 「戻す」で消した分が、また勝手に入らないように */
 let hnBusy=false,hnBad=false,hnLast=0;
 const hnLive=()=>!HN?[]:(S&&S.days||[]).filter(d=>!d.guest&&d.share&&d.share.k&&d.share.sid&&Date.now()-(d.share.at||0)<30*864e5);
 const hnTyping=()=>{const a=document.activeElement;return!!(a&&(/^(TEXTAREA|SELECT)$/.test(a.tagName)||(a.tagName==='INPUT'&&!/^(button|checkbox|radio|submit)$/.test(a.type))))};
-const hnFree=()=>!mOpen()&&!hnTyping()&&!$('#pz')&&!$('#rv')&&!$('#party');
+const hnFree=()=>(!mOpen()||mIs('.qrm'))&&!hnTyping()&&!$('#pz')&&!$('#rv')&&!$('#party');
 async function hnPull(tell){if(hnBusy||!S||!window.crypto||!crypto.subtle)return;const ds=hnLive().slice(-20);if(!ds.length)return;hnBusy=true;hnLast=Date.now();
   try{const rooms=new Map();for(const d of ds){const r=await hnRoom(d.share.sid,d.share.k);rooms.set(r.t,{d,key:r.key})}
     const r=await hnFetch(HN+'?r='+[...rooms.keys()].join(',')+'&n='+Date.now());if(!r.ok)throw 0;const J=await r.json();if(J.ok!==1||!Array.isArray(J.m))throw 0;const best=new Map();
@@ -2794,10 +2822,23 @@ async function hnPull(tell){if(hnBusy||!S||!window.crypto||!crypto.subtle)return
     if(!hnFree()){setTimeout(()=>hnPull(),2500);return}
     const got=[];for(const{o,d}of news){const c=normCodes(d,[{ver:8,o:o.r}]);if(!c.length)continue;const n=mergeReplies(d,c);if(!n.length)continue;(d.share.ms=d.share.ms||{})[o.r.m]=o.at;(hnSeen[d.share.sid]=hnSeen[d.share.sid]||{})[o.r.m]=o.at;got.push([d,n[0]])}
     try{localStorage.setItem('harikan-net',JSON.stringify(hnSeen))}catch(_){}
-    if(got.length){commit();const names=[...new Set(got.map(x=>x[1]))].map(n=>n+'さん').join('・');toast(`${names}の分が届いたよ！${got[0][0]!==day()||tab!=='pay'?`（${got[0][0].title}）`:''}`);if(tab==='pay')hrPop('とどいたよ〜！')}
+    if(got.length){commit();if(mIs('.qrm'))qrList(day(),got.map(x=>x[1]));const names=[...new Set(got.map(x=>x[1]))].map(n=>n+'さん').join('・');toast(`${names}の分が届いたよ！${got[0][0]!==day()||tab!=='pay'?`（${got[0][0].title}）`:''}`);if(tab==='pay'&&!mOpen())hrPop('とどいたよ〜！')}
   }catch(e){hnBad=true;if(tell){renderPay();toast('いま受け取れなかったよ。電波を確かめて、もう一度押してね')}}finally{hnBusy=false}}
-setInterval(()=>{if(document.hidden)return;const near=tab==='pay'&&day()&&day().share;if(Date.now()-hnLast>(near?(hnBad?40000:15000):120000))hnPull()},3000);
+setInterval(()=>{if(document.hidden)return;const near=tab==='pay'&&day()&&day().share;if(Date.now()-hnLast>(mIs('.qrm')?6000:near?(hnBad?40000:15000):120000))hnPull()},3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{if(Date.now()-hnLast>4000)hnPull()},500)});setTimeout(()=>hnPull(),900);
+
+/* 幹事の一覧を、友だちの画面にも映す（書き終わって落ち着いたときに、変わった分だけ送る） */
+let hnSent={},hpBusy=false;const hpWait={};try{hnSent=JSON.parse(localStorage.getItem('harikan-sent')||'{}')||{}}catch(_){}
+const hnBody=d=>{const a=(d.share.pk||[]).length+(d.share.ix||[]).length,o=invite7(d);if(d.share.pk.length+d.share.ix.length!==a)soft();delete o.k;o.ms=d.share.ms||{};return JSON.stringify(o)},hnMark=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h+'.'+s.length};
+async function hnPush(now){if(hpBusy||!S||!window.crypto||!crypto.subtle)return;for(const d of hnLive().slice(-20)){const s=hnBody(d),m=hnMark(s),k=d.share.sid;if(hnSent[k]===m)continue;if(!now&&hpWait[k]!==m){hpWait[k]=m;continue}
+    hpBusy=true;try{const R=await hnRoom(k,d.share.k),at=Date.now(),o=JSON.parse(s);let b=await hnLock(R.key,{at,h:o});if(b.length>6000)b=await hnLock(R.key,{at,z:hkLinkPack(7,o)});let ok=b.length>6000;if(!ok){const q=await hnFetch(HN,{method:'POST',keepalive:true,body:JSON.stringify({r:R.t,u:hnHex(await hnB('harikan-slot|'+d.share.k+'|host'),4),b})});ok=q.ok&&(await q.json()).ok===1}
+      if(ok){hnSent[k]=m;const live=hnLive().map(x=>x.share.sid);for(const q in hnSent)if(!live.includes(q))delete hnSent[q];try{localStorage.setItem('harikan-sent',JSON.stringify(hnSent))}catch(_){}}}catch(_){}finally{hpBusy=false}if(!now)return}}
+setInterval(()=>{if(!document.hidden)hnPush()},5000);document.addEventListener('visibilitychange',()=>{if(document.hidden)hnPush(true)});
+
+/* その場にいる人には、QRを見せるだけ */
+function qrList(d,nw){const e=$('#qr-l');if(!e)return;const g=(d.share&&d.share.got)||{};e.innerHTML=dayPeople(d).map(p=>`<span class="${g[p.k]?'ok':''}${nw&&nw.includes(p.name)?' nw':''}">${g[p.k]?'✓ ':''}${esc(p.name)}</span>`).join('');if(nw)$('#qr-t').textContent=`${[...new Set(nw)].map(n=>n+'さん').join('・')}が入れたよ！`}
+function showQr(d){inviteText(d);const u=HK_WEB+'g.html?j='+hkLinkPack(7,invite7(d))+'&openExternalBrowser=1',q=qrSvg(u);commit(false);if(!q){toast('人数が多くて、QRにできなかったよ。LINEで送ってね');return}
+  modal(`<div class="qrm"><h2>カメラで読んでね</h2><div class="qrb">${q}</div><p id="qr-t">「名前 → なにを → いくら」で終わりだよ</p><div class="hnl" id="qr-l"></div><div class="btns"><button type="button" id="qr-c">リンクをコピー</button><button type="button" class="primary" id="mclose">とじる</button></div></div>`);qrList(d);$('#mclose').onclick=()=>{closeModal();renderPay()};$('#qr-c').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('#qr-t').textContent='コピーしたよ！'}catch(_){$('#qr-t').textContent='コピーできなかったよ'}}}
 /* 1タップ：コピーしてあるLINEの文をそのまま読む */
 async function quickReplies(d){let t='';try{t=await navigator.clipboard.readText()}catch(_){}
   const cs=normCodes(d,hkFindCodes(t)).concat(gasFindBundles(t));if(!cs.length){setTimeout(()=>showPasteReplies(d),250);if(t)setTimeout(()=>{const m=$('#rp-msg');if(m)m.textContent='コピーした中に返信が見つかりませんでした。返信のメッセージを長押し→コピーしてね'},400);return}
