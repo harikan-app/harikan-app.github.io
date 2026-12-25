@@ -792,7 +792,7 @@ body.ed-mode #ptabs{display:none}
 #pz .psh b{white-space:nowrap;font:800 calc(var(--u)*.1)/1 var(--mn);letter-spacing:-.06em;text-shadow:0 3px 0 #55090b}
 @keyframes pshp{to{box-shadow:0 10px 0 #55090b,0 0 80px 14px #ff8a4a}}
 #pz .gau{width:calc(var(--u)*.6);height:14px;border:2px solid #fff;border-radius:99px;overflow:hidden;margin-top:14px}
-#pz .gau i{display:block;height:100%;background:linear-gradient(90deg,#ff5a36,#ffd23f);animation:gau 3.5s linear both;transform-origin:0 0}
+#pz .gau i{display:block;height:100%;background:linear-gradient(90deg,#ff5a36,#ffd23f);animation:gau 2.8s linear both;transform-origin:0 0}
 @keyframes gau{to{transform:scaleX(0)}}
 #pz .pzs.win{background:radial-gradient(circle at 50% 38%,#7a1c3f,#170716 74%);overflow:auto;justify-content:safe center}
 #pz .win::before{content:"";position:fixed;inset:0;background:#fff;z-index:5;pointer-events:none;animation:fls .8s ease-out both}
@@ -1111,6 +1111,94 @@ body:has(.hello) #hdH .tap{display:none}
 .rln output{white-space:nowrap}
 #pz .pzs.orbs{padding:0}
 #pz .prs,#pz .shd{top:56%}
+.rle{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.rle>b{flex:1;font-size:15px;line-height:1.4}
+.rle small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+.rle .chs{margin:0;flex-wrap:nowrap;gap:6px}
+.rle button{white-space:nowrap}
+#pz .pzt small b{font:400 21px/1 "Dela Gothic One",sans-serif;color:#ffe27a;margin:0 2px}
+#pz .ink .pzt small b{color:#a3200f}
+#pz .rc{transition:opacity .35s,transform .7s cubic-bezier(.5,-.3,.8,.6),background .15s}
+#pz .rc.dg,#pz .stn.dg,#pz .tz.dg{animation:dgr .24s linear infinite!important;z-index:4}
+#pz .rc.dg{background:#e0382a;border-color:#fff;color:#fff}
+@keyframes dgr{25%{translate:-4px 2px}75%{translate:4px -2px}}
+#pz .rc.gone1{opacity:.16}
+#pz .rc.up1{opacity:0;transform:translateY(-60vh)}
+#pz .rc.hi{background:#fff4cf;color:#24140a;border-color:#fff}
+#pz .rc.bk,#pz .stn.bk,#pz .tz.bk{animation:bkk .5s cubic-bezier(.2,1.6,.4,1) both!important}
+@keyframes bkk{from{transform:translateY(-60vh)}}
+#pz .pzs.trl{background:radial-gradient(circle at 50% 20%,#7a4a22,#24120a 78%)}
+#pz .tri .rc{background:#fff8e6;border-color:#c89338;color:#24140a}
+#pz .trl,#pz .cave{gap:12px}
+#pz .jdg{order:-1;display:flex;align-items:flex-end;justify-content:center;border-bottom:10px solid #5a3214;width:min(70vw,300px)}
+#pz .jdg img{width:calc(var(--u)*.26);margin-bottom:-8px}
+#pz .jdg span{background:#fff;color:#24140a;font:700 15px/1 "Zen Kaku Gothic New",sans-serif;border-radius:12px;padding:9px 11px;margin:0 0 34px 4px}
+#pz .trl .pzt{z-index:1}
+#pz .stp{position:absolute;right:6px;top:50%;font:800 min(24cqw,30px)/1 var(--mn);font-style:normal;color:#c92f1c;border:3px solid #c92f1c;border-radius:8px;padding:4px 5px;background:rgba(255,248,230,.85);transform:translateY(-50%) rotate(-12deg);animation:stp .22s ease-in both}
+@keyframes stp{from{transform:translateY(-50%) rotate(-12deg) scale(3);opacity:0}}
+#pz .tri .rc.gone1{opacity:.5}
+#pz .pzs.cave{background:linear-gradient(#1c1a2e,#3a2230 60%,#7a2410)}
+#pz .lava{position:absolute;left:0;right:0;bottom:0;height:13%;background:radial-gradient(60px 26px at 50% 0,#ffd23f 60%,transparent 62%) 0 -10px/90px 40px repeat-x,linear-gradient(#ff7a2a,#b3200f);animation:lav 2.4s linear infinite}
+@keyframes lav{to{background-position:90px -10px,0 0}}
+#pz .stn2 .rc{background:linear-gradient(#8a7f8f,#5d5364);border-color:#b9aebf}
+#pz .bln{position:absolute;left:50%;bottom:55%;width:92px;margin-left:-46px;z-index:2;animation:pop .3s both}
+#pz .bln img{width:100%}
+#pz .stn2 .rc.gone1{opacity:1;transition:transform 1.3s .25s cubic-bezier(.5,0,.8,.4);transform:translateY(-110vh);background:none;border-color:transparent;z-index:3}
+#pz .sky .pzm{position:absolute;bottom:13%;left:0;right:0;margin:0}
+#pz .ink .pzm b{font:800 26px/1.4 var(--mn);color:#a3200f;text-shadow:none}
+#pz .stn.l2 b{line-height:1.15}
+#pz .du{position:absolute;inset:0;display:flex;flex-direction:column}
+#pz .da{height:50%;transition:height .5s cubic-bezier(.4,0,.2,1);background:repeating-linear-gradient(100deg,#c92f1c 0 22px,#d9432f 22px 44px);overflow:hidden;display:grid;place-items:center;border-bottom:6px solid #fff;box-sizing:border-box}
+#pz .db{flex:1;min-height:0;background:repeating-linear-gradient(80deg,#1f478f 0 22px,#2b5aad 22px 44px);overflow:hidden;display:grid;place-items:center}
+#pz .da>div,#pz .db>div{display:flex;align-items:center;gap:6px;justify-content:center;width:100vw}
+#pz .du img{width:calc(var(--u)*.32)}
+#pz .du b{font:800 calc(var(--u)*.19*var(--f))/1.1 var(--mn);text-shadow:0 4px 0 rgba(0,0,0,.45);white-space:nowrap}
+#pz .dut{position:absolute;bottom:5%;left:0;right:0;text-align:center;margin:0;font:400 18px/1.4 "Dela Gothic One",sans-serif;text-shadow:0 2px 0 #000,0 0 8px #000}
+#pz .dui{text-align:center;animation:slm .25s}
+#pz .dui small{display:block;font:800 22px/1.5 var(--mn);color:#ffe27a}
+#pz .dui b{font:800 calc(var(--u)*.22)/1.2 var(--mn);white-space:nowrap}
+#pz .sw2{display:grid;gap:26px;width:min(90vw,440px)}
+#pz .sw2 b{display:grid;place-items:center;height:128px;border-radius:18px;background:#200d0f;color:#6d564c;border:3px solid #5a3226;font:800 calc(var(--u)*.25*var(--f))/1 var(--mn);white-space:nowrap}
+#pz .sw2 b.on{background:radial-gradient(#fffbe9,#ffd76a);color:#24140a;border-color:#fff;box-shadow:0 0 40px #ffd76a}
+#pz .pzs.chc{background:radial-gradient(circle at 50% 40%,#a8321c,#1d0608 80%)}
+#pz .chw{text-align:center;width:94vw}
+#pz .chw small{font:800 21px/1.4 var(--mn);color:#ffe27a}
+#pz .cht{display:block;font:800 calc(var(--u)*.2)/1.1 var(--mn);text-shadow:0 0 22px #ff4a22,0 4px 0 #7d1208;animation:slm .3s}
+#pz .chw p{font-size:17px;font-weight:700;margin:14px 0}
+#pz .chw strong{font-size:24px}
+#pz .chw .psh{margin:4px auto 12px}
+#pz .chw .psh b{line-height:1.25}
+#pz .chw .chp{color:#ffe27a;margin:18px 0 0}
+#pz .drm.d3{grid-template-columns:1fr 1fr 1fr}
+#pz .pzl.zfl{background:radial-gradient(circle,#fff0bd,#e0a52a 80%)}
+#pz .che{position:relative;text-align:center;animation:slm .25s;padding:0 10px}
+#pz .che img{width:calc(var(--u)*.55)}
+#pz .che b{display:block;font:800 calc(var(--u)*.105)/1.3 var(--mn);white-space:nowrap}
+#pz .che p{font-weight:700;font-size:18px;margin:8px 0 0}
+#pz .che.ok{color:#5a1408;text-shadow:0 0 14px #fff}
+#pz .che.ok b{font-size:calc(var(--u)*.118)}
+#pz .pzl{z-index:6}
+#pz .pzm.hot b{line-height:1.25;white-space:nowrap}
+#pz .wok{display:table;margin:8px auto 4px;background:#fff;color:#a3200f;font-weight:700;font-size:15px;border-radius:999px;padding:6px 14px}
+#pz .tm.psu{animation:psu 1.3s ease-in both!important}
+@keyframes psu{30%{transform:translate(30px,-20px) scale(.8)}60%{transform:translate(-40px,20px) scale(.5) rotate(200deg)}to{transform:translate(20px,120px) scale(.12) rotate(700deg)}}
+#pz .pzm.hot b{font-size:min(32px,calc(92vw/var(--l)))}
+#pz .pzm.rea b{font-size:min(calc(var(--u)*.17),calc(var(--u)*.9/var(--l)));white-space:nowrap}
+#pz .pzs:has(#cnt){padding-top:calc(138px + env(safe-area-inset-top))}
+@media(max-height:640px){#pz .jdg{display:none}
+#pz .pzs:has(#cnt){padding-top:132px;padding-bottom:4px}
+#pz .pzs:has(#cnt) .pzm{margin-top:0;min-height:54px}
+#pz .pzs:has(#cnt) .pzm.hot b{font-size:min(23px,calc(92vw/var(--l)))}
+#pz .tzs{gap:12px 9px}
+#pz .pzs.ink .pzm{position:absolute;bottom:8px;left:0;right:0;z-index:5;text-shadow:0 0 6px #f8f1e0}
+#pz .chw .psh{width:calc(var(--u)*.4)!important;height:calc(var(--u)*.4)!important}
+#pz .jdg img{width:62px}
+#pz .jdg span{margin-bottom:16px}
+#pz .sw2 b{height:100px}
+}
+@media(max-width:350px){.rle>b{font-size:14px}
+.rle .chs button{padding:0 10px}
+}
 </style>
 </head>
 <body>
@@ -3730,16 +3818,17 @@ function hrPop(t,i,tag){let p=$('#hrpop');if(!p){p=document.createElement('div')
 setTimeout(()=>{['good','ok','hakushu','yatta','kanpai','kozeni','memo'].forEach(n=>{new Image().src=hrSrc(n)})},2500);
 
 /* ==================================================================
-   はりますルーレット：16種類の演出から、毎回ちがうものがランダムで流れる
-   当たる人は、始める前に同じ確率で全員ぶん決めてある（演出は結果に関係しない）
+   はりますルーレット：1人ずつ「セーフ！」で抜けていく、生き残り式。
+   選ばれた人は、最後に1回だけ「逃げ切りチャンス」で勝負できる（3回に1回、成功。成功したら残りの人で引き直し）
+   だれが選ばれるか・逃げ切れるかは、始める前に決めてある。だれでも同じ確率になる
    ================================================================== */
 const RLC=[['おごる',['ぜんぶおごる人','2軒目をおごる人','デザートをおごる人','次の1杯をおごる人','タクシー代を出す人','コンビニアイスをおごる人']],
  ['ばつゲーム',['モノマネする人','一発ギャグをする人','恋バナをする人','すべらない話をする人','変顔で写真をとる人','はずかしい話をする人']],
  ['役目',['王さま（命令できる人）','乾杯のあいさつ','しめのあいさつ','カメラ係','注文係','2軒目を決める人','次の幹事']],
  ['ごほうび',['最後の1品を食べる人','好きなものをたのめる人','きょう払わなくていい人','みんなにほめられる人']]];
 const RLW=[{i:['からっぽ','えーん'],t:'ゴチになります！！'},{i:['こあくま','おにさん'],t:'さあ、どうぞ！！'},{i:['おうさま','大将'],t:'たのんだよ！！'},{i:['てんし','おひめさま'],t:'おめでとう！！'},{i:['きんぴかはります','だいえんかい','にじのはります'],t:'決定！！'}];
-let RL={mode:'pick',tp:'',n:1,tm:2,off:new Set(),ex:[],day:'',fast:false,snd:true,idea:false,seen:[],rare:[]};try{const v=JSON.parse(localStorage.getItem('harikan-rl')||'{}');RL.fast=!!v.fast;RL.snd=v.s2!==0;RL.seen=Array.isArray(v.seen)?v.seen:[];RL.rare=Array.isArray(v.rare)?v.rare:[];RL.force=v.force;RL.fr=v.fr}catch(_){}
-const rlSave=()=>{try{localStorage.setItem('harikan-rl',JSON.stringify({fast:RL.fast,s2:RL.snd?1:0,seen:RL.seen,rare:RL.rare}))}catch(_){}};
+let RL={mode:'pick',tp:'',n:1,tm:2,off:new Set(),ex:[],day:'',fast:false,snd:true,idea:false,seen:[],rare:[],esc:true};try{const v=JSON.parse(localStorage.getItem('harikan-rl')||'{}');RL.fast=!!v.fast;RL.snd=v.s2!==0;RL.seen=Array.isArray(v.seen)?v.seen:[];RL.esc=v.esc!==0;for(const k of['fz','tw','dl','wy','cx'])RL[k]=v[k];RL.rare=Array.isArray(v.rare)?v.rare:[];RL.force=v.force;RL.fr=v.fr}catch(_){}
+const rlSave=()=>{try{localStorage.setItem('harikan-rl',JSON.stringify({fast:RL.fast,s2:RL.snd?1:0,seen:RL.seen,rare:RL.rare,esc:RL.esc?1:0}))}catch(_){}};
 const rlRand=n=>{const u=new Uint32Array(1);const m=Math.floor(4294967296/n)*n;do crypto.getRandomValues(u);while(u[0]>=m);return u[0]%n},rlMix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rlRand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},rlOne=a=>a[rlRand(a.length)];
 const rlAll=()=>[...dayPeople(day()).map(p=>p.name),...RL.ex],rlOn=()=>rlAll().filter((n,i)=>!RL.off.has(i));
 const rlCat=tp=>{const i=RLC.findIndex(c=>c[1].includes(tp));return i>=0?i:/おご|払|出す/.test(tp)?0:4};
@@ -3752,11 +3841,12 @@ function showRoulette(){const d=day();if(RL.day!==d.id){RL.day=d.id;RL.off=new S
       <div class="rlq"><input id="rl-my" value="${esc(RL.tp)}" placeholder="なにをする人？（書かなくてもOK）" aria-label="なにをする人？" maxlength="24" autocomplete="off"><button type="button" class="linkb" id="rl-idea" aria-expanded="${RL.idea}">${RL.idea?'とじる':'こんなのもあるよ'}</button></div>
       ${RL.idea?`<div class="rli">${RLC.map(c=>`<b>${c[0]}</b><div class="chs" data-k="tp">${c[1].map(x=>`<button type="button" data-v="${x}" class="${x===RL.tp?'on':''}">${x}</button>`).join('')}</div>`).join('')}</div>`:''}`:RL.mode==='team'?`<b class="rll">いくつに分ける？</b>${seg('tm',[2,3,4].filter(x=>x<=Math.max(2,on.length)).map(x=>[x,x+'チーム']),RL.tm)}`:'<p class="rlp">歌う順・話す順・くじを引く順などに</p>'}
       <b class="rll">まわす人（${on.length}人）<small>押すと外せるよ</small></b><div class="chs rlpp" data-k="who">${A.map((n,i)=>`<button type="button" data-v="${i}" class="${RL.off.has(i)?'':'on'}" aria-pressed="${!RL.off.has(i)}">${esc(n)}</button>`).join('')}<button type="button" data-v="add">＋ 足す</button></div>
+      ${RL.mode==='pick'?`<div class="rle"><b>逃げ切りチャンス<small>${rlCat(RL.tp.trim())===3?'ごほうびのときは、なしだよ':'選ばれた人が、1回だけ勝負できる'}</small></b>${seg('esc',[[1,'あり'],[0,'なし']],RL.esc&&rlCat(RL.tp.trim())!==3?1:0)}</div>`:''}
       <div class="rlo"><div><b class="rll">演出</b>${seg('fast',[[0,'じっくり'],[1,'サクッと']],RL.fast?1:0)}</div><div><b class="rll">音</b>${seg('snd',[[1,'あり'],[0,'なし']],RL.snd?1:0)}</div></div>`;
     $('#rl-go').disabled=on.length<2;$('#rl-go').textContent=on.length<2?'2人以上でまわせるよ':'運命を、まわす！'};dr();
   $('#rl-b').onclick=async e=>{if(e.target.closest('#rl-idea')){RL.idea=!RL.idea;dr();return}const b=e.target.closest('[data-v]');if(!b)return;const k=b.parentElement.dataset.k,v=b.dataset.v;
-    if(k==='mode')RL.mode=v;else if(k==='tp'){RL.tp=v;RL.idea=false}else if(k==='n')RL.n+=+v;else if(k==='tm')RL.tm=+v;else if(k==='fast'){RL.fast=v==='1';rlSave()}else if(k==='snd'){RL.snd=v==='1';rlSave();if(RL.snd)rlSnd('kyuin')}else if(k==='who'){if(v==='add'){const n=await askText('だれを足す？（このルーレットだけ）','例：店長');if(n&&n.trim())RL.ex.push(n.trim().slice(0,16));showRoulette();return}const i=+v;RL.off.has(i)?RL.off.delete(i):RL.off.add(i)}dr()};
-  $('#rl-b').addEventListener('input',e=>{if(e.target.id==='rl-my')RL.tp=e.target.value});
+    if(k==='mode')RL.mode=v;else if(k==='tp'){RL.tp=v;RL.idea=false}else if(k==='n')RL.n+=+v;else if(k==='tm')RL.tm=+v;else if(k==='fast'){RL.fast=v==='1';rlSave()}else if(k==='esc'){if(rlCat(RL.tp.trim())===3)return;RL.esc=v==='1';rlSave()}else if(k==='snd'){RL.snd=v==='1';rlSave();if(RL.snd)rlSnd('kyuin')}else if(k==='who'){if(v==='add'){const n=await askText('だれを足す？（このルーレットだけ）','例：店長');if(n&&n.trim())RL.ex.push(n.trim().slice(0,16));showRoulette();return}const i=+v;RL.off.has(i)?RL.off.delete(i):RL.off.add(i)}dr()};
+  $('#rl-b').addEventListener('input',e=>{if(e.target.id==='rl-my'){const a=rlCat(RL.tp.trim())===3;RL.tp=e.target.value;if(a!==(rlCat(RL.tp.trim())===3)){const p=e.target.selectionStart;dr();const i=$('#rl-my');i.focus();i.setSelectionRange(p,p)}}});
   $('#rl-go').onclick=()=>{if(rlOn().length>1)rlStart()}}
 
 /* ---- 音（その場で作る。ファイルは使わない）。とばす・閉じるで、すぐ止まる ---- */
@@ -3768,7 +3858,7 @@ function rlSnd(k,x){if(!RL.snd)return;try{rlAC=rlAC||new(window.AudioContext||wi
   const t=c.currentTime+.005,env=(at,len,v,a)=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t+at);g.gain.exponentialRampToValueAtTime(v,t+at+(a||.004));g.gain.exponentialRampToValueAtTime(.0001,t+at+len);g.connect(rlOut);return g},
   o=(f,at,len,type,v,f2,a)=>{const s=c.createOscillator();s.type=type||'square';s.frequency.setValueAtTime(f,t+at);if(f2)s.frequency.exponentialRampToValueAtTime(f2,t+at+len);s.connect(env(at,len,v||.05,a));s.start(t+at);s.stop(t+at+len+.02)},
   nz=(at,len,v,f,f2,q,a)=>{const s=c.createBufferSource(),b=c.createBiquadFilter();s.buffer=rlNz;s.loop=true;b.type='bandpass';b.Q.value=q||1;b.frequency.setValueAtTime(f,t+at);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+at+len);s.connect(b);b.connect(env(at,len,v,a));s.start(t+at);s.stop(t+at+len+.02)};
-  const S={tick:()=>o(880,0,.04,'square',.025),stop:()=>{o(160,0,.16,'triangle',.24,70);o(620,0,.06,'square',.04)},slam:()=>{o(90,0,.55,'sawtooth',.13,40);nz(0,.3,.18,400,90)},
+  const S={safe:()=>[[784,0],[988,.07],[1319,.14]].forEach(([f,a])=>o(f,a,.28,'triangle',.13)),warn:()=>[0,.17,.34].forEach(a=>o(980,a,.13,'square',.06,760)),tick:()=>o(880,0,.04,'square',.025),stop:()=>{o(160,0,.16,'triangle',.24,70);o(620,0,.06,'square',.04)},slam:()=>{o(90,0,.55,'sawtooth',.13,40);nz(0,.3,.18,400,90)},
    alarm:()=>[0,.5,1].forEach(a=>{o(520,a,.24,'square',.045,700);o(700,a+.24,.24,'square',.045,520)}),reach:()=>[392,523,659,784].forEach((f,i)=>o(f,i*.08,.3,'square',.05)),
    swarm:()=>{for(let i=0;i<14;i++)o(400+i*70,i*.07,.12,'triangle',.07)},push:()=>o(1200,0,.18,'square',.06,300),dark:()=>o(70,0,1.2,'sine',.22,45),
    /* キュイン！ */
@@ -3786,22 +3876,28 @@ const rlBuzz=p=>{try{navigator.vibrate&&!hrCalm()&&navigator.vibrate(p)}catch(_)
 let rlT=null,rlBag={l:[],s:[]},rlPrev='';
 function rlClose(){if(rlT)rlT.dead=true;rlT=null;rlHush();const p=$('#pz');if(p)p.remove();document.querySelectorAll('.hrb').forEach(e=>e.remove());navSync()}
 async function rlStart(){if($('#pz'))return;const T=rlT={dead:false,skip:hrCalm(),fast:RL.fast},v=document.createElement('div');v.id='pz';v.setAttribute('role','dialog');v.setAttribute('aria-label','はりますルーレット');v.innerHTML='<div class="pzs" id="pzs"></div><button type="button" class="pzk pzv" id="pzv"></button><button type="button" class="pzk" id="pzk">とばす ▶▶</button>';document.body.appendChild(v);navSync();
-  const mu=()=>{$('#pzv').textContent=RL.snd?'音 あり':'音 なし'};mu();$('#pzv').onclick=()=>{RL.snd=!RL.snd;if(!RL.snd)rlHush();rlSave();mu()};$('#pzk').onclick=()=>{T.skip=true;rlHush();if(T.wake)T.wake()};
-  const pool=rlOn();let run,end;
-  if(RL.mode==='team'){const a=rlMix(pool);run=()=>rlTeam(T,a);end=()=>rlTeamEnd(T,a)}
-  else if(RL.mode==='order'){const a=rlMix(pool);run=()=>rlOrder(T,a);end=()=>rlOrderEnd(T,a)}
+  const mu=()=>{$('#pzv').textContent=RL.snd?'音 あり':'音 なし'};mu();$('#pzv').onclick=()=>{RL.snd=!RL.snd;if(!RL.snd)rlHush();rlSave();mu()};$('#pzk').onclick=()=>{const t=rlT;if(!t)return;t.skip=true;rlHush();if(t.wake)t.wake()};
+  const pool=rlOn();let run,end,ph=[];
+  if(RL.mode==='team'){const a=rlMix(pool);run=t=>rlTeam(t,a);end=()=>rlTeamEnd(T,a)}
+  else if(RL.mode==='order'){const a=rlMix(pool);run=t=>rlOrder(t,a);end=()=>rlOrderEnd(T,a)}
   else{const n=Math.min(RL.n,pool.length-1),win=new Set(rlMix(pool.map((_,i)=>i)).slice(0,n)),P=rlMix(pool.map((n,i)=>({n,w:win.has(i)}))),tp=RL.tp.trim(),k=T.fast?'s':'l',src=T.fast?RLS_:RLL;
     if(!rlBag[k].length){rlBag[k]=rlMix(Object.keys(src));if(rlBag[k].length>1&&rlBag[k][rlBag[k].length-1]===rlPrev)rlBag[k].unshift(rlBag[k].pop())}
     const id=src[RL.force]?RL.force:rlBag[k].pop();rlPrev=id;const G={P,W:P.filter(p=>p.w),L:P.filter(p=>!p.w),tp,c:rlCat(tp),n,head:tp||(n>1?`選ばれる${n}人は、だれだ`:'選ばれるのは、だれだ'),id,name:src[id][0],skin:src[id][1]};
-    run=async()=>{if(RL.fr||rlRand(100)<(T.fast?6:11))await rlRare(T,G);await src[id][2](T,G)};end=()=>rlWin(T,G)}
-  try{if(!T.skip)await run()}catch(e){if(e==='stop')return;if(e!=='skip')console.error(e)}if(!T.dead)end()}
-const rlSleep=(T,ms)=>new Promise((ok,ng)=>{const fin=()=>{clearTimeout(id);T.wake=null;T.dead?ng('stop'):T.skip?ng('skip'):ok()};const id=setTimeout(fin,ms);T.wake=fin;if(T.dead||T.skip)fin()});
+    G.safe=G.c===3?'ざんねん…':'セーフ！';
+    /* 逃げ切りチャンス：選ばれた中の1人が勝負。成功（3回に1回）なら、選ばれていない人から同じ確率で1人を引き直す */
+    if(RL.esc&&G.c!==3){const ch=rlOne(G.W),ok=RL.fz?RL.fz===1:rlRand(3)===0,rp=rlOne(G.L);G.ch={p:ch,ok,rp,W:ok?G.W.map(x=>x===ch?rp:x):G.W}}
+    ph=[async t=>{if(RL.fr||rlRand(100)<(t.fast?6:11))await rlRare(t,G);await src[id][2](t,G)}];if(G.ch)ph.push(t=>rlChance(t,G));end=()=>{if(G.ch)G.W=G.ch.W;rlWin(T,G)}}
+  if(run)ph=[run];
+  /* 場面ごとに進める。「とばす」は、その場面だけをとばす */
+  for(const f of ph){if(T.skip&&hrCalm())break;const t=rlT={dead:false,skip:false,fast:RL.fast};try{await f(t)}catch(e){if(e==='stop'||t.dead)return;if(e!=='skip')console.error(e)}if(t.dead)return;t.skip=true}
+  if($('#pz'))end()}
+const rlSleep=(T,ms)=>new Promise((ok,ng)=>{const fin=()=>{clearTimeout(id);T.wake=null;T.dead?ng('stop'):T.skip?ng('skip'):ok()};const id=setTimeout(fin,ms>9e3||T.fast?ms:ms*.74);T.wake=fin;if(T.dead||T.skip)fin()});
 const rlPut=(h,cls)=>{const s=$('#pzs');s.className='pzs '+(cls||'');s.innerHTML=h;return s},rlShake=()=>{const p=$('#pz');if(p){p.classList.remove('quake');void p.offsetWidth;p.classList.add('quake')}};
 const rlFit=t=>{const n=[...t].reduce((q,c)=>q+(c.charCodeAt(0)<256?.6:1),0);return n<=3?1:n<=4?.76:n<=5?.62:n<=6?.52:n<=7?.44:n<=8?.385:n<=10?.31:n<=13?.24:n<=16?.195:.13};
 /* 長い名前は2行にして、小さくしすぎない */
 const rlTwo=t=>{const a=[...t];if(a.length<7)return[esc(t),rlFit(t),''];const m=Math.ceil(a.length/2);return[esc(a.slice(0,m).join(''))+'<br>'+esc(a.slice(m).join('')),rlFit(a.slice(0,m).join('')),'l2']};
 const rlIm=(n,c)=>`<img src="${zSrc(wId(n))}" alt=""${c?` class="${c}"`:''}>`,rlHd=G=>`<div class="pzt">${esc(G.head)}${G.tp&&G.n>1?`<small>${G.n}人</small>`:''}</div>`;
-const rlMsg=(t,c)=>{const m=$('#pzm');if(m){m.className='pzm '+(c||'');m.innerHTML=t?`<b>${t}</b>`:''}};
+const rlMsg=(t,c)=>{const m=$('#pzm');if(m){m.className='pzm '+(c||'');m.innerHTML=t?`<b style="--l:${Math.max(...t.split('<br>').map(x=>[...x].length))}">${t}</b>`:''}};
 const rlLayer=(h,c)=>{const l=$('#pzl');if(l){l.className='pzl '+(c||'');l.innerHTML=h}};
 const RLM='<div class="pzm" id="pzm" aria-live="polite"></div><div class="pzl" id="pzl"></div>';
 /* 白く光る（強い点滅にはしない） */
@@ -3824,14 +3920,10 @@ class Drum{constructor(el,items,img,two){this.el=el;this.two=two;this.it=items;t
   draw(){const n=this.it.length,k=Math.floor(this.p),H=this.H,mid=(this.EH-H)/2;this.sp.forEach((s,j)=>{const q=k-1+j,x=this.it[((q%n)+n)%n];if(s._x!==x){s._x=x;if(this.img)s.innerHTML=`<img src="${zSrc(wId(x))}" alt="">`;else{const[h,f,k]=this.two?rlTwo(x):[esc(x),rlFit(x),''];s.innerHTML=h;s.className=k;s.style.setProperty('--f',f)}}s.style.height=H+'px';s.style.transform=`translateY(${(q-this.p)*-H+mid}px)`});this.el.classList.toggle('fast',Math.abs(this.v)>9);if(k!==this.last){this.last=k;if(this.snd&&this.v<14)rlSnd('tick')}}
   spin(T,v){this.v=v;this.on=true;let t0=performance.now();const f=t=>{if(!this.on||T.dead||T.skip)return;this.p+=this.v*Math.min(.05,(t-t0)/1000);t0=t;this.draw();requestAnimationFrame(f)};requestAnimationFrame(f)}
   /* i番に、ぴったり止める */
-  stop(T,i,ms,turns){this.on=false;const n=this.it.length,a=this.p;let b=Math.ceil(a)+turns*n;while(((b%n)+n)%n!==i)b++;const D=b-a;return new Promise((ok,ng)=>{const t0=performance.now();const f=t=>{if(T.dead||T.skip)return ng(T.dead?'stop':'skip');const u=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-u,3.2);const np=a+D*e;this.v=(np-this.p)*60;this.p=np;if(u>=1){this.p=((b%n)+n)%n;this.v=0}this.draw();u<1?requestAnimationFrame(f):ok()};requestAnimationFrame(f)})}}
+  stop(T,i,ms,turns){this.on=false;const n=this.it.length,a=this.p;let b=Math.ceil(a)+turns*n;while(((b%n)+n)%n!==i)b++;const D=b-a;if(!T.fast)ms*=.8;return new Promise((ok,ng)=>{const t0=performance.now();const f=t=>{if(T.dead||T.skip)return ng(T.dead?'stop':'skip');const u=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-u,3.2);const np=a+D*e;this.v=(np-this.p)*60;this.p=np;if(u>=1){this.p=((b%n)+n)%n;this.v=0}this.draw();u<1?requestAnimationFrame(f):ok()};requestAnimationFrame(f)})}}
 
-/* 3つのドラム：左右がはります、まんなかが名前。選ぶ人数ぶん、名前の窓が一度にまわる */
+/* ドラムの絵柄 */
 const RLSY=['かんぱい','だいすき','ばんざい','どや顔','カラオケ','もぐもぐ','サンタ','プリン'];
-function rlStage(T,G,skin){const n=G.n,co=n<=3?1:n<=12?2:3,rw=Math.ceil(n/co),H=n===1?168:n===2?104:n===3?82:Math.max(40,Math.floor(300/rw));
-  rlPut(`<div class="hz"></div>${rlHd(G)}<div class="drm" style="--co:${co}"><div class="ds" id="d0"></div><div class="dnn" style="--hh:${H}px">${G.W.map(()=>'<div class="dn"></div>').join('')}</div><div class="ds" id="d2"></div></div><div class="pzm" id="pzm" aria-live="polite"></div><div class="aud" aria-hidden="true">${['ふつうのはります','わーい','どや顔','ばんざい','はくしゅ'].map((n,i)=>`<img src="${zSrc(wId(n))}" alt="" style="animation-delay:-${i*.23}s">`).join('')}</div><div class="hz b"></div><div class="pzl" id="pzl"></div>`,'stg '+(skin||''));
-  const S=rlMix(RLSY),nm=G.P.map(p=>p.n),R={S,L:new Drum($('#d0'),S,true),R:new Drum($('#d2'),S,true),N:[...document.querySelectorAll('#pz .dn')].map(e=>new Drum(e,nm,false,co>1)),idx:G.W.map(w=>G.P.indexOf(w)),go(){R.L.spin(T,17);R.R.spin(T,19);R.N.forEach((d,i)=>d.spin(T,20+i%3))}};R.N[0].snd=true;return R}
-const rlStops=(T,R,ms,turn,to)=>Promise.all(R.N.map(async(d,i)=>{await d.stop(T,(to||R.idx)[i],ms+i*Math.min(260,1400/R.N.length),turn);rlSnd('stop')}));
 /* ---- 予告いろいろ ---- */
 const rlCut=(im,t,c)=>{rlLayer(`<div class="cut ${c||''}"><div class="cu1">${rlIm(im)}</div><p>${t}</p></div>`,'dim');rlSnd('slam');rlShake()};
 const RLY={
@@ -3841,94 +3933,128 @@ const RLY={
  async cut3(T){for(const[a,b,c]of[['むすっ','まさか','b'],['びっくり','そんな','v'],['どや顔','くるぞ！！','g']]){rlCut(a,b,c);await rlSleep(T,560)}await rlSleep(T,500)},
  async dark(T){rlLayer('<p>………しーん………</p>','blk2');rlSnd('dark');await rlSleep(T,1400)},
  async doki(T){rlLayer(`<div class="dok">${rlIm('ひえっ')}</div>`,'dim');for(let i=0;i<3;i++){rlSnd('doki');rlBuzz([40,120,60]);await rlSleep(T,820-i*130)}},
- async serif(T){const A=rlMix(['だれだろうね','ごはん、おいしかった？','心の準備はいい？','目をそらした人、いる？','もう、にげられない']);for(const[i,c]of['','red','gold'].slice(0,2+rlRand(2)).entries()){rlLayer(`<div class="srf ${c}">${rlIm(['やあ','かんがえ中','きんぴかはります'][i])}<p>「${A[i]}」</p></div>`,'dim');rlSnd(i===2?'kyuin':'up',i===2?1:i);await rlSleep(T,980)}},
- async tama(T){rlLayer('<div class="tm sm" id="tmx"></div>','dim');const n=2+rlRand(4);for(let i=0;i<=n;i++){const b=$('#tmx');b.className='tm sm c'+i;b.innerHTML=rlIm(['ふつうのはります','そらいろ','はっぱのせ','おにさん','きんぴかはります','にじのはります'][i]);rlSnd('up',i);await rlSleep(T,430)}await rlSleep(T,350)},
+ async serif(T,G){const A=rlMix(['だれだろうね','ごはん、おいしかった？','心の準備はいい？','目をそらした人、いる？','もう、にげられない']);for(const[i,c]of['','red','gold'].slice(0,G.ok?2+rlRand(2):1+rlRand(2)).entries()){rlLayer(`<div class="srf ${c}">${rlIm(['やあ','かんがえ中','きんぴかはります'][i])}<p>「${A[i]}」</p></div>`,'dim');rlSnd('up',i+1);await rlSleep(T,980)}},
+ async tama(T,G){rlLayer('<div class="tm sm" id="tmx"></div>','dim');const n=G.ok?3+rlRand(3):1+rlRand(3);for(let i=0;i<=n;i++){const b=$('#tmx');b.className='tm sm c'+i;b.innerHTML=rlIm(['ふつうのはります','そらいろ','はっぱのせ','おにさん','きんぴかはります','にじのはります'][i]);rlSnd('up',i);await rlSleep(T,430)}await rlSleep(T,350)},
  async kokoro(T){const A=rlOne([['えらばれたくない','でも、ちょっと気になる','……よし、こい'],['さいふが、ふるえている','ひざも、ふるえている','でも、ごはんは、おいしかった'],['目を、あわせるな','いきを、とめろ','……いま、こっちを見た']]);rlLayer('<div class="kkr" id="kk"></div>','blk2');for(const x of A){$('#kk').insertAdjacentHTML('beforeend',`<b>${x}</b>`);rlSnd('doki');await rlSleep(T,900)}await rlSleep(T,250)},
  async yaku(T){rlLayer(`<div class="yak">${rlIm('はりますタワー')}</div>`,'');rlSnd('whoosh');await rlSleep(T,430);rlShake();rlSnd('slam');rlBuzz(120);await rlSleep(T,1150)}};
 /* レアはります：10回に1回くらい、だれかが割りこんでくる */
 const RLR=[['r1','長老はります',['わしも昔は、よくおごったものじゃ','若いの、運命からは逃げきれんぞ','ほっほっほ。わしは、もう知っておる']],['r2','さとりはります',['おごるも、おごられるも、また縁','くじは、心をうつす鏡','…お茶が、おいしい']],['r3','かげはります',['……うしろ、見た？','こたえは、さいしょから決まっている','きみの名前、もう知ってるよ']]];
 async function rlRare(T,G){const i=RL.fr?RL.fr-1:rlRand(3),[k,n,w]=RLR[i],nw=!RL.rare.includes(k);rlPut('<p class="qt">………だれか、来る</p>','blk');rlSnd('doki');await rlSleep(T,T.fast?700:1300);
-  if(nw){RL.rare.push(k);rlSave()}G.rare=n;rlPut(`<div class="rrg"></div><div class="rrx"><span>レア${nw?'・はじめまして！':''}</span><img src="${zSrc(0).replace('001',k)}" alt=""><b>${n}</b><p>「${rlOne(w)}」</p></div>`,'rar '+k);rlSnd('hit');rlKyuin(3);rlShake();await rlSleep(T,T.fast?1900:3300)}
+  if(nw){RL.rare.push(k);rlSave()}G.rare=n;rlPut(`<div class="rrg"></div><div class="rrx"><span>レア${nw?'・はじめまして！':''}</span><img src="${zSrc(0).replace('001',k)}" alt=""><b>${n}</b><p>「${rlOne(w)}」</p></div>`,'rar '+k);rlSnd('hit');rlGlow('rb');rlShake();await rlSleep(T,T.fast?1900:3000)}
 /* 「押せ！」ボタン。押さなくても進む */
-async function rlPush(T,t){rlLayer(`<button type="button" class="psh" id="psh"><b>${t||'押せ！！'}</b></button><div class="gau"><i></i></div>`,'dim');const b=$('#psh');b.onclick=()=>{if(T.wake)T.wake()};b.focus({preventScroll:true});await rlSleep(T,3500);rlSnd('push');rlBuzz(60);rlLayer('');rlShake()}
-/* 裏切り：当たっていない人で止まった、と見せる */
-const rlFake=G=>G.L.length&&rlRand(100)<55?rlOne(G.L):null;
-const rlTwist=()=>rlOne([['と、みせかけて'],['…なーんてね'],['ざんねん、ちがう'],['まだ、おわらない']])[0];
+async function rlPush(T,t){rlLayer(`<button type="button" class="psh" id="psh"><b>${t||'押せ！！'}</b></button><div class="gau"><i></i></div>`,'dim');const b=$('#psh');b.onclick=()=>{if(T.wake)T.wake()};b.focus({preventScroll:true});await rlSleep(T,2800);rlSnd('push');rlBuzz(60);rlLayer('');rlShake()}
 
-/* ===== じっくり（15〜20秒） ===== */
+/* ---- 名前ごとの見せ方 ---- */
+const rlLeft=(G,n)=>{const c=$('#cnt');if(c)c.innerHTML=`残り <b>${n}</b>人`},rlHdS=G=>`<div class="pzt">${esc(G.head)}<small id="cnt">残り <b>${G.P.length}</b>人</small></div>`;
+/* 「〇〇さん、あぶない！」 */
+async function rlDanger(T,G,S,p){const q=S.el(p);q.classList.add('dg');rlSnd('doki');rlBuzz([40,120,40]);const[a,b]=rlOne(G.c===3?[['どや顔','くるか！？'],['グラサン','本命、登場？']]:[['こあくま','あぶない！！'],['ひえっ','まさか…？'],['めいたんてい','あやしいぞ'],['グラサン','くるか！？'],['むすっ','目が合った']]);
+  rlLayer(`<div class="cut ${rlOne(['','k','v','b'])}"><div class="cu1">${rlIm(a)}</div><p style="font-size:calc(var(--u)*${(.2*rlFit(p.n)+.02).toFixed(3)})">${esc(p.n)}さん</p><p>${b}</p></div>`,'dim');rlSnd('slam');rlShake();await rlSleep(T,1050);rlLayer('');rlSnd('doki');await rlSleep(T,300);q.classList.remove('dg')}
+/* 1人ずつ抜けていく。どの舞台でも、進み方は同じ */
+async function rlSurvive(T,G,S){await S.open(T);const L=rlMix(G.L),fk=L.pop(),w=rlOne(G.W);let left=G.P.length;const tw=RL.tw||rlOne(['fake','fake','fake','back','back','double','none','none']);
+  const solo=L.splice(-3),gp=Math.ceil(L.length/2)||1;for(let i=0;i<L.length;i+=gp){const a=L.slice(i,i+gp);await S.out(T,a);left-=a.length;rlLeft(G,left);rlMsg(`${a.length>1?a.length+'人':esc(a[0].n)+'さん'}<br>${G.safe}`,'hot');rlSnd('safe');await rlSleep(T,950)}
+  let dg=0;for(const[i,p]of solo.entries()){const al=[fk,w,...solo.slice(i)];rlMsg(i===solo.length-1?'つぎは、だれだ':'');if(dg<2&&(rlRand(100)<55||(i===solo.length-1&&!dg))){dg++;await rlDanger(T,G,S,rlRand(2)?p:rlOne(al))}else await rlSleep(T,500);
+    await S.out(T,[p]);left--;rlLeft(G,left);rlMsg(`${esc(p.n)}さん<br>${G.safe}`,'hot');rlSnd('safe');await rlSleep(T,900)}
+  /* 裏切り：セーフのはずが、つれもどされる */
+  if(tw==='back'){rlMsg('');await rlSleep(T,500);await S.out(T,[w]);rlMsg(`${esc(w.n)}さん<br>${G.safe}`,'hot');rlLeft(G,left-1);rlSnd('safe');await rlSleep(T,1200);rlCut('おまわりさん','ちょっと待った！！','b');rlSnd('warn');await rlSleep(T,1200);rlLayer('');S.back(w);rlLeft(G,left);rlMsg(`${esc(w.n)}さん<br>まだ帰れない`,'hot');rlSnd('slam');rlShake();await rlSleep(T,1300)}
+  await rlSleep(T,300);await rlDuel(T,G,w,fk,tw)}
+/* 最後の一騎打ち */
+const RLD={
+ tug:async(T,G,a,b,x)=>{const[i,j]=rlMix(['やあ','わーい','ぷんぷん','どや顔','ひえっ','おーい']);rlPut(`<div class="du"><div class="da" id="da"><div>${rlIm(i)}<b style="--f:${rlFit(a.n)}">${esc(a.n)}</b></div></div><div class="db"><div>${rlIm(j)}<b style="--f:${rlFit(b.n)}">${esc(b.n)}</b></div></div></div><p class="dut" id="dut">のみこまれた方が、${G.c===3?'さようなら':'助かる'}</p><div class="pzl" id="pzl"></div>`,'dup');const d=$('#da'),w=v=>{d.style.height=v+'%'};rlSnd('slam');rlShake();await rlSleep(T,1500);
+  for(const v of[62,34,70,27,58]){w(v+rlRand(7)-3);rlSnd('whoosh');rlSnd('doki');rlBuzz(40);await rlSleep(T,640)}await rlPush(T,'みんなで');w(50);await rlSleep(T,650);const up=x===a;w(up?36:64);rlSnd('doki');await rlSleep(T,900);w(up?100:0);rlSnd('slam');rlShake();$('#dut').textContent='';await rlSleep(T,900)},
+ reel:async(T,G,a,b,x)=>{rlPut(`<div class="hz"></div><div class="pzt">最後の2人<small>${esc(G.head)}</small></div><div class="drm rch" style="--co:1"><div class="ds" id="d0"></div><div class="dnn" style="--hh:168px"><div class="dn" id="d1"></div></div><div class="ds" id="d2"></div></div>${RLM}<div class="hz b"></div>`,'stg');const S=[rlOne(RLSY)],d0=new Drum($('#d0'),S,true),d2=new Drum($('#d2'),S,true),d1=new Drum($('#d1'),[a.n,b.n],false);d1.snd=true;d1.spin(T,15);rlMsg('リーチ！！','rea');rlSnd('reach');await rlSleep(T,1500);rlMsg('');await d1.stop(T,x===a?0:1,4300,5);rlSnd('stop');rlShake();await rlSleep(T,800)},
+ swing:async(T,G,a,b,x)=>{rlPut(`<div class="pzt">最後の2人<small>${esc(G.head)}</small></div><div class="sw2"><b id="s0" style="--f:${rlFit(a.n)}">${esc(a.n)}</b><b id="s1" style="--f:${rlFit(b.n)}">${esc(b.n)}</b></div>${RLM}`,'opera');rlSnd('hit');await rlSleep(T,1000);rlMsg('どっちだ');const e=[$('#s0'),$('#s1')],k=x===a?0:1,n=12+k;rlSnd('roll',4800);for(let i=0;i<=n;i++){e[i%2].classList.add('on');e[1-i%2].classList.remove('on');rlSnd('tick');await rlSleep(T,150+i*i*4.6)}rlSnd('cym');rlShake();rlMsg('');await rlSleep(T,900)}};
+async function rlDuel(T,G,w,fk,tw){const[a,b]=rlMix([w,fk]);rlPut(`<div class="dui"><small>${G.n>1?'助かるのは、あと1人':'のこり、2人'}</small><b>一騎打ち</b></div>`,'blk');rlSnd('taiko');rlShake();await rlSleep(T,450);rlSnd('taiko');await rlSleep(T,600);
+  const fake=tw==='fake'||tw==='double';await RLD[RL.dl||rlOne(['tug','tug','reel','swing'])](T,G,a,b,fake?fk:w);
+  if(fake){/* 裏切り：結果の画面まで出しておいて、ひっくり返す */
+    rlFakeWin(G,fk,w);await rlSleep(T,2300);$('#pzs').classList.add('puc');rlSnd('puchun');await rlSleep(T,240);rlPut('','blk');await rlSleep(T,750);rlPut(`<p class="qt">${rlOne(['……と、思った？','……ほんとうに？','………あれ？','まだ、おわってないよ'])}</p>`,'blk');rlSnd('doki');await rlSleep(T,1350);
+    if(tw==='double'){await rlSlam(T,w.n,'ほんとうは',950);rlPut('<p class="qt">いや、やっぱり……</p>','blk');rlSnd('doki');await rlSleep(T,1100);await rlSlam(T,fk.n,'こっち？',900);rlPut('<p class="qt">……なわけ、ない</p>','blk');rlSnd('dark');await rlSleep(T,1200)}}
+  await rlSlam(T,w.n,G.n>1?'最後の1人は':fake?'えらばれたのは':'決まり',1250,'wh')}
+const rlFakeWin=(G,fk,w)=>{const W=RLW[G.c]||RLW[4],a=G.W.map(p=>p===w?fk:p);rlPut(`<div class="ryb"></div>${rlBits()}<div class="wbx${a.length>4?' many':''}">${G.tp?`<p class="wt">${esc(G.tp)}</p>`:''}<img class="wim" src="${zSrc(wId(rlOne(W.i)))}" alt="">${rlNames(a)}<p class="wl">${W.t}</p></div>`,'win k-std');rlSnd('win');rlBuzz([60,60,160])};
+const rlNames=a=>a.length<=4?a.map(p=>`<h2 style="--f:${rlFit(p.n)*(a.length>1?.62:1)}">${esc(p.n)}<small>さん</small></h2>`).join(''):rlGrid(a,'res');
+
+/* ===== じっくり：5つの舞台 ===== */
+const rlBoard=(G,cls,grid,o)=>{let E;return{async open(T){rlPut(`${rlHdS(G)}${rlGrid(G.P,grid)}${o.x||''}${RLM}`,cls);E=rlCells();await o.open(T,E)},el:p=>E[G.P.indexOf(p)],async out(T,a){for(const p of a)o.out(E[G.P.indexOf(p)],p);await rlSleep(T,o.t||350)},back(p){const e=E[G.P.indexOf(p)];e.classList.remove('gone1');e.querySelectorAll('.stp,.bln').forEach(x=>x.remove());e.classList.add('bk')}}};
 const RLL={
- king:['王道','',async(T,G)=>{await rlOne(RLI)(T,rlHead(G.head));const R=rlStage(T,G);if(rlRand(3)===0){rlKyuin(2);rlMsg('…いま、光った？','hot')}R.go();await rlSleep(T,900);rlMsg('');
-  const S=R.S,re=rlRand(100)<35?1:0;for(let k=0;k<re;k++){await R.L.stop(T,rlRand(S.length),600,1);rlSnd('stop');await R.R.stop(T,(Math.round(R.L.p)+1+rlRand(S.length-1))%S.length,500,1);rlSnd('stop');await rlSleep(T,250);rlMsg('もう1回！','hot');rlSnd('reach');R.L.spin(T,17);R.R.spin(T,19);await rlSleep(T,800)}
-  const ys=rlMix(Object.keys(RLY)),sym=rlRand(S.length);await RLY[ys[0]](T,G);rlLayer('');rlMsg('');
-  await R.L.stop(T,sym,600,1);rlSnd('stop');rlShake();await R.R.stop(T,sym,1400,1);rlSnd('stop');rlShake();$('#pz .drm').classList.add('rch');rlMsg('リーチ！！','rea');rlSnd('reach');await rlSleep(T,1000);
-  await RLY[ys[1]](T,G);rlLayer('');rlMsg('');await rlPush(T);
-  const N=G.P.length,tn=Math.max(1,Math.ceil(9/N)),fk=rlFake(G);if(fk){const to=R.idx.slice(),z=to.length-1;to[z]=G.P.indexOf(fk);await rlStops(T,R,3400,tn,to);rlMsg(esc(fk.n)+'さん…？');await rlSleep(T,900);rlLayer(`<p>${rlTwist()}</p>`,'blk2');rlSnd('dark');await rlSleep(T,900);rlLayer('');rlKyuin(2);rlShake();await R.N[z].stop(T,R.idx[z],420,0)}else{await rlStops(T,R,3900,tn);rlKyuin(2)}
-  rlMsg('');rlShake();await rlSleep(T,800)}],
- zen:['全回転','gold',async(T,G)=>{const R=rlStage(T,G);R.go();await rlSleep(T,1100);rlKyuin(4);rlMsg('………！？','hot');await rlSleep(T,1000);rlPut('<div class="ryb"></div><div class="ttl zn"><small>めったに見られない</small><b style="--f:1">全回転</b></div>','gold');rlSnd('hit');rlShake();await rlSleep(T,1500);
-  const Z=rlStage(T,G,'gold zz');Z.R.p=Z.L.p;Z.N[0].snd=false;rlSnd('zen');Z.L.spin(T,2.6);Z.R.spin(T,2.6);Z.N.forEach(d=>d.spin(T,3.4));rlMsg('ぜんぶ、まわる！！','hot');await rlSleep(T,2600);rlLayer(Array.from({length:22},(_,i)=>`<img src="${zSrc(wId(['ユニコーン','にじのはります','きんぴかはります','だいえんかい'][i%4]))}" alt="" style="top:${rlRand(86)}%;width:${54+i*13%46}px;animation-delay:${(i*.09).toFixed(2)}s;animation-duration:1.9s">`).join(''),'swm');await rlSleep(T,2300);rlLayer('');rlMsg('とまる…とまる…');Z.N[0].snd=true;
-  const s=rlRand(Z.S.length);await Promise.all([Z.L.stop(T,s,3000,1),Z.R.stop(T,s,3000,1),rlStops(T,Z,2500,1)]);rlKyuin(3);rlShake();await rlSleep(T,900)}],
- freeze:['フリーズ','blk',async(T,G)=>{const R=rlStage(T,G);R.go();await rlSleep(T,900);await RLY[rlOne(['step','cut','serif','kokoro'])](T,G);rlLayer('');await rlSleep(T,500);
-  $('#pzs').classList.add('puc');rlSnd('puchun');await rlSleep(T,240);rlPut('','blk');await rlSleep(T,1500);rlPut('<p class="qt">………え？</p>','blk');await rlSleep(T,1300);
-  const B=rlStage(T,G,'mono');rlSnd('dark');[B.L,B.R,...B.N].forEach(d=>d.spin(T,-3));rlMsg('時が、もどっていく');await rlSleep(T,2300);rlPut('','blk');rlSnd('doki');await rlSleep(T,700);rlSnd('doki');await rlSleep(T,700);
-  rlKyuin(4);await rlSleep(T,650);for(const w of G.W.slice(0,4)){await rlSlam(T,w.n,'',G.n>1?620:1100)}}],
- stars:['星えらび','star',async(T,G)=>{const N=G.P.length,co=N<=6?2:N<=15?3:4,rw=Math.ceil(N/co),pos=G.P.map((_,i)=>{const r=Math.floor(i/co),k=i%co,m=r===rw-1&&N%co?N%co:co;return[(k+.5)/m*100+(rlRand(9)-4)*(co>3?.4:1),18+(r+.5)/rw*64+(rlRand(5)-2)*(rw>6?.3:1)]});
-  rlPut(`${Array.from({length:70},(_,i)=>`<i class="sp" style="left:${rlRand(1000)/10}%;top:${rlRand(1000)/10}%;--d:${(i%9)*.4}s;--z:${1+i%3}px"></i>`).join('')}<p class="qt" id="sq">しずかに、空をみあげて</p>`,'sky');rlSnd('bell',0);await rlSleep(T,1900);
-  const s=$('#pzs');$('#sq').remove();s.insertAdjacentHTML('beforeend',`${rlHd(G)}<svg class="stl" id="stl" preserveAspectRatio="none" viewBox="0 0 100 100"></svg>${G.P.map((p,i)=>`<div class="stn" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--w:${88/co}vw;animation-delay:${i*Math.min(.09,1.4/N)}s"><i></i><b style="--f:${rlFit(p.n)}">${esc(p.n)}</b></div>`).join('')}<div class="spc">${rlIm('ほしぞらはります')}</div>`);
-  const E=[...document.querySelectorAll('.stn')],line=(a,b,c)=>$('#stl').insertAdjacentHTML('beforeend',`<path class="${c||''}" pathLength="1" d="M${pos[a]}L${pos[b]}"/>`);for(let i=0;i<4;i++){rlSnd('bell',i*2);await rlSleep(T,330)}await rlSleep(T,500);
-  let cur=rlRand(N);const hops=Math.min(9,N+3);for(let i=0;i<hops;i++){let nx;do nx=rlRand(N);while(nx===cur);line(cur,nx);E.forEach(e=>e.classList.remove('hi'));E[nx].classList.add('hi');rlSnd('bell',rlRand(8));cur=nx;await rlSleep(T,330+i*45)}
-  E.forEach(e=>e.classList.remove('hi'));$('#stl').innerHTML='';const fk=G.L.length?rlOne(G.L):null,out=rlMix(G.L.filter(p=>p!==fk)),gp=Math.ceil(out.length/3)||1;for(let i=0;i<out.length;i+=gp){out.slice(i,i+gp).forEach(p=>E[G.P.indexOf(p)].classList.add('dim'));rlSnd('bell',6-i/gp*2);await rlSleep(T,800)}
-  await rlSleep(T,700);if(fk){const e=E[G.P.indexOf(fk)];e.classList.add('hi');rlSnd('bell',7);await rlSleep(T,1100);e.classList.add('fall');rlSnd('whoosh');await rlSleep(T,1100)}
-  const w=G.W.map(p=>G.P.indexOf(p));w.forEach((x,i)=>{E[x].classList.add('win');if(i)line(w[i-1],x,'g')});rlSnd('hit');rlGlow();rlBuzz(120);await rlSleep(T,2000)}],
+ trial:['はります裁判','',(T,G)=>rlSurvive(T,G,rlBoard(G,'trl','tri',{x:`<div class="jdg">${rlIm('むすっ')}<span>しずかに！</span></div>`,t:420,async open(T,E){rlSnd('taiko');rlMsg('これより、開廷');await rlSleep(T,650);rlSnd('taiko');rlShake();await rlSleep(T,900)},out(e){e.insertAdjacentHTML('beforeend',`<em class="stp">${G.c===3?'落選':'無罪'}</em>`);e.classList.add('gone1');rlSnd('taiko')}}))],
+ balloon:['気球で脱出','',(T,G)=>rlSurvive(T,G,rlBoard(G,'cave','stn2',{t:620,x:'<div class="lava"></div>',async open(T){rlMsg('洞くつに、とじこめられた！');rlSnd('dark');rlShake();await rlSleep(T,1500)},out(e){e.insertAdjacentHTML('afterbegin',`<span class="bln">${rlIm('ききゅう')}</span>`);e.classList.add('gone1');rlSnd('whoosh')}}))],
+ opera:['スポットライト','opera',async(T,G)=>{rlPut(`<div class="shu vel"><i></i><i></i></div><div class="opt"><small>はります劇場</small><b>${esc(rlHead(G.head))}</b><small>開演</small></div>`,'opera');rlSnd('hit');await rlSleep(T,1500);await rlSurvive(T,G,rlBoard(G,'opera','seat',{x:'<div class="shu vel op"><i></i><i></i></div>',t:350,async open(T,E){rlSnd('whoosh');await rlSleep(T,1200);for(let i=0;i<5;i++){const q=rlRand(E.length);E.forEach((e,j)=>e.classList.toggle('hi',j===q));rlSnd('tick');await rlSleep(T,220)}E.forEach(e=>e.classList.remove('hi'))},out(e){e.classList.add('gone1');rlSnd('stop')}}))}],
+ stars:['星えらび','star',(T,G)=>{const N=G.P.length,co=N<=6?2:N<=15?3:4,rw=Math.ceil(N/co),pos=G.P.map((_,i)=>{const r=Math.floor(i/co),k=i%co,m=r===rw-1&&N%co?N%co:co;return[(k+.5)/m*100+(rlRand(9)-4)*(co>3?.4:1),19+(r+.5)/rw*56+(rlRand(5)-2)*(rw>6?.3:1)]});let E;const el=p=>E[G.P.indexOf(p)];
+  return rlSurvive(T,G,{el,async open(T){rlPut(`${Array.from({length:70},(_,i)=>`<i class="sp" style="left:${rlRand(1000)/10}%;top:${rlRand(1000)/10}%;--d:${(i%9)*.4}s;--z:${1+i%3}px"></i>`).join('')}${rlHdS(G)}<svg class="stl" id="stl" preserveAspectRatio="none" viewBox="0 0 100 100"></svg>${G.P.map((p,i)=>{const[h,f,k]=rlTwo(p.n);return`<div class="stn ${k}" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--w:${88/co}vw;animation-delay:${i*Math.min(.09,1.4/N)}s"><i></i><b style="--f:${f}">${h}</b></div>`}).join('')}<div class="spc">${rlIm('ほしぞらはります')}</div><div class="pzm abt" id="pzm"></div><div class="pzl" id="pzl"></div>`,'sky');E=[...document.querySelectorAll('#pz .stn')];rlMsg('しずかに、空をみあげて');rlSnd('bell',0);await rlSleep(T,1100);let c=rlRand(N);for(let i=0;i<4;i++){const n=(c+1+rlRand(N-1))%N;$('#stl').insertAdjacentHTML('beforeend',`<path d="M${pos[c]}L${pos[n]}"/>`);c=n;rlSnd('bell',i*2);await rlSleep(T,330)}await rlSleep(T,400);$('#stl').innerHTML=''},
+   async out(T,a){a.forEach((p,i)=>{const e=el(p);e.style.animationDelay=(i%5)*.06+'s';e.classList.add('fall')});rlSnd('whoosh');rlSnd('bell',7);await rlSleep(T,750)},back(p){const e=el(p);e.classList.remove('fall');e.classList.add('bk')}})}],
  ink:['風と短冊','ink',async(T,G)=>{const z=rlOne([['一期一会','この出会いは、一度きり'],['諸行無常','おごる人も、久しからず'],['天命','人事はもう、尽くした'],['縁','めぐりめぐって、あなたへ']]);
-  rlPut(`<svg class="eno" viewBox="0 0 200 200"><path pathLength="1" d="M128 26C74 6 22 48 24 104c2 50 46 76 88 70 44-6 70-46 62-88-5-28-22-48-46-58"/></svg><div class="kan"><b style="--f:${rlFit(z[0])}">${z[0]}</b><small>${z[1]}</small></div>`,'ink');rlSnd('taiko');await rlSleep(T,500);for(const i of[0,2,4,3]){rlSnd('koto',i);await rlSleep(T,480)}await rlSleep(T,700);
-  const N=G.P.length,w=N<=6?56:N<=12?44:N<=20?36:30,h=N<=6?190:N<=12?150:N<=20?118:92;rlPut(`${rlHd(G)}<div class="tzs" id="tz" style="--w:${w}px;--h:${h}px">${G.P.map((p,i)=>{const l=[...p.n].length;return`<div class="tz" style="--r:${(i*7%9)-4}deg;animation-delay:${(i*Math.min(.07,1/N)).toFixed(2)}s"><b style="font-size:${Math.min(w*.62,(h-18)/l)}px">${esc(p.n)}</b></div>`}).join('')}</div><p class="qt ik" id="iq">風を、待つ</p><div class="pzl" id="pzl"></div>`,'ink');for(let i=0;i<5;i++){rlSnd('koto',i);await rlSleep(T,190)}await rlSleep(T,900);
-  const E=[...document.querySelectorAll('.tz')],gust=async a=>{rlSnd('wind');rlLayer(Array.from({length:26},(_,i)=>`<i class="ptl" style="top:${rlRand(100)}%;animation-delay:${rlRand(50)/100}s"></i>`).join(''),'');await rlSleep(T,330);a.forEach((p,i)=>{const e=E[G.P.indexOf(p)];e.style.animationDelay=(i%5)*.05+'s';e.classList.add('fly')});rlSnd('koto',rlRand(8));await rlSleep(T,1250);rlLayer('')};
-  const fk=G.L.length>1||rlRand(2)?rlOne(G.L):null,out=rlMix(G.L.filter(p=>p!==fk)),gp=Math.ceil(out.length/3)||1;for(let i=0;i<out.length;i+=gp)await gust(out.slice(i,i+gp));$('#iq').textContent=fk?'風が、やんだ…？':'残ったのは';await rlSleep(T,1300);if(fk){$('#iq').textContent='';await gust([fk]);await rlSleep(T,300)}
-  $('#iq').textContent='';for(const p of G.W){E[G.P.indexOf(p)].insertAdjacentHTML('beforeend','<em>決</em>');rlSnd('taiko');rlBuzz(60);await rlSleep(T,Math.max(110,420-G.n*40))}await rlSleep(T,1100)}],
- opera:['スポットライト','opera',async(T,G)=>{rlPut(`<div class="shu vel"><i></i><i></i></div><div class="opt"><small>はります劇場</small><b>${esc(rlHead(G.head))}</b><small>開演</small></div>`,'opera');rlSnd('hit');await rlSleep(T,1900);
-  rlPut(`${rlHd(G)}${rlGrid(G.P,'seat')}<div class="spt" id="sp0"></div>${RLM}<div class="shu vel op"><i></i><i></i></div>`,'opera');const E=rlCells(),bx=$('#pzs').getBoundingClientRect(),at=(s,i)=>{const r=E[i].getBoundingClientRect();s.style.transform=`translate(${r.left-bx.left+r.width/2}px,${r.top-bx.top+r.height/2}px)`};at($('#sp0'),0);rlSnd('whoosh');await rlSleep(T,1300);
-  const N=E.length,h=7+rlRand(3);rlSnd('roll',h*430);let q=0;for(let i=0;i<h;i++){let x;do x=rlRand(N);while(x===q&&N>1);q=x;at($('#sp0'),q);E.forEach((e,j)=>e.classList.toggle('hi',j===q));await rlSleep(T,300+i*36)}
-  const fk=rlFake(G);if(fk){const i=G.P.indexOf(fk);at($('#sp0'),i);E.forEach((e,j)=>e.classList.toggle('hi',j===i));rlSnd('cym');rlMsg(esc(fk.n)+'さん！');await rlSleep(T,1200);rlMsg('……の、となりの人',' ');await rlSleep(T,1100)}
-  E.forEach(e=>e.classList.remove('hi'));$('#sp0').style.opacity=0;rlMsg('');rlSnd('dark');await rlSleep(T,1300);G.W.forEach((p,k)=>{const s=k?$('#sp0').cloneNode():$('#sp0');if(k){s.id='';$('#pzs').appendChild(s)}const i=G.P.indexOf(p);s.style.transition='opacity .1s';at(s,i);s.style.opacity=1;E[i].classList.add('win')});rlSnd('hit');rlSnd('cym');rlBuzz(120);rlMsg('本日の主役！！','hot');await rlSleep(T,1700)}],
- battle:['運命との決戦','',async(T,G)=>{const me=rlOne(['わかむしゃ','おにさん','まほうつかい','シェフ']),yo=rlOne(['こあくま','グラサン','おまわりさん','かがみもち']);
-  rlPut(`<div class="vsa">${rlIm(me)}<b>はります</b></div><div class="vsb">${rlIm(yo)}<b>うんめい</b></div><div class="vsx">VS</div>`,'vs');rlSnd('slam');rlShake();await rlSleep(T,1700);
-  rlPut(`${rlHd(G)}<div class="bt"><div class="hpb"><i id="hp0"></i></div><div class="hpb r"><i id="hp1"></i></div><div class="b0" id="b0">${rlIm(me)}</div><div class="b1" id="b1">${rlIm(yo)}</div></div>${RLM}`,'vs2');rlMsg('名前を、かけた戦い');await rlSleep(T,900);
-  const hit=async(a,b,hp,v,t)=>{rlMsg(t,'hot');const A=$(a),B=$(b);A.classList.add('atk');rlSnd('whoosh');await rlSleep(T,260);B.classList.add('dmg');$(hp).style.width=v+'%';rlSnd('slam');rlShake();await rlSleep(T,620);A.classList.remove('atk');B.classList.remove('dmg');await rlSleep(T,160)};
-  await hit('#b0','#b1','#hp1',62,'てしっ！');await hit('#b1','#b0','#hp0',45,'ぺしっ！！');rlCut(me,'まけられない…！','g');await rlSleep(T,1100);rlLayer('');await hit('#b0','#b1','#hp1',24,'てしてしてし！');await rlPush(T,'決めろ！');
-  if(rlRand(100)<60){await hit('#b1','#b0','#hp0',0,'カウンター！？');$('#b0').classList.add('ko');$('#pzs').classList.add('mono');rlSnd('lose');rlMsg('……まけた');await rlSleep(T,1700);rlLayer('<p>………</p>','blk2');rlSnd('doki');await rlSleep(T,900);rlLayer('');$('#pzs').classList.remove('mono');$('#b0').classList.remove('ko');$('#hp0').style.width='100%';rlKyuin(3);rlMsg('復活！！','rea');rlShake();await rlSleep(T,1200)}
-  await hit('#b0','#b1','#hp1',0,'とりゃーーー！！');$('#b1').classList.add('gone');rlKyuin(3);rlMsg('勝利！！','rea');await rlSleep(T,1300)}],
- ball:['玉の色','',async(T,G)=>{rlPut(`${rlHd(G)}<div class="orb" id="orb">${G.P.slice(0,24).map((p,i,a)=>`<b class="${[...p.n].length>5?'lo':''}" style="--a:${(360/a.length*i).toFixed(1)}deg"><span>${esc(p.n)}</span></b>`).join('')}</div><button type="button" class="tm c0" id="tm" aria-label="玉">${rlIm('ふつうのはります')}</button>${RLM}`,'orbs');const im=['ふつうのはります','そらいろ','はっぱのせ','おにさん','きんぴかはります','にじのはります'],set=(i,s)=>{const b=$('#tm');b.className='tm c'+i;b.innerHTML=rlIm(im[i]);if(s!==0){rlSnd('up',i);b.classList.add('pp')}};
-  rlMsg('玉の色が、変わっていく');await rlSleep(T,1300);const top=2+rlRand(2);for(let i=1;i<=top;i++){rlSnd('doki');await rlSleep(T,720);set(i);await rlSleep(T,650)}
-  if(rlRand(100)<60){rlMsg('……あれ？');set(0,0);rlSnd('lose');await rlSleep(T,1500)}
-  rlMsg('連打！！','rea');let n=0;const b=$('#tm');b.style.pointerEvents='auto';b.onclick=()=>{n++;rlSnd('pon');rlBuzz(15);b.style.scale=Math.min(1.45,1+n*.03)};for(let i=1;i<=4;i++){await rlSleep(T,780);set(i)}rlKyuin(2);await rlSleep(T,700);set(5);rlKyuin(4);rlMsg('虹！！！','rea');await rlSleep(T,1100);$('#tm').classList.add('brk');$('#orb').classList.add('out');rlSnd('slam');rlGlow();rlShake();await rlSleep(T,600)}]};
+  rlPut(`<svg class="eno" viewBox="0 0 200 200"><path pathLength="1" d="M128 26C74 6 22 48 24 104c2 50 46 76 88 70 44-6 70-46 62-88-5-28-22-48-46-58"/></svg><div class="kan"><b style="--f:${rlFit(z[0])}">${z[0]}</b><small>${z[1]}</small></div>`,'ink');rlSnd('taiko');for(const i of[0,2,4,3]){rlSnd('koto',i);await rlSleep(T,380)}await rlSleep(T,200);
+  const N=G.P.length,w=N<=6?56:N<=12?44:N<=20?36:30,h=N<=6?190:N<=12?150:N<=20?118:92;let E;const el=p=>E[G.P.indexOf(p)];
+  await rlSurvive(T,G,{el,async open(T){rlPut(`${rlHdS(G)}<div class="tzs" id="tz" style="--w:${w}px;--h:${h}px">${G.P.map((p,i)=>{const l=[...p.n].length;return`<div class="tz" style="--r:${(i*7%9)-4}deg;animation-delay:${(i*Math.min(.07,1/N)).toFixed(2)}s"><b style="font-size:${Math.min(w*.62,(h-18)/l)}px">${esc(p.n)}</b></div>`}).join('')}</div><div class="pzm" id="pzm"></div><div class="pzl" id="pzl"></div>`,'ink');E=[...document.querySelectorAll('#pz .tz')];rlMsg('風を、待つ');for(let i=0;i<5;i++){rlSnd('koto',i);await rlSleep(T,190)}await rlSleep(T,500)},
+   async out(T,a){rlSnd('wind');rlLayer(Array.from({length:26},()=>`<i class="ptl" style="top:${rlRand(100)}%;animation-delay:${rlRand(40)/100}s"></i>`).join(''),'');await rlSleep(T,260);a.forEach((p,i)=>{const e=el(p);e.style.animationDelay=(i%5)*.05+'s';e.classList.add('fly')});rlSnd('koto',rlRand(8));await rlSleep(T,800)},back(p){const e=el(p);e.classList.remove('fly');e.classList.add('bk')}})}]};
 
-/* ===== サクッと（4〜6秒）。長い演出の早送りではなく、別の見せ方 ===== */
+/* ===== サクッと（5秒くらい）。長い演出の早送りではなく、別の見せ方 ===== */
 const RLS_={
- lamp:['ぴかっと一発','',async(T,G)=>{rlPut(`${rlHd(G)}<div class="lmp" id="lm">${rlIm('おひるね')}</div>${rlGrid(G.P)}${RLM}`,'calm');await rlSleep(T,1100+rlRand(1500));$('#lm').innerHTML=rlIm('きんぴかはります');$('#lm').classList.add('on');rlKyuin(3);rlShake();rlCells().forEach((e,i)=>e.classList.add(G.P[i].w?'win':'dim'));await rlSleep(T,1700)}],
- press:['はります落下','',async(T,G)=>{rlPut(`${rlHd(G)}${rlGrid(G.P)}<div class="shd"></div><div class="prs" id="prs">${rlIm('ジャンプ')}</div>${RLM}`,'calm');rlSnd('whoosh');await rlSleep(T,1500);$('#prs').innerHTML=rlIm('ぺたんこ');$('#prs').classList.add('land');rlSnd('slam');rlShake();rlBuzz(140);rlCells().forEach((e,i)=>{if(G.P[i].w)e.classList.add('win');else{e.style.setProperty('--x',(i%2?1:-1)*(60+rlRand(60))+'vw');e.style.setProperty('--y',(rlRand(90)-60)+'vh');e.classList.add('blow')}});await rlSleep(T,700);$('#prs').classList.add('up');rlSnd('pon');await rlSleep(T,1300)}],
- gacha:['はりますガチャ','',async(T,G)=>{rlPut(`${rlHd(G)}<div class="gc" id="gc"><div class="gct">${Array.from({length:14},(_,i)=>`<i style="--k:${i};background:${['#ff8fa8','#7fb8ec','#ffd23f','#7cc06a','#c3a5f0'][i%5]}"></i>`).join('')}${rlIm('わーい')}</div><div class="gcb"><span></span></div></div><div class="cps${G.n>4?' mny':''}" id="cps"></div>${RLM}`,'calm');await rlSleep(T,500);$('#gc').classList.add('turn');rlSnd('roll',900);await rlSleep(T,1000);
-  for(const[i,p]of G.W.entries()){$('#cps').insertAdjacentHTML('beforeend',`<div class="cp" style="--g:${['#ff8fa8','#7fb8ec','#ffd23f','#7cc06a'][i%4]}"><b style="--f:${rlTwo(p.n)[1]}">${rlTwo(p.n)[0]}</b></div>`);rlSnd('pon');await rlSleep(T,Math.max(70,300-G.n*25))}await rlSleep(T,650);document.querySelectorAll('.cp').forEach(e=>e.classList.add('open'));rlKyuin(2);await rlSleep(T,1500)}],
- cards:['カードめくり','',async(T,G)=>{rlPut(`${rlHd(G)}${rlGrid(G.P,'crd')}${RLM}`,'felt');const E=rlCells();E.forEach((e,i)=>{e.insertAdjacentHTML('beforeend',`<u>${rlIm('うしろすがた')}</u>`);e.style.animationDelay=i*.03+'s'});rlSnd('swarm');await rlSleep(T,1200);const L=rlMix(G.L),st=Math.min(150,1500/(L.length||1));for(const p of L){E[G.P.indexOf(p)].classList.add('opn','dim');rlSnd('tick');await rlSleep(T,st)}await rlSleep(T,500);G.W.forEach(p=>E[G.P.indexOf(p)].classList.add('opn','win'));rlKyuin(2);await rlSleep(T,1500)}],
+ rush:['いっきにセーフ','',async(T,G)=>{rlPut(`${rlHdS(G)}${rlGrid(G.P)}${RLM}`,'calm');const E=rlCells(),at=p=>E[G.P.indexOf(p)],L=rlMix(G.L),fk=L.pop(),w=rlOne(G.W);let left=G.P.length;await rlSleep(T,700);const gp=Math.ceil(L.length/3)||1;for(let i=0;i<L.length;i+=gp){const a=L.slice(i,i+gp);a.forEach(p=>at(p).classList.add('gone1','up1'));left-=a.length;rlLeft(G,left);rlMsg(a.length>1?`${a.length}人、${G.safe}`:`${esc(a[0].n)}さん<br>${G.safe}`,'hot');rlSnd('safe');await rlSleep(T,620)}
+  rlMsg('のこり、2人！'.replace('2',left),'hot');G.W.filter(p=>p!==w).forEach(p=>at(p).classList.add('win'));for(let i=0;i<9;i++){at(i%2?w:fk).classList.add('hi');at(i%2?fk:w).classList.remove('hi');rlSnd('tick');await rlSleep(T,120+i*i*5)}
+  if(rlRand(2)){at(w).classList.remove('hi');at(fk).classList.remove('hi');at(fk).classList.add('win');rlSnd('slam');rlMsg(`${esc(fk.n)}さん…`);await rlSleep(T,750);rlMsg(`……は、${G.safe}`,'hot');at(fk).classList.remove('win')}at(fk).classList.remove('hi');at(fk).classList.add('gone1','up1');at(w).classList.remove('hi');at(w).classList.add('win');rlSnd('hit');rlShake();await rlSleep(T,1300)}],
+ press:['はります落下','',async(T,G)=>{rlPut(`${rlHd(G)}${rlGrid(G.P)}<div class="shd"></div><div class="prs" id="prs">${rlIm('ジャンプ')}</div>${RLM}`,'calm');rlSnd('whoosh');await rlSleep(T,1500);const fk=G.L.length>1&&rlRand(100)<60?rlOne(G.L):null,blow=e=>{e.style.setProperty('--x',(rlRand(2)?1:-1)*(60+rlRand(60))+'vw');e.style.setProperty('--y',(rlRand(90)-60)+'vh');e.classList.remove('win');e.classList.add('blow')};
+  $('#prs').innerHTML=rlIm('ぺたんこ');$('#prs').classList.add('land');rlSnd('slam');rlShake();rlBuzz(140);const E=rlCells();E.forEach((e,i)=>{if(G.P[i].w||G.P[i]===fk)e.classList.add(fk?'hi':'win');else blow(e)});await rlSleep(T,700);$('#prs').classList.add('up');rlSnd('pon');await rlSleep(T,700);if(fk){rlMsg('1人、おおい…？');await rlSleep(T,900);blow(E[G.P.indexOf(fk)]);rlMsg(`${esc(fk.n)}さん<br>${G.safe}`,'hot');rlSnd('safe');E.forEach((e,i)=>{if(G.P[i].w){e.classList.remove('hi');e.classList.add('win')}});rlSnd('hit')}await rlSleep(T,1000)}],
+ cards:['カードめくり','',async(T,G)=>{rlPut(`${rlHdS(G)}${rlGrid(G.P,'crd')}${RLM}`,'felt');const E=rlCells(),at=p=>E[G.P.indexOf(p)];E.forEach((e,i)=>{e.insertAdjacentHTML('beforeend',`<u>${rlIm('うしろすがた')}</u>`);e.style.animationDelay=i*.03+'s'});rlSnd('swarm');await rlSleep(T,1000);const L=rlMix(G.L),fk=L.pop(),st=Math.min(300,1500/(L.length||1));let left=G.P.length;for(const p of L){at(p).classList.add('opn','dim');rlLeft(G,--left);rlSnd('tick');await rlSleep(T,st)}await rlSleep(T,500);
+  if(rlRand(2)){at(fk).classList.add('opn','win');rlSnd('slam');rlMsg(`${esc(fk.n)}さん！？`);await rlSleep(T,850);at(fk).classList.remove('win');rlMsg('……見まちがい','hot')}at(fk).classList.add('opn','dim');rlSnd('safe');await rlSleep(T,450);G.W.forEach(p=>at(p).classList.add('opn','win'));rlSnd('hit');rlShake();await rlSleep(T,1300)}],
+ board:['ひかりの追いかけっこ','',async(T,G)=>{rlPut(`${rlHd(G)}${rlGrid(G.P,'neo')}${RLM}`,'neon');const E=rlCells(),hi=f=>E.forEach((e,j)=>e.classList.toggle('hi',f(G.P[j])));let t=70;for(let i=0;i<17;i++){const on=new Set(rlMix(G.P).slice(0,G.n));hi(p=>on.has(p));rlSnd('tick');await rlSleep(T,Math.max(t,120));t*=1.2;if(t>480)break}
+  if(rlRand(100)<60){const w=rlOne(G.W),fk=rlOne(G.L);hi(p=>p===fk||(p.w&&p!==w));rlSnd('stop');rlMsg('とまった！');await rlSleep(T,900);rlMsg('……1つ、うごいた','hot');rlSnd('warn')}hi(()=>false);E.forEach((e,j)=>e.classList.add(G.P[j].w?'win':'dim'));rlSnd('hit');rlShake();await rlSleep(T,1400)}],
  brush:['ひとふで','ink',async(T,G)=>{rlPut(`<p class="qt ik">${esc(rlHead(G.head))}</p>`,'ink');rlSnd('koto',0);await rlSleep(T,1300);rlPut(`<div class="brs${G.n>5?' b2':''}">${G.W.slice(0,12).map((p,i)=>`<div style="--f:${rlFit(p.n)*(G.n>1?G.n>3?.42:.6:1)*(G.n>5?.9:1)};--i:${i*Math.min(.25,1/G.n)}s"><b>${esc(p.n)}</b></div>`).join('')}${G.n>12?`<p>ほか${G.n-12}人</p>`:''}</div>`,'ink');rlSnd('whoosh');rlSnd('koto',4);await rlSleep(T,1300);$('.brs').insertAdjacentHTML('beforeend','<em class="han">決</em>');rlSnd('taiko');rlBuzz(80);await rlSleep(T,1200)}],
- puchun:['プチュン','blk',async(T,G)=>{const R=rlStage(T,G);R.go();await rlSleep(T,1000);$('#pzs').classList.add('puc');rlSnd('puchun');await rlSleep(T,240);rlPut('','blk');await rlSleep(T,1000);rlKyuin(2);rlPut(`<div class="ryb"></div><div class="big">${G.W.slice(0,6).map(w=>`<b style="--f:${rlFit(w.n)*(G.n>1?G.n>3?.45:.66:1)}">${esc(w.n)}</b>`).join('')}</div>`,'gold');rlShake();await rlSleep(T,1500)}],
- board:['ひかりの追いかけっこ','',async(T,G)=>{rlPut(`${rlHd(G)}${rlGrid(G.P,'neo')}${RLM}`,'neon');const E=rlCells();let t=70;for(let i=0;i<17;i++){const on=new Set(rlMix(G.P.map((_,j)=>j)).slice(0,G.n));E.forEach((e,j)=>e.classList.toggle('hi',on.has(j)));rlSnd('tick');await rlSleep(T,Math.max(t,120));t*=1.2;if(t>560)break}E.forEach((e,j)=>{e.classList.remove('hi');e.classList.add(G.P[j].w?'win':'dim')});rlKyuin(2);rlShake();await rlSleep(T,1500)}],
  slash:['居合','blk',async(T,G)=>{const g=`<div class="igr">${rlGrid(G.P)}</div>`;rlPut(`<div class="iw">${G.W.length<=8?G.W.map(w=>`<b style="--f:${rlFit(w.n)*(G.n>1?G.n>3?.42:.62:1)}">${esc(w.n)}</b>`).join(''):`<b style="--f:.5">${G.n}人、決定</b>`}</div><div class="ih a">${g}</div><div class="ih z" aria-hidden="true">${g}</div><div class="isn">${rlIm('わかむしゃ')}</div><p class="qt iqt">………</p>`,'iai');rlSnd('dark');await rlSleep(T,1700);$('#pzs').classList.add('sl');rlSnd('slash');rlBuzz(80);await rlSleep(T,750);$('#pzs').classList.add('op');rlSnd('taiko');await rlSleep(T,1700)}]};
+
+/* ===== 逃げ切りチャンス：選ばれた本人だけの、本物の当たり外れ。
+   キュイン音・虹・全回転が出たら、逃げ切り確定 ===== */
+const rlWait=T=>rlSleep(T,6e5);
+async function rlChance(T,G){const C=G.ch,nm=esc(C.p.n);G.ok=C.ok;rlPut(`<div class="shu op"><i></i><i></i></div><div class="chw"><small>ちょっと待った！</small><b class="cht">逃げ切り<br>チャンス</b><p><strong>${nm}さん</strong><br>スマホを受け取って</p><button type="button" class="psh" id="psh"><b>本人が<br>押す！</b></button><p class="chp">逃げ切れるのは、3回に1回</p></div>`,'chc');rlSnd('hit');rlShake();$('#psh').onclick=()=>{if(T.wake)T.wake()};$('#psh').focus({preventScroll:true});await rlWait(T);rlSnd('push');rlBuzz(60);
+  await RLX[RL.cx||(T.fast?'reel':rlOne(['reel','reel','reel','battle','ball']))](T,G,C.ok);
+  if(!C.ok){rlPut(`<div class="che">${rlIm('えーん')}<b>逃げられなかった…</b><p>${nm}さん、観念しよう</p></div>`,'blk');rlSnd('lose');await rlSleep(T,T.fast?1300:1900);return}
+  rlPut(`<div class="ryb"></div>${rlBits()}<div class="che ok">${rlIm('ばんざい')}<b>逃げ切り成功！！</b><p>${nm}さん、おめでとう</p></div>`,'gold');rlSnd('win');rlBuzz([60,60,160]);await rlSleep(T,T.fast?1700:2300);
+  rlPut('<p class="qt">……ということは？</p>','blk');rlSnd('doki');await rlSleep(T,1200);
+  if(G.L.length>1){rlPut(`<div class="hz"></div><div class="pzt">かわりに選ばれるのは</div><div class="drm" style="--co:1"><div class="ds" id="d0"></div><div class="dnn" style="--hh:168px"><div class="dn" id="d1"></div></div><div class="ds" id="d2"></div></div>${RLM}<div class="hz b"></div>`,'stg');const S=['ひえっ'],P=rlMix(G.L),d=new Drum($('#d1'),P.map(p=>p.n),false),i=P.indexOf(C.rp),N=P.length;new Drum($('#d0'),S,true);new Drum($('#d2'),S,true);d.snd=true;d.spin(T,18);await rlSleep(T,900);
+    if(rlRand(2)){const f=(i-1+N)%N;await d.stop(T,f,2300,Math.ceil(8/N));rlSnd('stop');rlMsg(`${esc(P[f].n)}さん…？`);await rlSleep(T,900);rlMsg('');await d.stop(T,i,420,0)}else await d.stop(T,i,2700,Math.ceil(9/N));rlSnd('slam');rlShake();await rlSleep(T,1000)}
+  else await rlSlam(T,C.rp.n,'のこったのは',1300,'wh')}
+const RLX={
+ async reel(T,G,ok){rlPut(`<div class="hz"></div><div class="pzt">逃げ切りチャンス<small>はりますが3つそろえば、逃げ切り！</small></div><div class="drm d3"><div class="ds" id="d0"></div><div class="ds" id="d1"></div><div class="ds" id="d2"></div></div><div class="pzm" id="pzm" aria-live="polite"></div><div class="aud" aria-hidden="true">${['ふつうのはります','わーい','どや顔','ばんざい','はくしゅ'].map((n,i)=>`<img src="${zSrc(wId(n))}" alt="" style="animation-delay:-${i*.23}s">`).join('')}</div><div class="hz b"></div><div class="pzl" id="pzl"></div>`,'stg');
+  const S=rlMix(RLSY),n=S.length,D=[0,1,2].map(i=>new Drum($('#d'+i),S,true)),q=T.fast?.6:1,s=rlRand(n),all=v=>D.forEach((d,i)=>d.spin(T,v+i));all(17);await rlSleep(T,900*q);
+  if(!T.fast){await RLY[rlOne(ok?['serif','tama','swarm','cut3','yaku']:['serif','tama','step','cut','kokoro','doki','dark'])](T,G);rlLayer('');rlMsg('')}
+  await D[0].stop(T,s,600*q,1);rlSnd('stop');rlShake();await D[2].stop(T,s,1200*q,1);rlSnd('stop');rlShake();$('#pz .drm').classList.add('rch');rlMsg('リーチ！！','rea');rlSnd('reach');await rlSleep(T,1000*q);
+  const way=RL.wy||(ok?rlOne(['zen','puc','puc','just','just','slip']):rlOne(['miss','miss','over'])),miss=(s-1+n)%n;
+  if(way==='zen'){rlKyuin(4);rlMsg('………！？','hot');await rlSleep(T,900);rlLayer('<div class="ttl zn"><b style="--f:1">全回転</b></div>','zfl');rlSnd('hit');rlShake();await rlSleep(T,1300);rlLayer('');$('#pzs').className='pzs stg gold zz';D.forEach(d=>{d.p=D[0].p});rlSnd('zen');D.forEach(d=>d.spin(T,2.6));rlMsg('ぜんぶ、まわる！！','hot');await rlSleep(T,3200*q);await Promise.all(D.map(d=>d.stop(T,s,2000*q,1)));rlKyuin(3);rlMsg('そろった！！','rea');rlShake();await rlSleep(T,1100);return}
+  rlMsg('');
+  if(way==='just'){await D[1].stop(T,s,3300*q,1);rlSnd('stop');rlKyuin(4);rlMsg('そろった！！','rea');rlShake();await rlSleep(T,1300);return}
+  await D[1].stop(T,miss,3300*q,1);rlSnd('stop');rlMsg('あ………');await rlSleep(T,1000*q);
+  if(way==='slip'){await D[1].stop(T,s,380,0);rlSnd('slam');rlKyuin(4);rlMsg('そろった！！','rea');rlShake();await rlSleep(T,1300);return}
+  if(way==='over'){await D[1].stop(T,s,380,0);rlSnd('stop');rlMsg('そろっ……');await rlSleep(T,650);await D[1].stop(T,(s+1)%n,420,0);rlSnd('slam');rlMsg('……すべった','hot');await rlSleep(T,1200*q);return}
+  if(way==='miss'){rlMsg('はずれ………');rlSnd('dark');await rlSleep(T,1200*q);return}
+  rlMsg('はずれ………');rlSnd('dark');await rlSleep(T,900*q);$('#pzs').classList.add('puc');rlSnd('puchun');await rlSleep(T,240);const h=$('#pzs').innerHTML;rlPut('','blk');await rlSleep(T,1500*q);rlKyuin(4);await rlSlam(T,'復活','まだ、あきらめない',1500)},
+ async battle(T,G,ok){const me=rlOne(['わかむしゃ','シェフ','まほうつかい','ねこみみ']),yo=rlOne(['こあくま','グラサン','かがみもち']);
+  rlPut(`<div class="vsa">${rlIm(me)}<b>${esc(G.ch.p.n)}</b></div><div class="vsb">${rlIm(yo)}<b>うんめい</b></div><div class="vsx">VS</div>`,'vs');rlSnd('slam');rlShake();await rlSleep(T,1600);
+  rlPut(`<div class="pzt">逃げ切りチャンス<small>うんめいに勝てば、逃げ切り！</small></div><div class="bt"><div class="hpb"><i id="hp0"></i></div><div class="hpb r"><i id="hp1"></i></div><div class="b0" id="b0">${rlIm(me)}</div><div class="b1" id="b1">${rlIm(yo)}</div></div>${RLM}`,'vs2');await rlSleep(T,700);
+  const hit=async(a,b,hp,v,t)=>{rlMsg(t,'hot');const A=$(a),B=$(b);A.classList.add('atk');rlSnd('whoosh');await rlSleep(T,260);B.classList.add('dmg');$(hp).style.width=v+'%';rlSnd('slam');rlShake();await rlSleep(T,620);A.classList.remove('atk');B.classList.remove('dmg');await rlSleep(T,160)};
+  await hit('#b0','#b1','#hp1',60,'てしっ！');await hit('#b1','#b0','#hp0',42,'ぺしっ！！');await hit('#b0','#b1','#hp1',22,'てしてしてし！');await rlPush(T,'決めろ！');
+  const ko=async t=>{await hit('#b1','#b0','#hp0',0,t);$('#b0').classList.add('ko');$('#pzs').classList.add('mono');rlSnd('lose');rlMsg('……まけた');await rlSleep(T,1500)};
+  if(ok){if(rlRand(2)){await ko('カウンター！？');rlLayer('<p>………</p>','blk2');rlSnd('doki');await rlSleep(T,900);rlLayer('');$('#pzs').classList.remove('mono');$('#b0').classList.remove('ko');$('#hp0').style.width='100%';rlKyuin(3);rlMsg('復活！！','rea');rlShake();await rlSleep(T,1100)}await hit('#b0','#b1','#hp1',0,'とりゃーーー！！');$('#b1').classList.add('gone');rlKyuin(3);rlMsg('勝利！！','rea');await rlSleep(T,1200)}
+  else{if(rlRand(2)){await hit('#b0','#b1','#hp1',3,'とりゃーーー！！');$('#b1').classList.add('ko');rlMsg('勝っ……た？');await rlSleep(T,1300);$('#b1').classList.remove('ko');rlMsg('……立った','hot');rlSnd('warn');await rlSleep(T,900)}await ko('ぺしっ')}},
+ async ball(T,G,ok){rlPut(`<div class="pzt">逃げ切りチャンス<small>玉が虹になれば、逃げ切り！</small></div><button type="button" class="tm c0" id="tm" aria-label="玉">${rlIm('ふつうのはります')}</button>${RLM}`,'orbs');const im=['ふつうのはります','そらいろ','はっぱのせ','おにさん','きんぴかはります','にじのはります'],b=$('#tm'),set=(i,s)=>{b.className='tm c'+i;b.innerHTML=rlIm(im[i]);if(s!==0){rlSnd('up',i);b.classList.add('pp')}};
+  rlMsg('連打で、色を変えろ！！','hot');let n=0;b.style.pointerEvents='auto';b.onclick=()=>{n++;rlSnd('pon');rlBuzz(15);b.style.scale=Math.min(1.4,1+n*.025)};await rlSleep(T,1300);for(let i=1;i<=3;i++){set(i);await rlSleep(T,950)}
+  if(rlRand(2)){rlMsg('……あれ？');set(0,0);rlSnd('lose');await rlSleep(T,1300);rlMsg('まだまだ、連打！！','hot');for(const i of[2,3]){set(i);await rlSleep(T,650)}}
+  if(ok){rlKyuin(2);set(4);await rlSleep(T,900);set(5);rlKyuin(4);rlMsg('虹！！！','rea');await rlSleep(T,1200);b.classList.add('brk');rlSnd('slam');rlGlow();rlShake();await rlSleep(T,600)}
+  else{rlMsg('もうひと押し……！');for(let i=0;i<3;i++){rlSnd('doki');await rlSleep(T,600)}b.style.scale=1;b.classList.add('psu');rlSnd('lose');rlMsg('ぷしゅ〜〜〜');await rlSleep(T,1500)}}};
 
 /* ---- 結果 ---- */
 const rlEnd=(T,h,cls)=>{const k=$('#pzk');if(k)k.remove();rlHush();rlPut(h,'win '+(cls||''));const q=/ink|star/.test(cls||'');rlSnd(q?'winq':'win');const im=$('#pzs .wim')||$('#pzs h2');if(im&&!q){hrBurst(im,'rainbow',20);setTimeout(()=>im.isConnected&&hrBurst(im,'rainbow',16),700)}rlBuzz([60,60,160]);$('#pz-q').onclick=()=>rlClose();$('#pz-a').onclick=()=>{rlClose();rlStart()};$('#pz-a').focus({preventScroll:true})};
 const rlBits=k=>hrCalm()?'':`<div class="cf ${k||''}" aria-hidden="true">${Array.from({length:k==='ink'?26:60},(_,i)=>`<i style="left:${(i*61%100)}%;background:${(k==='ink'?['#e8a0ae','#f0bcc6','#d98a9b']:k==='star'?['#ffe9a8','#fff','#bcd4ff']:['#ffd23f','#ff9db0','#93c8f7','#a5e0a0','#c3a5f0','#fff'])[i%(k==='ink'||k==='star'?3:6)]};animation-delay:${(i%13*.1).toFixed(2)}s;animation-duration:${((k?3.4:2)+(i%7)*.2).toFixed(2)}s"></i>`).join('')}</div>`,rlBtns='<div class="pzb"><button type="button" class="primary" id="pz-a">もう1回！</button><button type="button" id="pz-q">もどる</button></div>';
-function rlWin(T,G){const W=RLW[G.c]||RLW[4],n=G.n,a=Object.keys(RLL).length+Object.keys(RLS_).length;if(!hrCalm()&&!RL.seen.includes(G.id)){RL.seen.push(G.id);rlSave()}
-  const nm=n<=4?G.W.map(p=>`<h2 style="--f:${rlFit(p.n)*(n>1?.62:1)}">${esc(p.n)}<small>さん</small></h2>`).join(''):rlGrid(G.W,'res');
+function rlWin(T,G){const W=RLW[G.c]||RLW[4],n=G.n,a=Object.keys(RLL).length+Object.keys(RLS_).length;RL.seen=RL.seen.filter(k=>RLL[k]||RLS_[k]);if(!hrCalm()&&!RL.seen.includes(G.id)){RL.seen.push(G.id);rlSave()}
+  const nm=rlNames(G.W)+(G.ch&&G.ch.ok?`<p class="wok">${esc(G.ch.p.n)}さんは、逃げ切り成功！</p>`:'');
   rlEnd(T,`${G.skin==='ink'||G.skin==='star'?'':'<div class="ryb" aria-hidden="true"></div>'}${rlBits(G.skin==='ink'||G.skin==='star'?G.skin:'')}<div class="wbx${n>4?' many':''}">${G.tp?`<p class="wt">${esc(G.tp)}</p>`:''}<img class="wim" src="${zSrc(wId(rlOne(W.i)))}" alt="">${nm}<p class="wl">${n>4?`この${n}人に、${W.t}`:W.t}</p>${rlBtns}${hrCalm()?'':`<p class="wno">演出「${G.name}」　${RL.seen.length}／${a}種類 見た${RL.rare.length?`<br>レアはります　${RL.rare.length}／3ひき`:''}</p>`}</div>`,'k-'+(G.skin||'std'))}
 const RLTC=['あか','あお','きいろ','みどり'],RLTI=['さくらいろ','そらいろ','きんぴかはります','はっぱのせ'];
 const rlTms=(a,n,full)=>`<div class="tms n${n}">${Array.from({length:n},(_,i)=>`<div class="tm${i}">${rlIm(RLTI[i])}<b>${RLTC[i]}チーム</b><ul>${full?a.filter((_,j)=>j%n===i).map(x=>`<li>${esc(x)}</li>`).join(''):''}</ul></div>`).join('')}</div>`;
 async function rlTeam(T,a){const n=Math.min(RL.tm,a.length);if(!T.fast)await rlOne(RLI)(T,'チーム分け');
   rlPut(`<div class="hz"></div>${rlTms(a,n)}<div class="deal" id="deal"></div><div class="hz b"></div>`,'stg');const U=[...document.querySelectorAll('#pz .tms ul')],w=T.fast?Math.min(160,2400/a.length):Math.min(520,7000/a.length);
-  for(let i=0;i<a.length;i++){$('#deal').innerHTML=`<b style="--f:${rlFit(a[i])}">${esc(a[i])}</b>`;rlSnd('tick');await rlSleep(T,w);const li=document.createElement('li');li.textContent=a[i];U[i%n].appendChild(li);rlSnd('stop')}await rlSleep(T,400);rlKyuin(2);await rlSleep(T,500)}
+  for(let i=0;i<a.length;i++){$('#deal').innerHTML=`<b style="--f:${rlFit(a[i])}">${esc(a[i])}</b>`;rlSnd('tick');await rlSleep(T,w);const li=document.createElement('li');li.textContent=a[i];U[i%n].appendChild(li);rlSnd('stop')}await rlSleep(T,400);rlSnd('hit');await rlSleep(T,500)}
 const rlTeamEnd=(T,a)=>rlEnd(T,`${rlBits()}<div class="wbx"><h2 style="--f:.5">チーム、決定！</h2>${rlTms(a,Math.min(RL.tm,a.length),true)}${rlBtns}</div>`);
 const rlOl=(a,at)=>`<ol class="ord"${at||''}>${a.map((x,i)=>`<li><i>${i+1}</i><b>${esc(x)}</b></li>`).join('')}</ol>`;
 async function rlOrder(T,a){if(!T.fast)await rlOne(RLI)(T,'順番ぎめ');rlPut(`<div class="hz"></div>${rlOl([],' id="ord"')}<div class="hz b"></div>`,'stg');const w=T.fast?Math.min(160,2400/a.length):Math.min(430,6500/a.length);
-  for(let i=0;i<a.length;i++){const o=$('#ord'),li=document.createElement('li');li.innerHTML=`<i>${i+1}</i><b>${esc(a[i])}</b>`;if(!T.fast&&(!i||i===a.length-1)){rlSnd('roll',650);await rlSleep(T,700)}o.appendChild(li);li.scrollIntoView({block:'nearest'});rlSnd('stop');if(!i)rlShake();await rlSleep(T,w)}rlKyuin(2);await rlSleep(T,500)}
+  for(let i=0;i<a.length;i++){const o=$('#ord'),li=document.createElement('li');li.innerHTML=`<i>${i+1}</i><b>${esc(a[i])}</b>`;if(!T.fast&&(!i||i===a.length-1)){rlSnd('roll',650);await rlSleep(T,700)}o.appendChild(li);li.scrollIntoView({block:'nearest'});rlSnd('stop');if(!i)rlShake();await rlSleep(T,w)}rlSnd('hit');await rlSleep(T,500)}
 const rlOrderEnd=(T,a)=>rlEnd(T,`${rlBits()}<div class="wbx"><h2 style="--f:.5">順番、決定！</h2>${rlOl(a)}${rlBtns}</div>`);
 
 /* ---------- 起動 ---------- */
