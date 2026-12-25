@@ -123,15 +123,17 @@ const hkInviteUrl=code=>HK_WEB+'g.html?j='+code+'&openExternalBrowser=1#j='+code
 const hkReplyUrl=code=>HK_WEB+'?r='+code+'&openExternalBrowser=1#r='+code;
 
 
-/* ---------- 立て替えを、LINEで送り返さずに届ける（中継所。HN が空のあいだは、これまで通りLINEで送り返す）
-   ntfy.sh は 2026-12-16 から他サイトの画面からの送信を止めたので使えない
-   中身は招待リンクに入っている鍵で暗号にする。中継所には暗号しか残らない ---------- */
-const HN='',HN_D='70h';
+/* ---------- 立て替えを、LINEで送り返さずに届ける
+   中身は招待リンクに入っている鍵で暗号にする。中継所（Google Apps Script：harikan-relay.gs）には暗号しか残らない。
+   HN が空のあいだは、これまで通りLINEで送り返す ---------- */
+const HN='https://script.google.com/macros/s/AKfycbz20GoIDQuCKCmClDXGPGReykK0Az-A1U6qpjmVIbjBO597F0-Q63YLHgWxaERS0AlV/exec';
 const hnB=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
 async function hnRoom(s,k){const t=await hnB('harikan-room|'+s+'|'+k),key=await crypto.subtle.importKey('raw',await hnB('harikan-key|'+s+'|'+k),'AES-GCM',false,['encrypt','decrypt']);return{t:'hk'+[...t.slice(0,16)].map(x=>x.toString(16).padStart(2,'0')).join(''),key}}
 async function hnLock(key,o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o))));return hkB64([...iv,...c])}
 async function hnOpen(key,t){try{const b=Uint8Array.from(hkUnB64(t));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))))}catch(_){return null}}
-const hnFetch=async(u,o)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),9000);try{return await fetch(u,{...o,signal:a.signal,cache:'no-store',credentials:'omit'})}finally{clearTimeout(t)}};
+const hnFetch=async(u,o)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),25000);try{return await fetch(u,{...o,signal:a.signal,cache:'no-store',credentials:'omit'})}finally{clearTimeout(t)}};
+const hnHex=(a,n)=>[...a.slice(0,n)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function hnPut(s,k,r){const R=await hnRoom(s,k),b=await hnLock(R.key,{at:Date.now(),r});if(b.length>6000)return false;const q=await hnFetch(HN,{method:'POST',body:JSON.stringify({r:R.t,u:hnHex(await hnB('harikan-slot|'+k+'|'+r.m),4),b})});return q.ok&&(await q.json()).ok===1}
 
 /* ---------- ハリカン 立て替え入力（友だち用） ---------- */
 const $=q=>document.querySelector(q),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -194,7 +196,7 @@ function bind(E){document.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=
   document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{const x=E.mine[+b.dataset.i],[hi,lo]=b.dataset.pre.split(',').map(Number);x.hi=hi;x.lo=lo;re()});
   document.querySelectorAll('[data-out]').forEach(b=>b.onclick=()=>{const k=/\./.test(b.dataset.out)?b.dataset.out:+b.dataset.out;E.outs=E.outs.includes(k)?E.outs.filter(q=>q!==k):[...E.outs,k];re()});
   $('#upd').onclick=quickJoin}
-async function sendNet(E,x){const b=$('#sendb');if(b.disabled)return;b.disabled=true;b.textContent='送っています…';let ok=false;try{const R=await hnRoom(E.inv.s,E.inv.k),t=await hnLock(R.key,{at:Date.now(),r:{s:E.inv.s,m:E.me,ts:Math.round(Date.now()/6e4),x,o:E.outs}});if(t.length<4000){const r=await hnFetch(HN+R.t+'?firebase=no',{method:'POST',body:t});ok=r.ok;if(ok)hnFetch(HN+R.t+'?firebase=no&delay='+HN_D,{method:'POST',body:t}).catch(()=>{})}}catch(_){}
+async function sendNet(E,x){const b=$('#sendb');if(b.disabled)return;b.disabled=true;b.textContent='送っています…';let ok=false;try{ok=await hnPut(E.inv.s,E.inv.k,{s:E.inv.s,m:E.me,ts:Math.round(Date.now()/6e4),x,o:E.outs})}catch(_){}
   b.disabled=false;if(ok){E.sent=Date.now();E.net=1;save();$('#smsg').textContent='✓ 送れたよ！LINEで送り返さなくて大丈夫';render();scrollTo(0,0);return}
   E.ng=1;save();render();E.ng=0;$('#sendb').dataset.line=1;$('#smsg').textContent='うまく送れなかったよ。もう1回押すと、LINEで送れるよ'}
 async function send(){const E=ST.list[ST.cur];if(!E||E.me==null)return;
