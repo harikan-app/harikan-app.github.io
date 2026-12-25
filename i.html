@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark"><title>ハリカン</title><meta property="og:type" content="website"><meta property="og:site_name" content="ハリカン"><meta property="og:title" content="ハリカン｜はりきり幹事の、お助けアプリ"><meta property="og:description" content="ごはん会の名簿・席・割り勘を、これ1つで。招待された人だけのアプリです"><meta property="og:url" content="https://harikan-app.github.io/"><meta property="og:image" content="https://harikan-app.github.io/ogp.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" id="favi" type="image/png" href="hr/fav.png?v=2"><link rel="apple-touch-icon" href="hr/touch.png"><meta name="theme-color" content="#fbf3e8" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#241a16" media="(prefers-color-scheme:dark)"><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:light-dark(#fbefdc,#231a16);color:light-dark(#46301f,#fbeedd);font:500 17px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;display:grid;place-items:center;padding:24px 18px;text-align:center}
+main{width:min(100%,400px)}img{width:150px;height:150px;object-fit:contain}h1,p,small{word-break:auto-phrase;text-wrap:balance;line-break:strict}h1{font-size:23px;line-height:1.45;margin:10px 0 6px;font-weight:900}p{margin:0 0 14px}button,.b{display:block;width:100%;min-height:58px;margin-top:10px;border:0;border-radius:99px;font:inherit;font-weight:900;font-size:18px;background:#dc4f2c;color:#fff}button.s{background:light-dark(#fffdf8,#3a2a24);color:inherit;box-shadow:inset 0 0 0 2px light-dark(#e4d2b8,#6a4e3e)}small{font-size:14px;display:block;line-height:1.6;opacity:.85}
+.r img{animation:r 1.5s linear infinite}@keyframes r{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.r img{animation:none}}
+</style></head><body><main id="m" class="r"><img src="hr/16.png" alt=""><h1>ひらいています……</h1></main>
+<script>
+(()=>{'use strict';
+const HN='https://script.google.com/macros/s/AKfycbz20GoIDQuCKCmClDXGPGReykK0Az-A1U6qpjmVIbjBO597F0-Q63YLHgWxaERS0AlV/exec',V='f085b8c3ae',LK='hk-c',$=q=>document.querySelector(q),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const b64=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),ub=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),rnd=n=>b64(crypto.getRandomValues(new Uint8Array(n))),sha=async s=>b64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))));
+let C=null;try{C=JSON.parse(localStorage.getItem(LK)||'null')}catch(_){}if(C&&(!C.i||!C.t))C=null;
+const keep=()=>{try{localStorage.setItem(LK,JSON.stringify(C));return true}catch(_){return false}};
+const APP=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+/* 画面 */
+const show=(im,h,p,bs)=>{const m=$('#m');if(!m)return;m.className='';m.innerHTML=`<img src="hr/${im}.png" alt=""><h1>${h}</h1>${p||''}${(bs||[]).map((b,i)=>`<button type="button" class="${b[2]||''}" data-i="${i}">${b[0]}</button>`).join('')}`;m.querySelectorAll('button').forEach(b=>b.onclick=()=>bs[+b.dataset.i][1](b))},wait=t=>{const m=$('#m');if(m){m.className='r';m.innerHTML=`<img src="hr/16.png" alt=""><h1>${t}</h1>`}};
+const again=['もう1回ためす',()=>location.reload()];
+const say={none:()=>APP?paste():show(3,'招待リンクから、ひらいてね','<p>ハリカンは、招待された人だけが使えるよ。<br>LINEで届いたリンクを、もう1回押してみて。</p><small>リンクが見つからないときは、<br>送ってくれた人に聞いてね</small>'),
+ stop:n=>show(16,'このリンクは、止まっているよ',`<p>${n?E(n)+'さん、':''}使いたいときは、<br>送ってくれた人に聞いてね。</p>`,[again]),
+ used:n=>show(5,'べつのスマホで、使われているよ',`<p>1つのリンクで使えるのは、1台だけ。</p><p><b>スマホを変えた人は</b><br>送ってくれた人に「席をあけて」と伝えて、<br>そのあとで、もう1回ひらいてね。</p>`,[again]),
+ moved:n=>show(5,'ほかのスマホに、引っこししたみたい',`<p>このスマホで使いたいときは、<br>LINEの招待リンクから、もう1回ひらいてね。</p>`,[again]),
+ form:()=>show(16,'まだ、じゅんび中だよ','<p>Googleに置いた文字の<br>貼りかえが、まだみたい。</p>',[again]),
+ net:()=>show(9,'つながらなかった',`<p>電波のいいところで、もう1回ためしてね。</p>`,[again]),
+ old:()=>show(9,'このスマホでは、ひらけなかった',`<p>スマホのOSを、新しくしてみてね。</p>`,[again])};
+/* アイコンの中では、リンクを貼ってもらう */
+const paste=()=>{show(3,'リンクを、貼ってね','<p>Safariのハリカンで、<br>設定 → <b>「ホーム画面に置く」</b>をひらいて<br>「リンクをコピー」を押してね。</p><textarea id="t" rows="3" style="width:100%;font-size:16px;border-radius:14px;padding:10px" aria-label="リンクを貼るところ"></textarea>',[['ひらく',()=>{const m=($('#t').value||'').match(/#([iom]=[A-Za-z0-9_.-]+)/);if(m){location.hash=m[1];location.reload()}}]])};
+/* 中継所に聞く。Googleが混んでいるときのために、2回までやりなおす */
+const ask=async(o,n)=>{for(let k=0;;k++){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000),r=await fetch(HN,{method:'POST',body:JSON.stringify(o),redirect:'follow',signal:c.signal});clearTimeout(t);const j=await r.json();if(j&&(j.ok||j.e!=='busy'))return j}catch(_){}if(k>=(n===undefined?2:n))return null;await new Promise(q=>setTimeout(q,900*(k+1)))}};
+const gun=u=>new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+let bin=null;const get=()=>bin||(bin=fetch('a.bin?v='+V).then(r=>{if(!r.ok)throw Error('bin');return r.arrayBuffer()}));
+/* ひらく */
+async function boot(k){let u;try{u=new Uint8Array(await get())}catch(_){bin=null;say.net();return false}
+  let h;try{const key=await crypto.subtle.importKey('raw',ub(k),'AES-GCM',false,['decrypt']);h=await gun(new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12))))}catch(_){return false}
+  window.HKG={v:V};document.open();document.write(h);document.close();return true}
+/* うしろで、止められていないかを見る。止まっていたら、かぎを捨てて、この画面にもどる */
+async function look(){const r=await ask({a:'chk',i:C.i,t:C.t},1);if(!r)return;if(r.ok){C.k=r.k;C.n=r.n;C.c=Date.now();C.own=r.own?1:0;keep();const g=window.HKG;if(g){g.b=r.b;g.on&&g.on(r.b)}}else if(/^(stop|none|moved)$/.test(r.e)){delete C.k;C.e=r.e;keep();location.reload()}}
+async function main(){if(!window.crypto||!crypto.subtle||!window.DecompressionStream){say.old();return}
+  const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^([iom])=([A-Za-z0-9_.-]+)$/);if(m)history.replaceState(null,'',location.pathname);
+  if(m){const[a,s,x]=m[1]==='o'?['own',m[2]]:m[2].split('.');
+    /* 自分のリンクを、もう1回押しただけ */
+    if(!(C&&C.i===a&&C.k&&(m[1]==='m'||C.s===s)))return join(m[1],a,s,x)}
+  if(!C){say.none();return}
+  if(C.k){if(await boot(C.k)){setTimeout(look,1200);return}if(!$('#m')||$('#m h1').textContent.includes('つながら'))return}
+  wait('たしかめています……');const r=await ask({a:'chk',i:C.i,t:C.t});if(!r){say.net();return}if(!r.ok){(say[r.e]||say.none)(r.n||C.n);return}
+  C.k=r.k;C.n=r.n;C.c=Date.now();C.own=r.own?1:0;delete C.e;keep();if(await boot(C.k)){window.HKG.b=r.b;return}say.net()}
+/* 招待リンク・幹事長のリンク・ホーム画面のアイコンから、はじめて開いたとき */
+async function join(w,i,s,x){const u=navigator.userAgent;
+  if(w!=='m'&&/Instagram|FBAN|FBAV|Line\//i.test(u)&&!sessionStorage.getItem('hk-in')){const url=location.origin+location.pathname+'#'+w+'='+(w==='o'?s:i+'.'+s),ios=/iPhone|iPad/.test(u);show(3,`${ios?'Safari':'Chrome'}で、ひらいてね`,`<p>${/Line\//i.test(u)?'右下（右上）の「︙」から':'右上の「…」から'}<br><b>「ブラウザで開く」</b>を押してね。</p>`,[['リンクをコピーする',async b=>{try{await navigator.clipboard.writeText(url);b.textContent='コピーしたよ。ブラウザに貼ってね'}catch(_){prompt('長押しでコピーしてね',url)}}],['このまま、ひらく',()=>{sessionStorage.setItem('hk-in','1');join(w,i,s,x)},'s']]);return}
+  wait('たしかめています……');get().catch(()=>{});const same=C&&C.i===i,t=w==='o'?await sha('a'+s):same&&C.t?C.t:rnd(32),o={a:'join',i,t};if(w==='m')o.m=s;else o.h=await sha('a'+s);const r=await ask(o);
+  if(!r){show(9,'つながらなかった','<p>電波のいいところで、もう1回ためしてね。</p>',[['もう1回ためす',()=>join(w,i,s,x)]]);return}if(!r.ok){(say[r.e]||say.none)(r.n);return}
+  C={i,t,s:w==='m'?x||'':s,k:r.k,n:r.n||'',own:r.own?1:0,c:Date.now(),j:Date.now()};
+  if(!keep()){show(9,'この画面では、覚えておけないみたい','<p>シークレットモードをやめて、<br>もう1回ひらいてね。</p>',[again]);return}
+  if(await boot(C.k)){window.HKG.b=r.b;window.HKG.first=1}else say.net()}
+main().catch(e=>{console.error(e);say.net()})})();
+</script></body></html>
