@@ -7,7 +7,7 @@ main{width:min(100%,400px)}img{width:150px;height:150px;object-fit:contain}h1,p,
 </style></head><body><main id="m" class="r"><img src="hr/16.png" alt=""><h1>ひらいています……</h1></main>
 <script>
 (()=>{'use strict';
-const HN='https://script.google.com/macros/s/AKfycbz20GoIDQuCKCmClDXGPGReykK0Az-A1U6qpjmVIbjBO597F0-Q63YLHgWxaERS0AlV/exec',V='f085b8c3ae',LK='hk-c',$=q=>document.querySelector(q),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const HN='https://script.google.com/macros/s/AKfycbz20GoIDQuCKCmClDXGPGReykK0Az-A1U6qpjmVIbjBO597F0-Q63YLHgWxaERS0AlV/exec',V='77040c4804',LK='hk-c',$=q=>document.querySelector(q),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const b64=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),ub=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),rnd=n=>b64(crypto.getRandomValues(new Uint8Array(n))),sha=async s=>b64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))));
 let C=null;try{C=JSON.parse(localStorage.getItem(LK)||'null')}catch(_){}if(C&&(!C.i||!C.t))C=null;
 const keep=()=>{try{localStorage.setItem(LK,JSON.stringify(C));return true}catch(_){return false}};

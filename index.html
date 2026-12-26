@@ -2084,8 +2084,10 @@ body:has(.hello) #hdH .tap{display:none}
 #pz .n-wg .rc{background:rgba(0,0,0,.45);border-color:#8a4a3a}
 #pz .pzs.n-bt{background:radial-gradient(circle at 50% 40%,#7a3a12,#1c0a06 80%)}
 #pz .pzs.n-bt.fin{background:#1c0a06}
-#pz .n-vs{position:absolute;inset:0;overflow:hidden}
-#pz .n-vs .sd{position:absolute;inset:0;background:repeating-linear-gradient(100deg,#d9402a 0 26px,#c43220 26px 52px);clip-path:polygon(0 0,58% 0,42% 100%,0 100%);animation:n-sl .3s ease-out both}
+#pz .n-vs{position:absolute;inset:-14px 0;overflow:hidden}
+#pz.quake .pzs.n-bt.fin{animation-name:n-qv}
+@keyframes n-qv{20%{transform:translateY(8px)}40%{transform:translateY(-9px)}60%{transform:translateY(6px)}80%{transform:translateY(-4px)}}
+#pz .n-vs .sd{position:absolute;inset:0;background:repeating-linear-gradient(100deg,#d86452 0 26px,#c65848 26px 52px);clip-path:polygon(0 0,58% 0,42% 100%,0 100%);animation:n-sl .3s ease-out both}
 #pz .n-vs .r{background:repeating-linear-gradient(100deg,#2f6fd6 0 26px,#275fbd 26px 52px);clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%);animation-name:n-sr}
 @keyframes n-sl{from{transform:translateX(-60%)}}
 @keyframes n-sr{from{transform:translateX(60%)}}
@@ -6073,7 +6075,7 @@ async function nPre(T,G,k){const q=T.len===20?1:.62,w=rlOne(G.W),L=rlMix(G.L),O=
     if(O.length){rlMsg('さいごの1人を、決める！','hot');sPlay('taiko');await rlSleep(T,620*q)}}
   const fk=L.pop();return{P:rlMix([w,fk,...L]),w,fk,S:L}}
 /* 決まる瞬間：ぜんぶ止まる → キュイン！ → ばくはつ。q＝直前にもう光っているとき（チカチカしすぎないように、光をへらす） */
-async function nHit(T,el,o){o=o||{};T.kd=1;const e=el||$('#pzs');if(!o.q){rlHush();if(FX)FX.off();await rlSleep(T,o.w===undefined?340:o.w)}if(o.on)o.on();sKyuin();if(o.s)sPlay(o.s,{v:.9});vbR(14);if(!o.q)rlGlow('rb');rlShake();if(FX){FX.lamp(6);if(!o.q)FX.beam(1,-1)}fxBang(e,o.q?.6:1.1);if(o.m)rlMsg(o.m,'hot');await rlSleep(T,T.fast?420:680);if(o.q&&FX)FX.beam(.7,-1);
+async function nHit(T,el,o){o=o||{};T.kd=1;const e=el||$('#pzs');if(!o.q){rlHush();if(FX)FX.off();await rlSleep(T,o.w===undefined?340:o.w)}if(o.on)o.on();sKyuin();if(o.s)sPlay(o.s,{v:.9});vbR(14);if(o.q){if(FX){const b=e.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;FX.burst(x,y,90,{sp:1300});FX.ring(x,y,'#ffd23f',420,14)}}else{rlGlow('rb');rlShake();if(FX){FX.lamp(6);FX.beam(1,-1)}fxBang(e,1.1)}if(o.m)rlMsg(o.m,'hot');await rlSleep(T,T.fast?420:680);if(o.q&&FX){FX.lamp(6);FX.beam(.7,-1)}
   sPlay('don',{v:.8});sPlay('jara',{v:.5,at:.1});sPlay('wa',{v:.5,at:.12});if(FX){const b=e.getBoundingClientRect();FX.star(b.left+b.width/2,b.top+b.height/2,36,{sp:760,s:9})}rlShake();await rlSleep(T,o.ms||(T.fast?820:1350))}
 /* 帯のカットイン */
 async function nCut(T,im,a,b,c,ms){rlLayer(`<div class="cut ${c||''}"><div class="cu1">${nIm(im)}</div><p style="font-size:calc(var(--u)*${(.2*rlFit(a)+.02).toFixed(3)})">${a}</p>${b?`<p>${b}</p>`:''}</div>`,'dim');sPlay('slash');rlShake();vbR(5);await rlSleep(T,ms||950);rlLayer('')}
