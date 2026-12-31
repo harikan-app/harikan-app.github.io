@@ -9,7 +9,7 @@ footer{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bott
 </style></head><body><main id="m" class="r"><img src="hr/16.png" alt=""><h1>ひらいています……</h1></main><footer>制作・著作 © 2026 すーます</footer>
 <script>
 (()=>{'use strict';
-const HN='https://script.google.com/macros/s/AKfycbz20GoIDQuCKCmClDXGPGReykK0Az-A1U6qpjmVIbjBO597F0-Q63YLHgWxaERS0AlV/exec',V='98aa374db9',LK='hk-c',$=q=>document.querySelector(q),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const HN='https://script.google.com/macros/s/AKfycbz20GoIDQuCKCmClDXGPGReykK0Az-A1U6qpjmVIbjBO597F0-Q63YLHgWxaERS0AlV/exec',V='9791978899',LK='hk-c',$=q=>document.querySelector(q),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const b64=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),ub=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),rnd=n=>b64(crypto.getRandomValues(new Uint8Array(n))),sha=async s=>b64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))));
 let C=null;try{C=JSON.parse(localStorage.getItem(LK)||'null')}catch(_){}if(C&&(!C.i||!C.t))C=null;
 const keep=()=>{try{localStorage.setItem(LK,JSON.stringify(C));return true}catch(_){return false}};
@@ -28,7 +28,7 @@ const say={none:()=>APP?paste():show(3,'招待リンクから、ひらいてね'
  net:()=>show(9,'つながらなかった',`<p>電波のいいところで、もう1回ためしてね。</p>`,[again]),
  old:()=>show(9,'このスマホでは、ひらけなかった',`<p>スマホのOSを、新しくしてみてね。</p>`,[again])};
 /* アイコンの中では、リンクを貼ってもらう */
-const paste=()=>{show(3,'リンクを、貼ってね','<p>Safariのハリカンで、<br>設定 → <b>「ホーム画面に置く」</b>をひらいて<br>「リンクをコピー」を押してね。</p><textarea id="t" rows="3" style="width:100%;font-size:16px;border-radius:14px;padding:10px" aria-label="リンクを貼るところ"></textarea>',[['ひらく',()=>{const m=($('#t').value||'').match(/#([iom]=[A-Za-z0-9_.-]+)/);if(m){location.hash=m[1];location.reload()}}]])};
+const paste=()=>{show(3,'リンクを、貼ってね','<p>Safariのハリカンで、<br>メニュー → 設定 → <b>「ホーム画面に置く」</b>をひらいて<br>「リンクをコピー」を押してね。</p><textarea id="t" rows="3" style="width:100%;font-size:16px;border-radius:14px;padding:10px" aria-label="リンクを貼るところ"></textarea>',[['ひらく',()=>{const m=($('#t').value||'').match(/#([iom]=[A-Za-z0-9_.-]+)/);if(m){location.hash=m[1];location.reload()}}]])};
 /* 中継所に聞く。Googleが混んでいるときのために、2回までやりなおす */
 const ask=async(o,n)=>{for(let k=0;;k++){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000),r=await fetch(HN,{method:'POST',body:JSON.stringify(o),redirect:'follow',signal:c.signal});clearTimeout(t);const j=await r.json();if(j&&(j.ok||j.e!=='busy'))return j}catch(_){}if(k>=(n===undefined?2:n))return null;await new Promise(q=>setTimeout(q,900*(k+1)))}};
 const gun=u=>new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
